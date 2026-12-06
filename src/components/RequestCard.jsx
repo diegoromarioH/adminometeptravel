@@ -3,7 +3,7 @@ import { MessageCircle, Calendar, Users } from 'lucide-react';
 import { REQUEST_TYPE_LABELS, whatsappLink } from '../config/requestStages';
 
 export default function RequestCard({ request, onOpen }) {
-  const waMsg = `Hola ${request.customer_name}, te escribimos de Reserva Ometepe sobre tu solicitud ${request.code} (${request.service_name || REQUEST_TYPE_LABELS[request.request_type] || 'servicio'}).`;
+  const waMsg = `Hola ${request.customer_name}, te escribimos de Ometepe Travel sobre tu solicitud ${request.code} (${request.service_name || REQUEST_TYPE_LABELS[request.request_type] || 'servicio'}).`;
   const wa = whatsappLink(request.customer_whatsapp, waMsg);
 
   return (

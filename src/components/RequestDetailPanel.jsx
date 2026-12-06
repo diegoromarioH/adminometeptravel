@@ -7,7 +7,7 @@ export default function RequestDetailPanel({ request, saving, onClose, onSave, o
   const [status, setStatus] = useState(request.status);
   const [notes, setNotes] = useState(request.notes || '');
 
-  const waMsg = `Hola ${request.customer_name}, te escribimos de Reserva Ometepe sobre tu solicitud ${request.code} (${request.service_name || REQUEST_TYPE_LABELS[request.request_type] || 'servicio'}).`;
+  const waMsg = `Hola ${request.customer_name}, te escribimos de Ometepe Travel sobre tu solicitud ${request.code} (${request.service_name || REQUEST_TYPE_LABELS[request.request_type] || 'servicio'}).`;
   const wa = whatsappLink(request.customer_whatsapp, waMsg);
   const dirty = status !== request.status || notes !== (request.notes || '');
 

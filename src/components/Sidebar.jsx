@@ -27,10 +27,10 @@ export default function Sidebar({ open, onClose }) {
     <>
       <aside className={`ro-sidebar ${open ? 'ro-sidebar-open' : ''}`}>
         <div className="ro-sidebar-brand">
-          <span className="ro-brand-mark">RO</span>
+          <span className="ro-brand-mark">OT</span>
           <div>
             <div className="ro-brand-title">Superpanel</div>
-            <div className="ro-brand-sub">Reserva Ometepe</div>
+            <div className="ro-brand-sub">Ometepe Travel</div>
           </div>
         </div>
         <nav className="ro-nav">

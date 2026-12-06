@@ -71,8 +71,8 @@ function CurrentTopbar({ onOpenSidebar, userEmail }) {
   const subtitle = table
     ? table.readOnly
       ? 'Registro de solo lectura'
-      : 'Gestiona el contenido y la operación de Reserva Ometepe'
-    : 'Resumen general de Reserva Ometepe';
+      : 'Gestiona el contenido y la operación de Ometepe Travel'
+    : 'Resumen general de Ometepe Travel';
   return <Topbar title={title} subtitle={subtitle} userEmail={userEmail} onOpenSidebar={onOpenSidebar} />;
 }
 
@@ -91,7 +91,7 @@ export default function App() {
     <button className="ro-btn ro-btn-ghost" onClick={() => supabase.auth.signOut()}>Cerrar sesión</button>
   </div></div>;
   if (access === 'host') return <div className="ro-owner-app">
-    <Topbar title="Panel de mi alojamiento" subtitle="Reserva Ometepe" userEmail={session.user.email} />
+    <Topbar title="Panel de mi alojamiento" subtitle="Ometepe Travel" userEmail={session.user.email} />
     <main className="ro-content"><Routes>
       <Route path="/cuenta" element={<AccountPage />} />
       <Route path="/mi-hotel" element={<HotelPanel key={session.user.id} userId={session.user.id} />} />

@@ -20,9 +20,9 @@ export default function LoginPage() {
   return (
     <div className="ro-login-screen">
       <form className="ro-login-card" onSubmit={handleLogin}>
-        <div className="ro-brand-mark ro-brand-mark-lg">RO</div>
+        <div className="ro-brand-mark ro-brand-mark-lg">OT</div>
         <h1>Centro de Operaciones</h1>
-        <p className="ro-login-sub">Inicia sesión para administrar Reserva Ometepe.</p>
+        <p className="ro-login-sub">Inicia sesión para administrar Ometepe Travel.</p>
         {error && (
           <div className="ro-alert">
             <AlertCircle size={15} /> {error}
@@ -37,7 +37,7 @@ export default function LoginPage() {
             className="ro-input"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="tú@reservaometepe.com"
+            placeholder="tú@ometepetravel.com"
           />
         </div>
         <div className="ro-field">

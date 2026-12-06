@@ -47,7 +47,7 @@ const accommodations = {
     { key: "check_in_time", label: "Hora de check-in", type: FIELD.TIME, section: "politicas" },
     { key: "check_out_time", label: "Hora de check-out", type: FIELD.TIME, section: "politicas" },
     { key: "reservation_policy", label: "Política de reserva", type: FIELD.POLICY, section: "politicas", presets: [
-      { label: "Confirmación tras contacto", text: "Reserva confirmada tras validar disponibilidad y datos del huésped. Reserva Ometepe se pone en contacto para coordinar los detalles finales antes de confirmar." },
+      { label: "Confirmación tras contacto", text: "Reserva confirmada tras validar disponibilidad y datos del huésped. Ometepe Travel se pone en contacto para coordinar los detalles finales antes de confirmar." },
       { label: "Confirmación con depósito", text: "Reserva sujeta a disponibilidad al momento de la solicitud. Se confirma únicamente tras el pago del depósito acordado." },
     ] },
     { key: "cancellation_policy", label: "Política de cancelación", type: FIELD.POLICY, section: "politicas", presets: [

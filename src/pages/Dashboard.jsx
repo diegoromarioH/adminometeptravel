@@ -47,7 +47,7 @@ export default function Dashboard() {
       <div className="ro-dashboard-hero">
         <div>
           <h2>Hola de nuevo 👋</h2>
-          <p>Este es el estado general de Reserva Ometepe en este momento.</p>
+          <p>Este es el estado general de Ometepe Travel en este momento.</p>
         </div>
         {!loading && typeof pendingRequests === 'number' && (
           <Link to="/ventas/requests" className="ro-hero-stat">
