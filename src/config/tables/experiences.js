@@ -12,6 +12,10 @@ const experiences = {
   imageField: "main_image_url",
   list: ["name", "category", "difficulty", "price_from", "active", "featured"],
   columns: [
+    { key: "meeting_point", label: "Punto de encuentro", type: FIELD.TEXT },
+    { key: "price_unit", label: "Unidad de precio (persona o grupo)", type: FIELD.TEXT },
+    { key: "operator_name", label: "Operador responsable", type: FIELD.TEXT },
+
     { key: "name", label: "Nombre", type: FIELD.TEXT, required: true },
     { key: "slug", label: "Slug", type: FIELD.TEXT, required: true },
     { key: "category", label: "Categoría", type: FIELD.TEXT },

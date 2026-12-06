@@ -6,15 +6,21 @@ export default function ConversionFunnelPage() {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const [error,setError]=useState(false);
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const { data } = await supabase
-        .from('conversion_funnel_events')
-        .select('*')
-        .order('created_at', { ascending: true })
-        .limit(2000);
-      setRows(data || []);
+      const since=new Date(Date.now()-30*86400000).toISOString();
+      const until=new Date().toISOString();
+      const all=[];
+      for(let start=0;;start+=500){
+        const {data,error}=await supabase.from('conversion_funnel_events')
+          .select('id,created_at,funnel_name,step_name,session_id').gte('created_at',since).lte('created_at',until)
+          .order('created_at').order('id').range(start,start+499);
+        if(error){setError(true);break}
+        all.push(...data);
+        if(data.length<500){setRows(all);break}
+      }
       setLoading(false);
     })();
   }, []);
@@ -44,7 +50,8 @@ export default function ConversionFunnelPage() {
 
   return (
     <div className="ro-panel">
-      {loading ? (
+      <h2>Embudo de los últimos 30 días</h2>
+      {error ? <p role="alert">No se pudieron cargar las conversiones. <button onClick={()=>location.reload()}>Reintentar</button></p> : loading ? (
         <div className="ro-empty">
           <Loader2 size={18} className="ro-spin" /> Cargando…
         </div>

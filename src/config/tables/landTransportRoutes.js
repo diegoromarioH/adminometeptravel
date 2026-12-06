@@ -11,6 +11,9 @@ const landTransportRoutes = {
   ascending: true,
   list: ["name", "origin", "destination", "transport_type", "active"],
   columns: [
+    { key: "fare_text", label: "Tarifa y moneda por pasajero", type: FIELD.TEXT },
+    { key: "reviewed_on", label: "Última revisión del horario", type: FIELD.DATE },
+
     { key: "name", label: "Nombre", type: FIELD.TEXT, required: true },
     { key: "slug", label: "Slug", type: FIELD.TEXT, required: true },
     { key: "origin", label: "Origen", type: FIELD.TEXT, required: true },

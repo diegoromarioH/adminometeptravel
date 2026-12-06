@@ -14,7 +14,7 @@ export default function LoginPage() {
     setError(null);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setLoading(false);
-    if (error) setError('Correo o contraseña incorrectos.');
+    if (error) setError(error.code === 'invalid_credentials' ? 'Correo o contraseña incorrectos.' : 'No pudimos iniciar sesión. Intenta de nuevo en unos minutos.');
   }
 
   return (
@@ -24,14 +24,14 @@ export default function LoginPage() {
         <h1>Centro de Operaciones</h1>
         <p className="ro-login-sub">Inicia sesión para administrar Ometepe Travel.</p>
         {error && (
-          <div className="ro-alert">
+          <div className="ro-alert" role="alert">
             <AlertCircle size={15} /> {error}
           </div>
         )}
         <div className="ro-field">
           <label htmlFor="login-email">Correo</label>
           <input
-            id="login-email"
+            autoComplete="username" id="login-email"
             type="email"
             required
             className="ro-input"
@@ -43,7 +43,7 @@ export default function LoginPage() {
         <div className="ro-field">
           <label htmlFor="login-password">Contraseña</label>
           <input
-            id="login-password"
+            autoComplete="current-password" id="login-password"
             type="password"
             required
             className="ro-input"
@@ -56,6 +56,7 @@ export default function LoginPage() {
           {loading ? <Loader2 size={16} className="ro-spin" /> : null}
           {loading ? 'Ingresando…' : 'Ingresar'}
         </button>
+        <a href="mailto:soporte@ometepetravel.com">Solicitar ayuda para recuperar mi acceso</a>
       </form>
     </div>
   );

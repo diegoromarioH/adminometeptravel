@@ -13,7 +13,7 @@
   --ro-sidebar-active: #1d2036;
   --ro-lake: #2563eb;
   --ro-lake-dim: #eef2ff;
-  --ro-volcano: #e8622c;
+  --ro-volcano: #ae4115;
   --ro-volcano-dim: #fdece3;
   --ro-danger: #dc2b3e;
   --ro-danger-dim: #fdeced;
@@ -120,7 +120,7 @@ body {
 .ro-btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 9px; border: 1px solid transparent; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .12s, border-color .12s, transform .05s; }
 .ro-btn:active { transform: scale(0.98); }
 .ro-btn-primary { background: var(--ro-volcano); color: #fff; box-shadow: 0 4px 12px -4px rgba(232, 98, 44, 0.5); }
-.ro-btn-primary:hover { background: #d1531f; }
+.ro-btn-primary:hover { background: #99390f; }
 .ro-btn-primary:disabled { opacity: 0.6; cursor: default; box-shadow: none; }
 .ro-btn-ghost { background: var(--ro-surface); color: var(--ro-text); border-color: var(--ro-border); }
 .ro-btn-ghost:hover { background: var(--ro-surface-2); border-color: #d6d8e4; }
@@ -436,3 +436,5 @@ body {
 .ro-hotel-card h3 { margin: 16px 0 8px; }
 .ro-hotel-card p { line-height: 1.6; overflow-wrap: anywhere; }
 .ro-hotel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+@media(prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

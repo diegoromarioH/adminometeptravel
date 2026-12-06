@@ -48,17 +48,19 @@ function groupCount(rows, key, limit = 8) {
 }
 
 export default function AnalyticsEventsPage() {
+  const [error,setError]=useState(false);
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const { data } = await supabase
+      const { data,error } = await supabase
         .from('analytics_events')
         .select('*')
         .order('created_at', { ascending: false })
         .limit(1000);
+      setError(Boolean(error));
       setRows(data || []);
       setLoading(false);
     })();
@@ -102,7 +104,8 @@ export default function AnalyticsEventsPage() {
         </div>
       </div>
 
-      {loading ? (
+      <p>Resumen de los últimos 1.000 eventos registrados.</p>
+      {error ? <p role="alert">No pudimos cargar los eventos.</p> : loading ? (
         <div className="ro-empty">
           <Loader2 size={18} className="ro-spin" /> Cargando…
         </div>

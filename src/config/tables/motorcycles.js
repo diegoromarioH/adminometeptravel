@@ -12,6 +12,9 @@ const motorcycles = {
   imageField: "main_image_url",
   list: ["name", "motorcycle_type", "price_from", "active", "featured"],
   columns: [
+    { key: "deposit_terms", label: "Condiciones del depósito", type: FIELD.TEXTAREA },
+    { key: "delivery_area", label: "Zona de entrega", type: FIELD.TEXT },
+
     { key: "name", label: "Nombre", type: FIELD.TEXT, required: true },
     { key: "slug", label: "Slug", type: FIELD.TEXT, required: true },
     { key: "motorcycle_type", label: "Tipo", type: FIELD.SELECT, options: ["Scooter automática", "Motocicleta manual", "Cuatrimoto", "Bicicleta eléctrica"] },

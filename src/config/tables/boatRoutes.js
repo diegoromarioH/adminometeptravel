@@ -11,6 +11,9 @@ const boatRoutes = {
   ascending: true,
   list: ["name", "origin", "destination", "status", "active"],
   columns: [
+    { key: "weather_confirmed_at", label: "Fecha y hora de confirmación del zarpe", type: FIELD.DATETIME },
+    { key: "weather_source", label: "Fuente del reporte", type: FIELD.TEXT },
+
     { key: "name", label: "Nombre", type: FIELD.TEXT, required: true },
     { key: "slug", label: "Slug", type: FIELD.TEXT, required: true },
     { key: "origin", label: "Origen", type: FIELD.TEXT, required: true },

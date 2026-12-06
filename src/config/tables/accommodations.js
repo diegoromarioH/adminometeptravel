@@ -12,6 +12,8 @@ const accommodations = {
   imageField: "main_image_url",
   list: ["name", "accommodation_type", "zone", "price_from", "active", "featured"],
   columns: [
+    { key: "review_source", label: "Fuente de las reseñas", type: FIELD.TEXT },
+
     { key: "name", label: "Nombre", type: FIELD.TEXT, required: true, section: "basico" },
     { key: "slug", label: "Slug (URL)", type: FIELD.TEXT, required: true, section: "basico" },
     { key: "accommodation_type", label: "Tipo", type: FIELD.SELECT, options: ["Hotel", "Hostel", "Cabañas", "Eco Lodge", "Apartamento", "Casa", "Resort"], section: "basico" },
