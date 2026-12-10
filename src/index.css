@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
   --ro-bg: #f6f7fb;
@@ -440,3 +440,6 @@ body {
 @media(prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
 .ot-boats{display:grid;gap:18px}.ot-boat-tabs{display:flex;gap:8px;flex-wrap:wrap}.ot-boat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.ot-boat-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:9px;padding:20px;color:inherit}.ot-boat-card small{color:#0B480D}.ot-boats button.ot-boat-card:hover{border-color:#0B480D}.ot-boats details summary{cursor:pointer;padding:12px}
+
+/* Origen admin */
+:root{--ro-bg:#F8F7F2;--ro-surface:#fff;--ro-surface-2:#f5f8f2;--ro-border:#dce5d9;--ro-text:#062C20;--ro-text-dim:#52665a;--ro-text-faint:#65766b;--ro-sidebar:#062C20;--ro-sidebar-text:#d5e5d5;--ro-sidebar-active:#174a35;--ro-lake:#0B480D;--ro-lake-dim:#eaf1e3;--ro-volcano:#0B480D;--ro-volcano-dim:#eaf1e3}body,button,input,select,textarea{font-family:Manrope,system-ui,sans-serif}h1,h2,h3,.ro-brand-title{font-family:'Bricolage Grotesque',Manrope,sans-serif}.ro-nav-group-label{color:#A8C69F}.ro-nav-item-active::before{background:#D5E89B}.ro-brand-mark{background:#0B480D;box-shadow:none}.ro-panel,.ro-stat-card{box-shadow:0 2px 12px #062c2008}.ro-nav-item:focus-visible,.ro-btn:focus-visible{outline:2px solid #A8C69F;outline-offset:2px}@media(prefers-reduced-motion:no-preference){.ot-boat-card{transition:border-color .2s,transform .2s}.ot-boats button.ot-boat-card:hover{transform:translateY(-2px)}}
