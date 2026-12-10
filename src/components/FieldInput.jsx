@@ -23,6 +23,7 @@ function ArrayOptions({field,value,onChange}){
 // Dibuja el control correcto según field.type. fkOptions trae las opciones
 // ya cargadas para los campos FK (ver DataTable.jsx). tableKey se usa como
 // carpeta dentro del bucket de Storage para los campos de imagen/galería.
+function Time12({value,onChange}){const [h,m]=String(value||'').split(':');const hour=value?String(Number(h)%12||12):'';const period=Number(h)>=12?'PM':'AM';function change(a,b,p){if(!a){onChange(null);return}onChange(String(Number(a)%12+(p==='PM'?12:0)).padStart(2,'0')+':'+(b||'00'))}return <div style={{display:'flex',gap:8}}><select aria-label="Hora" className="ro-input" value={hour} onChange={e=>change(e.target.value,m,period)}><option value="">Hora</option>{Array.from({length:12},(_,i)=>i+1).map(i=><option key={i}>{i}</option>)}</select><select aria-label="Minutos" disabled={!hour} className="ro-input" value={m||'00'} onChange={e=>change(hour,e.target.value,period)}>{Array.from({length:60},(_,i)=>String(i).padStart(2,'0')).map(i=><option key={i}>{i}</option>)}</select><select aria-label="AM o PM" disabled={!hour} className="ro-input" value={period} onChange={e=>change(hour,m,e.target.value)}><option>AM</option><option>PM</option></select></div>}
 export default function FieldInput({ field, value, onChange, fkOptions, tableKey }) {
   switch (field.type) {
     case FIELD.TEXTAREA:
@@ -74,7 +75,7 @@ export default function FieldInput({ field, value, onChange, fkOptions, tableKey
       );
     case FIELD.TIME:
       return (
-        <input type="time" value={value ?? ''} onChange={(e) => onChange(e.target.value)} className="ro-input" />
+        <Time12 value={value} onChange={onChange}/>
       );
     case FIELD.JSON:
       return <JsonField value={value} onChange={onChange} />;
