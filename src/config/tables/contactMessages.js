@@ -3,7 +3,7 @@ import { FIELD } from '../../lib/fieldTypes';
 
 const contactMessages = {
   key: "contact_messages",
-  label: "Mensajes de contacto",
+  label: "Alianzas y consultas",
   icon: MessageSquare,
   group: "Config y personas",
   path: "/config/contact-messages",
