@@ -109,8 +109,7 @@ export default function AccommodationsPage() {
 
   async function handleSaveAccommodation(payload) {
     setSaving(true);
-    const benefitTable = useMemo(()=>({...benefits,scope:{target_type:"accommodation",target_id:accommodation.id},columns:benefits.columns.filter(c=>!["target_type","target_id","target_slug"].includes(c.key))}),[accommodation.id]);
-  const isNew = !active?.id;
+    const isNew = !active?.id;
     const query = isNew
       ? supabase.from('accommodations').insert({...payload,active:false}).select().single()
       : supabase.from('accommodations').update(payload).eq('id', active.id).select().single();
