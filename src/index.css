@@ -445,3 +445,24 @@ body {
 
 /* Shared workspace navigation */
 .ro-nav-group{margin-bottom:5px}.ro-nav-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 10px;border:0;background:transparent;color:#d5e5d5;font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer;border-radius:9px}.ro-nav-toggle:hover,.ro-nav-toggle:focus-visible{background:#174a35;color:white}.ro-nav-toggle svg{transition:transform .15s}.ro-chevron-open{transform:rotate(180deg)}.ro-nav-group .ro-nav-item{padding-left:18px}.ro-toolbar-actions{flex-wrap:wrap;align-items:center}.ro-panel-toolbar h2,.ro-panel-toolbar h3{margin:0}.ro-btn,.ro-icon-btn{min-height:36px}.ro-input:focus-visible,.ro-icon-btn:focus-visible,.ro-nav-toggle:focus-visible{outline:2px solid #0B480D;outline-offset:2px}.ro-sidebar .ro-nav-toggle:focus-visible{outline-color:#D5E89B}.ro-topbar-user details{position:relative}.ro-topbar-user summary{cursor:pointer;list-style:none}.ro-account-menu{position:absolute;right:0;top:calc(100% + 8px);background:white;border:1px solid var(--ro-border);border-radius:12px;padding:10px;display:grid;gap:8px;min-width:170px;box-shadow:var(--ro-shadow-lg)}@media(max-width:700px){.ro-content{padding:14px 12px 40px}.ro-topbar{padding:12px;gap:8px}.ro-topbar p{display:none}.ro-topbar h1{font-size:16px}.ro-topbar-user>span{display:none}.ro-btn,.ro-icon-btn{min-height:44px}.ro-search-box{min-width:0;flex-basis:100%}.ro-toolbar-actions{max-width:100%}.ro-panel-toolbar{padding:12px}.ro-modal-overlay{padding:0}.ro-modal{min-height:100dvh;max-width:100%;border-radius:0}}
+
+/* Shared action spacing: Origen */
+.ro-btn,.ro-icon-btn { justify-content:center; }
+.ro-toolbar-actions,.ro-hotel-actions,.ro-image-preview-actions { gap:12px; flex-wrap:wrap; }
+.ro-modal-footer { gap:12px; flex-wrap:wrap; }
+.ro-actions-col button { margin:3px 8px 3px 0; }
+.ro-actions-col button:last-child { margin-right:0; }
+.ro-btn + .ro-btn,.ro-icon-btn + .ro-btn,.ro-btn + .ro-icon-btn { margin-inline-start:8px; }
+.ro-toolbar-actions > button,.ro-hotel-actions > button,.ro-modal-footer > button,.ro-image-preview-actions > button,.ro-actions-col > button { margin-inline-start:0; }
+.ro-login-card > .ro-btn { display:flex; width:100%; min-height:44px; margin:12px 0 0; justify-content:center; }
+.ro-login-card > a { display:block; margin-top:20px; color:#0B480D; font-size:13px; line-height:1.5; }
+.ro-login-card .ro-field > .ro-btn { display:flex; margin-top:12px; min-height:44px; }
+.ro-login-card .ro-field { margin-bottom:18px; }
+.ro-login-card .ro-btn:disabled { opacity:.55; cursor:not-allowed; }
+@media(max-width:700px){
+ .ro-login-card { padding:28px 22px; }
+ .ro-toolbar-actions,.ro-modal-footer,.ro-hotel-actions { gap:12px; }
+ .ro-modal-footer > .ro-btn { flex:1 1 120px; }
+ .ro-actions-col button { margin-block:5px; }
+ .ro-icon-btn { min-width:44px; }
+}
