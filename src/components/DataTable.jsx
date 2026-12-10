@@ -43,7 +43,7 @@ function useTableData(table) {
 // Componente único que renderiza el CRUD completo de una tabla, dirigido por
 // la configuración (table). Todas las páginas en src/pages/ son una línea de
 // código que le pasan su config a este mismo componente.
-export default function DataTable({ table, rowFilter, compareRows, initialRecord }) {
+export default function DataTable({ table, rowFilter, compareRows, initialRecord, onChanged, newLabel, hideRows = false }) {
   const { rows, loading, error, reload } = useTableData(table);
   const [search, setSearch] = useState('');
   const [editing, setEditing] = useState(initialRecord); // undefined = cerrado, null = nuevo
@@ -104,6 +104,7 @@ export default function DataTable({ table, rowFilter, compareRows, initialRecord
       setToast({ type: 'success', msg: isNew ? 'Registro creado.' : 'Cambios guardados.' });
       setEditing(undefined);
       reload();
+      onChanged?.();
     }
   }
 
@@ -114,6 +115,7 @@ export default function DataTable({ table, rowFilter, compareRows, initialRecord
     else {
       setToast({ type: 'success', msg: 'Registro eliminado.' });
       reload();
+      onChanged?.();
     }
     setConfirmDelete(null);
   }
@@ -144,7 +146,7 @@ export default function DataTable({ table, rowFilter, compareRows, initialRecord
           </button>
           {!table.readOnly && (
             <button className="ro-btn ro-btn-primary" onClick={() => setEditing(null)}>
-              <Plus size={16} /> Nuevo
+              <Plus size={16} /> {newLabel || "Nuevo"}
             </button>
           )}
         </div>
@@ -167,7 +169,7 @@ export default function DataTable({ table, rowFilter, compareRows, initialRecord
         </div>
       )}
 
-      {!loading &&
+      {!hideRows && !loading &&
         !error &&
         (filtered.length === 0 ? (
           <div className="ro-empty">Sin registros todavía. {!table.readOnly && 'Crea el primero con “Nuevo”.'}</div>
