@@ -10,7 +10,7 @@ import { TABLES, GROUPS } from '../config/tables';
 const NAV_GROUPS = [
  {label:'Operación',keys:['requests','reservations','accommodations','contact_messages']},
  {label:'Landing y contenido',keys:['homepage_banners','pages','experiences','tour_guides','destinations','travel_guides','events','blog_posts','blog_categories','seo_entries','media_assets']},
- {label:'Movilidad',keys:['boat_operators','boat_routes','boat_schedules','land_transport_routes','land_transport_schedules','motorcycles']},
+ {label:'Movilidad',keys:['boat_operators','land_transport_routes','land_transport_schedules','motorcycles']},
  {label:'Finanzas',keys:['finance-dashboard']},
  {label:'Marketing',keys:['campaigns','ads','newsletters']},
  {label:'Estadísticas',keys:['analytics_events','conversion_funnel_events']},
