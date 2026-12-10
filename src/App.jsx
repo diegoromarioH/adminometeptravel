@@ -15,6 +15,7 @@ import Sidebar from './components/Sidebar';
 import Topbar from './components/Topbar';
 import { TABLES } from './config/tables';
 
+import CommunicationsPage from './pages/CommunicationsPage';
 import Dashboard from './pages/Dashboard';
 import AccommodationsPage from './pages/AccommodationsPage';
 import HostsPage from './pages/HostsPage';
@@ -67,7 +68,7 @@ function LoadingScreen() {
 function CurrentTopbar({ onOpenSidebar, userEmail }) {
   const location = useLocation();
   const table = TABLES.find((t) => t.path === location.pathname);
-  const title = location.pathname === '/finanzas' ? 'Dashboard de finanzas' : location.pathname === '/alojamiento/host-accounts' ? 'Anfitriones e invitaciones' : location.pathname === '/finanzas/collections' ? 'Comisiones y cobros' : location.pathname === '/cuenta' ? 'Mi cuenta' : location.pathname === '/alojamiento/hotel-profiles' ? 'Perfiles de alojamientos' : table ? table.label : 'Inicio';
+  const title = location.pathname === '/comunicaciones' ? 'Comunicaciones' : location.pathname === '/finanzas' ? 'Dashboard de finanzas' : location.pathname === '/alojamiento/host-accounts' ? 'Anfitriones e invitaciones' : location.pathname === '/finanzas/collections' ? 'Comisiones y cobros' : location.pathname === '/cuenta' ? 'Mi cuenta' : location.pathname === '/alojamiento/hotel-profiles' ? 'Perfiles de alojamientos' : table ? table.label : 'Inicio';
   const subtitle = table
     ? table.readOnly
       ? 'Registro de solo lectura'
@@ -108,6 +109,7 @@ export default function App() {
         <main className="ro-content">
           <Routes>
             <Route path="/" element={<Dashboard />} />
+            <Route path="/comunicaciones" element={<CommunicationsPage />} />
             <Route path="/cuenta" element={<AccountPage />} />
             <Route path="/alojamiento/hotel-profiles" element={<Navigate to="/alojamiento/accommodations" replace />} />
             <Route path="/alojamiento/rooms" element={<RoomsPage />} />
