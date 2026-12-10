@@ -1,20 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --ro-bg: #f6f7fb;
+  --ro-bg: #F8F7F2;
   --ro-surface: #ffffff;
-  --ro-surface-2: #fbfbfe;
-  --ro-border: #e7e8f0;
-  --ro-text: #14151f;
-  --ro-text-dim: #6b6d80;
-  --ro-text-faint: #9698ab;
-  --ro-sidebar: #11131f;
-  --ro-sidebar-text: #a8aac0;
-  --ro-sidebar-active: #1d2036;
-  --ro-lake: #2563eb;
-  --ro-lake-dim: #eef2ff;
-  --ro-volcano: #ae4115;
-  --ro-volcano-dim: #fdece3;
+  --ro-surface-2: #f5f8f2;
+  --ro-border: #dce5d9;
+  --ro-text: #062C20;
+  --ro-text-dim: #52665a;
+  --ro-text-faint: #65766b;
+  --ro-sidebar: #062C20;
+  --ro-sidebar-text: #d5e5d5;
+  --ro-sidebar-active: #174a35;
+  --ro-lake: #0B480D;
+  --ro-lake-dim: #eaf1e3;
+  --ro-volcano: #0B480D;
+  --ro-volcano-dim: #eaf1e3;
   --ro-danger: #dc2b3e;
   --ro-danger-dim: #fdeced;
   --ro-success: #16a34a;
@@ -47,10 +47,10 @@ body {
 .ro-sidebar-brand { display: flex; align-items: center; gap: 11px; padding: 22px 20px 18px; }
 .ro-brand-mark {
   width: 36px; height: 36px; border-radius: 10px;
-  background: linear-gradient(135deg, var(--ro-volcano), #c2410c);
+  background: linear-gradient(135deg, var(--ro-volcano), #174a35);
   color: #fff; display: flex; align-items: center; justify-content: center;
   font-weight: 800; font-size: 13px; flex-shrink: 0; letter-spacing: 0.02em;
-  box-shadow: 0 6px 16px -4px rgba(232, 98, 44, 0.55);
+  box-shadow: 0 6px 16px -4px rgba(6,44,32,.16);
 }
 .ro-brand-mark-lg { width: 56px; height: 56px; font-size: 19px; border-radius: 14px; margin: 0 auto 16px; }
 .ro-brand-title { font-size: 13.5px; font-weight: 700; color: #fff; line-height: 1.3; letter-spacing: -0.01em; }
@@ -119,8 +119,8 @@ body {
 /* Buttons */
 .ro-btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 9px; border: 1px solid transparent; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .12s, border-color .12s, transform .05s; }
 .ro-btn:active { transform: scale(0.98); }
-.ro-btn-primary { background: var(--ro-volcano); color: #fff; box-shadow: 0 4px 12px -4px rgba(232, 98, 44, 0.5); }
-.ro-btn-primary:hover { background: #99390f; }
+.ro-btn-primary { background: var(--ro-volcano); color: #fff; box-shadow: 0 4px 12px -4px rgba(6,44,32,.16); }
+.ro-btn-primary:hover { background: #174a35; }
 .ro-btn-primary:disabled { opacity: 0.6; cursor: default; box-shadow: none; }
 .ro-btn-ghost { background: var(--ro-surface); color: var(--ro-text); border-color: var(--ro-border); }
 .ro-btn-ghost:hover { background: var(--ro-surface-2); border-color: #d6d8e4; }
@@ -441,5 +441,7 @@ body {
 
 .ot-boats{display:grid;gap:18px}.ot-boat-tabs{display:flex;gap:8px;flex-wrap:wrap}.ot-boat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.ot-boat-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:9px;padding:20px;color:inherit}.ot-boat-card small{color:#0B480D}.ot-boats button.ot-boat-card:hover{border-color:#0B480D}.ot-boats details summary{cursor:pointer;padding:12px}
 
-/* Origen admin */
-:root{--ro-bg:#F8F7F2;--ro-surface:#fff;--ro-surface-2:#f5f8f2;--ro-border:#dce5d9;--ro-text:#062C20;--ro-text-dim:#52665a;--ro-text-faint:#65766b;--ro-sidebar:#062C20;--ro-sidebar-text:#d5e5d5;--ro-sidebar-active:#174a35;--ro-lake:#0B480D;--ro-lake-dim:#eaf1e3;--ro-volcano:#0B480D;--ro-volcano-dim:#eaf1e3}body,button,input,select,textarea{font-family:Manrope,system-ui,sans-serif}h1,h2,h3,.ro-brand-title{font-family:'Bricolage Grotesque',Manrope,sans-serif}.ro-nav-group-label{color:#A8C69F}.ro-nav-item-active::before{background:#D5E89B}.ro-brand-mark{background:#0B480D;box-shadow:none}.ro-panel,.ro-stat-card{box-shadow:0 2px 12px #062c2008}.ro-nav-item:focus-visible,.ro-btn:focus-visible{outline:2px solid #A8C69F;outline-offset:2px}@media(prefers-reduced-motion:no-preference){.ot-boat-card{transition:border-color .2s,transform .2s}.ot-boats button.ot-boat-card:hover{transform:translateY(-2px)}}
+/* Origen admin */body,button,input,select,textarea{font-family:Manrope,system-ui,sans-serif}h1,h2,h3,.ro-brand-title{font-family:'Bricolage Grotesque',Manrope,sans-serif}.ro-nav-group-label{color:#A8C69F}.ro-nav-item-active::before{background:#D5E89B}.ro-brand-mark{background:#0B480D;box-shadow:none}.ro-panel,.ro-stat-card{box-shadow:0 2px 12px #062c2008}.ro-nav-item:focus-visible,.ro-btn:focus-visible{outline:2px solid #A8C69F;outline-offset:2px}@media(prefers-reduced-motion:no-preference){.ot-boat-card{transition:border-color .2s,transform .2s}.ot-boats button.ot-boat-card:hover{transform:translateY(-2px)}}
+
+/* Shared workspace navigation */
+.ro-nav-group{margin-bottom:5px}.ro-nav-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 10px;border:0;background:transparent;color:#d5e5d5;font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer;border-radius:9px}.ro-nav-toggle:hover,.ro-nav-toggle:focus-visible{background:#174a35;color:white}.ro-nav-toggle svg{transition:transform .15s}.ro-chevron-open{transform:rotate(180deg)}.ro-nav-group .ro-nav-item{padding-left:18px}.ro-toolbar-actions{flex-wrap:wrap;align-items:center}.ro-panel-toolbar h2,.ro-panel-toolbar h3{margin:0}.ro-btn,.ro-icon-btn{min-height:36px}.ro-input:focus-visible,.ro-icon-btn:focus-visible,.ro-nav-toggle:focus-visible{outline:2px solid #0B480D;outline-offset:2px}.ro-sidebar .ro-nav-toggle:focus-visible{outline-color:#D5E89B}.ro-topbar-user details{position:relative}.ro-topbar-user summary{cursor:pointer;list-style:none}.ro-account-menu{position:absolute;right:0;top:calc(100% + 8px);background:white;border:1px solid var(--ro-border);border-radius:12px;padding:10px;display:grid;gap:8px;min-width:170px;box-shadow:var(--ro-shadow-lg)}@media(max-width:700px){.ro-content{padding:14px 12px 40px}.ro-topbar{padding:12px;gap:8px}.ro-topbar p{display:none}.ro-topbar h1{font-size:16px}.ro-topbar-user>span{display:none}.ro-btn,.ro-icon-btn{min-height:44px}.ro-search-box{min-width:0;flex-basis:100%}.ro-toolbar-actions{max-width:100%}.ro-panel-toolbar{padding:12px}.ro-modal-overlay{padding:0}.ro-modal{min-height:100dvh;max-width:100%;border-radius:0}}
