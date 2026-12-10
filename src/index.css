@@ -438,3 +438,5 @@ body {
 .ro-hotel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
 @media(prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.ot-boats{display:grid;gap:18px}.ot-boat-tabs{display:flex;gap:8px;flex-wrap:wrap}.ot-boat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.ot-boat-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:9px;padding:20px;color:inherit}.ot-boat-card small{color:#0B480D}.ot-boats button.ot-boat-card:hover{border-color:#0B480D}.ot-boats details summary{cursor:pointer;padding:12px}
