@@ -5,6 +5,7 @@ const roles = {
   super_admin: 'Superadministrador',
   admin: 'Administrador',
   host: 'Anfitrión',
+  guest: 'Viajero',
   editor: 'Editor',
   marketing: 'Marketing',
   support: 'Soporte',
@@ -13,7 +14,7 @@ const roles = {
 
 const profiles = {
   key: "profiles",
-  label: "Usuarios del panel",
+  label: "Usuarios y roles",
   icon: Users,
   group: "Config y personas",
   path: "/config/profiles",
