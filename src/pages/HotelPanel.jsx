@@ -30,7 +30,7 @@ export default function HotelPanel({ userId }) {
         if (hosts?.length) {
           const { data: assignments, error: assignmentError } = await supabase.from('accommodation_hosts').select('accommodations(*)').in('host_id', hosts.map(h => h.id));
           if (assignmentError) throw assignmentError;
-          rows = [...new Map((assignments || []).filter(a => a.accommodations).map(a => [a.accommodations.id, a.accommodations])).values()];
+          rows = [...new Map((assignments || []).filter(a => a.accommodations && !a.accommodations.archived_at).map(a => [a.accommodations.id, a.accommodations])).values()];
         }
         if (!cancelled) { setHotels(rows); setSelected(prev => rows.some(h => h.id === prev) ? prev : rows[0]?.id || ''); }
       } catch (e) { if (!cancelled) setError(e.message); }
