@@ -58,7 +58,7 @@ function AccommodationDetail({ accommodation, saving, onBack, onSave, onDelete }
             </div>
             <div className="ro-modal-body">
               <p>
-                ¿Archivar <strong>{accommodation.name}</strong>? Se ocultará de la landing y conservará sus habitaciones, reservas e historial.
+                ¿Archivar <strong>{accommodation.name}</strong>? Se retirará del listado de alojamientos y del catálogo público. Conservará sus habitaciones, reservas e historial.
               </p>
             </div>
             <div className="ro-modal-footer">
@@ -94,7 +94,7 @@ export default function AccommodationsPage() {
   const reload = useCallback(async () => {
     setLoading(true);
     setLoadError(null);
-    const { data, error } = await supabase.from('accommodations').select('*').order('name', { ascending: true });
+    const { data, error } = await supabase.from('accommodations').select('*').is('archived_at', null).order('name', { ascending: true });
     if (error) setLoadError(error.message);
     setList(data || []);
     setLoading(false);
@@ -135,12 +135,12 @@ export default function AccommodationsPage() {
   }
 
   async function handleDeleteAccommodation() {
-    const { error } = await supabase.from('accommodations').update({active:false}).eq('id', active.id).select('id').single();
+    const { error } = await supabase.from('accommodations').update({active:false, archived_at:new Date().toISOString()}).eq('id', active.id).select('id').single();
     if (error) {
       setToast({ type: 'error', msg: error.message });
       return;
     }
-    setToast({ type: 'success', msg: 'Alojamiento oculto del catálogo. Historial conservado.' });
+    setToast({ type: 'success', msg: 'Alojamiento archivado. Se retiró del listado y se conservó su historial.' });
     setParams({}, { replace: true });
     setActive(null);
     reload();
