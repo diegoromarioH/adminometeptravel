@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { LayoutGrid, KeyRound, Building2, DollarSign, ChevronDown, Inbox, Users, MapPin, Megaphone, BarChart3, Settings, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { LayoutGrid, KeyRound, Building2, DollarSign, ChevronDown, Inbox, Users, MapPin, Megaphone, BarChart3, Settings, PanelLeftClose, PanelLeftOpen, Mail } from 'lucide-react';
 import { TABLES, GROUPS } from '../config/tables';
 
 // Páginas que no están ligadas a una sola tabla de Supabase (por ejemplo,
@@ -8,7 +8,7 @@ import { TABLES, GROUPS } from '../config/tables';
 // TABLES. Se agregan aquí a mano para que sí salgan en el menú, agrupadas
 // igual que el resto.
 const NAV_GROUPS = [
- {label:'Operaciones',keys:['requests','reservations','contact_messages']},
+ {label:'Operaciones',keys:['requests','reservations','contact_messages','communications']},
  {label:'Alianzas y catálogo',keys:['accommodations','host-accounts','experiences','tour_guides']},
  {label:'Comunidad',keys:['profiles','newsletters']},
  {label:'Destino y movilidad',keys:['destinations','travel_guides','events','boat_operators','land_transport_routes','motorcycles']},
@@ -19,6 +19,7 @@ const NAV_GROUPS = [
 ];
 const GROUP_ICONS = [Inbox, Building2, Users, MapPin, Megaphone, DollarSign, BarChart3, Settings];
 const EXTRA_PAGES = [
+ {key:'communications',label:'Comunicaciones',icon:Mail,path:'/comunicaciones'},
  {key:'finance-dashboard',label:'Dashboard de finanzas',icon:DollarSign,path:'/finanzas'},
  {key:'commission-collections',label:'Comisiones y cobros',icon:DollarSign,path:'/finanzas/collections'},
  {key:'host-accounts',label:'Anfitriones e invitaciones',icon:KeyRound,path:'/alojamiento/host-accounts'},
