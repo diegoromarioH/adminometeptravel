@@ -116,9 +116,9 @@ export default function App() {
             <Route path="/alojamiento/accommodation-hosts" element={<AccommodationHostsPage />} />
             <Route path="/alojamiento/policies" element={<AccommodationPoliciesPage />} />
             <Route path="/movilidad/motorcycles" element={<MotorcyclesPage />} />
-            <Route path="/movilidad/boat-routes" element={<BoatRoutesPage />} />
+            <Route path="/movilidad/boat-routes" element={<Navigate to='/movilidad/boat-operators' replace />} />
             <Route path="/movilidad/boat-operators" element={<BoatOperatorsPage />} />
-            <Route path="/movilidad/boat-schedules" element={<BoatSchedulesPage />} />
+            <Route path="/movilidad/boat-schedules" element={<Navigate to='/movilidad/boat-operators' replace />} />
             <Route path="/movilidad/land-routes" element={<LandTransportRoutesPage />} />
             <Route path="/movilidad/land-schedules" element={<LandTransportSchedulesPage />} />
             <Route path="/contenido/experiences" element={<ExperiencesPage />} />
