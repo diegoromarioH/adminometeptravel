@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { FIELD } from '../lib/fieldTypes';
 import JsonField from './JsonField';
 import ImageUploadField from './ImageUploadField';
@@ -8,6 +8,18 @@ import PolicyField from './PolicyField';
 import IconSelectField from './IconSelectField';
 import RichTextField from './RichTextField';
 
+const DAYS=[['lun','Lunes'],['mar','Martes'],['mie','Miércoles'],['jue','Jueves'],['vie','Viernes'],['sab','Sábado'],['dom','Domingo']];
+function ArrayOptions({field,value,onChange}){
+ const [draft,setDraft]=useState('');
+ const selected=Array.isArray(value)?value:[];
+ const isDays=field.key==='days';
+ const options=isDays?DAYS: (field.options||[]).map(o=>typeof o==='object'?[o.value,o.label]:[o,o]);
+ const known=new Set(options.map(o=>o[0]));
+ const all=[...options,...selected.filter(v=>!known.has(v)).map(v=>[v,v])];
+ function toggle(v){onChange(selected.includes(v)?selected.filter(x=>x!==v):[...selected,v])}
+ function add(){const v=draft.trim();if(v&&!selected.includes(v))onChange([...selected,v]);setDraft('')}
+ return <div style={{display:'grid',gap:10}}>{isDays&&<div style={{display:'flex',gap:6,flexWrap:'wrap'}}>{[['Todos los días',DAYS],['Lunes a viernes',DAYS.slice(0,5)],['Fin de semana',DAYS.slice(5)],['Limpiar',[]]].map(([label,days])=><button key={label} type="button" className="ro-btn ro-btn-ghost" onClick={()=>onChange(days.map(d=>d[0]))}>{label}</button>)}</div>}<div style={{display:'flex',flexWrap:'wrap',gap:8}}>{all.map(([v,label])=><label key={v} style={{display:'inline-flex',alignItems:'center',gap:7,padding:'8px 12px',border:'1px solid var(--ro-border)',borderRadius:9,background:selected.includes(v)?'var(--ro-lake-dim)':'var(--ro-surface)'}}><input type="checkbox" checked={selected.includes(v)} onChange={()=>toggle(v)}/>{label}</label>)}</div>{!isDays&&!field.options&&<div style={{display:'flex',gap:8}}><input className="ro-input" value={draft} placeholder="Agregar una opción" onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();add()}}}/><button type="button" className="ro-btn ro-btn-ghost" onClick={add}>Agregar</button></div>}</div>
+}
 // Dibuja el control correcto según field.type. fkOptions trae las opciones
 // ya cargadas para los campos FK (ver DataTable.jsx). tableKey se usa como
 // carpeta dentro del bucket de Storage para los campos de imagen/galería.
@@ -93,15 +105,7 @@ export default function FieldInput({ field, value, onChange, fkOptions, tableKey
     case FIELD.RICHTEXT:
       return <RichTextField field={field} value={value} onChange={onChange} />;
     case FIELD.ARRAY:
-      return (
-        <input
-          type="text"
-          placeholder="separa cada valor con comas"
-          value={Array.isArray(value) ? value.join(', ') : value || ''}
-          onChange={(e) => onChange(e.target.value)}
-          className="ro-input"
-        />
-      );
+      return <ArrayOptions field={field} value={value} onChange={onChange}/>;
     case FIELD.SELECT:
       return (
         <select value={value ?? ''} onChange={(e) => onChange(e.target.value)} className="ro-input">
