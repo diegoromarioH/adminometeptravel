@@ -140,7 +140,8 @@ export default function AccommodationsPage() {
       setToast({ type: 'error', msg: error.message });
       return;
     }
-    setToast({ type: 'success', msg: 'Alojamiento archivado. Historial conservado.' });
+    setToast({ type: 'success', msg: 'Alojamiento oculto del catálogo. Historial conservado.' });
+    setParams({}, { replace: true });
     setActive(null);
     reload();
   }
@@ -196,7 +197,7 @@ export default function AccommodationsPage() {
                 <th>Tipo</th>
                 <th>Zona</th>
                 <th>Precio desde</th>
-                <th>Activo</th>
+                <th>Publicación</th>
                 <th>Destacado</th>
               </tr>
             </thead>
@@ -216,7 +217,7 @@ export default function AccommodationsPage() {
                   <td>{row.price_from ? `$${row.price_from}` : '—'}</td>
                   <td>
                     <span className={`ro-badge ${row.active ? 'ro-badge-on' : 'ro-badge-off'}`}>
-                      {row.active ? 'Sí' : 'No'}
+                      {row.active ? 'Publicado' : 'Oculto'}
                     </span>
                   </td>
                   <td>
