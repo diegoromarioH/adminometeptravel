@@ -507,3 +507,37 @@ form.ro-panel > .ro-btn { margin-block:8px; }
 .ro-panel + .ro-panel{margin-top:20px;}
 .ro-panel > .ro-btn{margin:12px var(--ro-panel-inset);}
 @media(max-width:700px){:root{--ro-panel-inset:16px;--ro-section-gap:16px;}.ro-panel > section{padding:14px;}.ro-modal-body{padding:20px 16px;}.ro-panel > h3{font-size:17px;}}
+
+/* Compact operations workspace */
+.ro-sidebar{width:220px;transition:width .22s ease;overflow-x:hidden}
+.ro-sidebar-brand{padding:16px 12px;gap:9px;white-space:nowrap}
+.ro-sidebar-brand .ro-brand-mark{width:36px;height:36px;object-fit:contain}
+.ro-sidebar .ro-brand-title{font-size:14px}.ro-sidebar .ro-brand-sub{font-size:11px}
+.ro-sidebar .ro-nav{padding:8px 9px 16px;min-height:0;overflow-y:auto}
+.ro-sidebar .ro-nav-group{margin-bottom:3px}
+.ro-sidebar .ro-nav-toggle,.ro-sidebar .ro-nav-item,.ro-collapse-toggle{display:flex;align-items:center;gap:9px;min-height:40px;padding:9px 10px;font-size:12.5px;white-space:nowrap}
+.ro-sidebar .ro-nav-toggle span{flex:1;text-align:left}.ro-sidebar svg{flex-shrink:0}
+.ro-sidebar .ro-nav-group .ro-nav-item{padding-left:12px}
+.ro-sidebar .ro-nav-group .ro-nav-toggle~.ro-nav-item{padding-left:24px;white-space:normal}
+.ro-collapse-toggle{margin:0 9px 5px;border:0;background:transparent;color:#d5e5d5;border-radius:8px;cursor:pointer;text-align:left}
+.ro-collapse-toggle:hover{background:#174a35}
+.ro-sidebar-compact{width:68px}
+.ro-sidebar-compact .ro-sidebar-brand{justify-content:center;padding-inline:0}
+.ro-sidebar-compact .ro-sidebar-brand>div,.ro-sidebar-compact .ro-nav-item span,.ro-sidebar-compact .ro-nav-toggle span,.ro-sidebar-compact .ro-nav-toggle svg:last-child,.ro-sidebar-compact .ro-collapse-toggle span{display:none}
+.ro-sidebar-compact .ro-nav-item,.ro-sidebar-compact .ro-nav-toggle,.ro-sidebar-compact .ro-collapse-toggle{justify-content:center;padding-inline:0!important}
+.ro-dashboard{gap:20px}.ro-dashboard-hero{background:linear-gradient(120deg,#062c20,#174a35);border-radius:18px;padding:24px}.ro-dashboard-hero p{color:#d5e5d5;line-height:1.6}
+.ro-dashboard .ro-stat-card{min-height:96px;padding:18px;border-radius:15px;min-width:0}
+.ro-dashboard .ro-stat-card-body{min-width:0}.ro-dashboard .ro-stat-card-label{white-space:normal}
+.ro-dashboard-groups{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.ro-dashboard .ro-group-card{border-radius:14px;padding:18px}
+.ro-sidebar :is(button,a):focus-visible{outline:2px solid #d5e89b;outline-offset:-2px}
+@media(max-width:900px){.ro-sidebar{transition:transform .2s ease,width .2s ease}.ro-sidebar-compact{width:68px}}
+@media(max-width:700px){.ro-dashboard-hero{padding:20px}.ro-dashboard .ro-stat-card{min-height:82px}.ro-sidebar .ro-nav-toggle,.ro-sidebar .ro-nav-item,.ro-collapse-toggle{min-height:44px}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes ro-workspace-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+ .ro-dashboard .ro-stat-card,.ro-dashboard .ro-group-card,.ro-dashboard-hero{animation:ro-workspace-enter .3s ease both;transition:transform .18s ease,box-shadow .18s ease}
+ .ro-dashboard .ro-stat-card:nth-child(2n){animation-delay:45ms}
+ .ro-dashboard .ro-stat-card:hover,.ro-dashboard .ro-group-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px #062c2012}
+ .ro-nav-toggle~.ro-nav-item{animation:ro-workspace-enter .18s ease both}
+ .ro-btn,.ro-icon-btn,.ro-nav-item{transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+}
