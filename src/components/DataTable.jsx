@@ -43,7 +43,7 @@ function useTableData(table) {
 // Componente único que renderiza el CRUD completo de una tabla, dirigido por
 // la configuración (table). Todas las páginas en src/pages/ son una línea de
 // código que le pasan su config a este mismo componente.
-export default function DataTable({ table, rowFilter, compareRows, initialRecord, onChanged, newLabel, hideRows = false }) {
+export default function DataTable({ table, rowFilter, compareRows, initialRecord, onChanged, newLabel, hideRows = false, compact = false }) {
   const { rows, loading, error, reload } = useTableData(table);
   const [search, setSearch] = useState('');
   const [editing, setEditing] = useState(initialRecord); // undefined = cerrado, null = nuevo
@@ -123,27 +123,28 @@ export default function DataTable({ table, rowFilter, compareRows, initialRecord
   return (
     <div className="ro-panel">
       <div className="ro-panel-toolbar">
-        <div className="ro-search-box">
+        {!compact && <div className="ro-search-box">
           <Search size={16} />
           <input
             placeholder={`Buscar en ${table.label.toLowerCase()}…`}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-        </div>
+        </div>}
         <div className="ro-toolbar-actions">
           <span className="ro-row-count">{filtered.length} registro{filtered.length === 1 ? '' : 's'}</span>
-          <button className="ro-btn ro-btn-ghost" onClick={reload} title="Recargar">
+          {!compact && <button className="ro-btn ro-btn-ghost" onClick={reload} title="Recargar" aria-label="Recargar">
             <RefreshCw size={15} />
-          </button>
-          <button
+          </button>}
+          {!compact && <button
             className="ro-btn ro-btn-ghost"
+            aria-label="Exportar a CSV"
             title="Exportar a CSV"
             disabled={!filtered.length}
             onClick={() => exportToCSV(table.key, filtered, table.columns.filter((c) => c.type !== FIELD.JSON))}
           >
             <Download size={15} />
-          </button>
+          </button>}
           {!table.readOnly && (
             <button className="ro-btn ro-btn-primary" onClick={() => setEditing(null)}>
               <Plus size={16} /> {newLabel || "Nuevo"}
@@ -172,7 +173,7 @@ export default function DataTable({ table, rowFilter, compareRows, initialRecord
       {!hideRows && !loading &&
         !error &&
         (filtered.length === 0 ? (
-          <div className="ro-empty">Sin registros todavía. {!table.readOnly && 'Crea el primero con “Nuevo”.'}</div>
+          <div className="ro-empty">{search ? "No se encontraron coincidencias." : compact ? "Sin horarios registrados." : "Sin registros todavía."} {!search && !compact && !table.readOnly && 'Crea el primero con “Nuevo”.'}</div>
         ) : (
           <div className="ro-table-wrap">
             <table className="ro-table">
@@ -187,7 +188,7 @@ export default function DataTable({ table, rowFilter, compareRows, initialRecord
               </thead>
               <tbody>
                 {filtered.map((row) => (
-                  <tr key={row.id} onClick={() => setEditing(row)} className="ro-row-clickable">
+                  <tr key={row.id} onClick={() => setEditing(row)} tabIndex={0} onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==="Enter"||e.key===" ")){e.preventDefault();setEditing(row)}}} className="ro-row-clickable">
                     {table.imageField && (
                       <td className="ro-thumb-col">
                         {row[table.imageField] ? (
