@@ -8,9 +8,10 @@ const groups = [
   ['admin', 'Administradores'],
   ['super_admin', 'Superadministradores'],
   ['host', 'Anfitriones'],
+  ['guest', 'Viajeros'],
   ['other', 'Otros roles'],
 ];
-const primaryRoles = new Set(['admin', 'super_admin', 'host']);
+const primaryRoles = new Set(['admin', 'super_admin', 'host', 'guest']);
 
 export default function ProfilesPage() {
   const [group, setGroup] = useState('admin');
