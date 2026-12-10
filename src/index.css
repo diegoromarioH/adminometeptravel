@@ -541,3 +541,29 @@ form.ro-panel > .ro-btn { margin-block:8px; }
  .ro-nav-toggle~.ro-nav-item{animation:ro-workspace-enter .18s ease both}
  .ro-btn,.ro-icon-btn,.ro-nav-item{transition:background-color .15s ease,color .15s ease,border-color .15s ease}
 }
+
+/* Communications: scoped layout */
+.comms-page{min-width:0}
+.comms-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #dbe3d9;padding-bottom:10px}
+.comms-tabs button{border:1px solid transparent;border-radius:10px;padding:10px 16px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.comms-tabs button[aria-pressed=true]{background:#e4efe5;color:#174a35;border-color:#cbded0;font-weight:600}
+.comms-rule{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #dbe3d9;min-width:0}
+.comms-rule-text{display:grid;gap:4px;min-width:0;flex:1}
+.comms-rule-text small{opacity:.72;overflow-wrap:anywhere}
+.comms-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.comms-actions small{width:50px}
+.comms-switch{width:44px;height:26px;min-width:44px;padding:3px;border:0;border-radius:20px;background:#9ca3af;cursor:pointer;display:flex;align-items:center;box-sizing:border-box}
+.comms-switch span{display:block;width:20px;height:20px;border-radius:50%;background:white;transition:transform .15s}
+.comms-switch.is-on{background:#16865c}
+.comms-switch.is-on span{transform:translateX(18px)}
+.comms-switch:disabled{opacity:.6;cursor:wait}
+.comms-dialog{box-sizing:border-box;width:min(720px,calc(100% - 32px));max-height:90dvh;overflow:auto;padding:0;border:1px solid #dbe3d9;border-radius:18px;background:#fff;color:#17352a;box-shadow:0 24px 80px #0004;margin:auto}
+.comms-dialog:not([open]){display:none}
+.comms-dialog::backdrop{background:#10291f99;backdrop-filter:blur(3px)}
+.comms-dialog-inner{display:grid;gap:16px;padding:24px}
+.comms-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.comms-dialog-header h2{margin:4px 0}
+.comms-page input:not([type=checkbox]),.comms-page textarea{box-sizing:border-box;min-width:0;max-width:100%;padding:12px;border:1px solid #cbd8cf;border-radius:9px;background:#fff;color:#17352a;font:inherit}
+.comms-page textarea{resize:vertical}
+.comms-page button:focus-visible{outline:2px solid #16865c;outline-offset:3px}
+@media(max-width:640px){.comms-rule{align-items:flex-start;flex-direction:column;gap:10px}.comms-actions{width:100%;flex-wrap:wrap}.comms-actions small{width:auto}.comms-dialog-inner{padding:16px}.comms-tabs button{padding:9px 10px;font-size:13px}}
