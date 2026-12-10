@@ -10,6 +10,8 @@ import HostAccountsPage from './HostAccountsPage';
 import CommissionCollectionsPage from './CommissionCollectionsPage';
 import DataTable from '../components/DataTable';
 import benefits from '../config/tables/benefits';
+import EditForm from '../components/EditForm';
+import hostsTable from '../config/tables/hosts';
 import Toast from '../components/Toast';
 import { useSearchParams } from 'react-router-dom';
 
@@ -85,6 +87,9 @@ export default function AccommodationsPage() {
   const [active, setActive] = useState(null); // null = lista, {} = nuevo, fila = ficha
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState(null);
+  const [hosts,setHosts]=useState([]),[hostId,setHostId]=useState(''),[choosing,setChoosing]=useState(false),[newHost,setNewHost]=useState(false);
+  async function chooseHost(){const {data,error}=await supabase.from('hosts').select('id,display_name,email').eq('active',true).order('display_name');if(error){setToast({type:'error',msg:error.message});return}setHosts(data||[]);setHostId('');setChoosing(true)}
+  async function saveHost(payload){setSaving(true);const {data,error}=await supabase.from('hosts').insert({...payload,active:true}).select('id,display_name,email').single();setSaving(false);if(error){setToast({type:'error',msg:error.message});return}setHosts(old=>[...old,data]);setHostId(data.id);setNewHost(false)}
 
   const reload = useCallback(async () => {
     setLoading(true);
@@ -114,6 +119,7 @@ export default function AccommodationsPage() {
       ? supabase.from('accommodations').insert({...payload,active:false}).select().single()
       : supabase.from('accommodations').update(payload).eq('id', active.id).select().single();
     const { data, error } = await query;
+    if (!error && isNew) { const link=await supabase.from('accommodation_hosts').insert({accommodation_id:data.id,host_id:hostId,is_primary:true}); if(link.error){setSaving(false);setActive(data);setParams({hotel:data.id});setToast({type:'error',msg:'Ficha guardada como borrador, pero falta vincular anfitrión: '+link.error.message});reload();return} }
     setSaving(false);
     if (error) {
       setToast({ type: 'error', msg: error.message });
@@ -121,9 +127,10 @@ export default function AccommodationsPage() {
     }
     setToast({
       type: 'success',
-      msg: isNew ? 'Ficha creada y oculta. Agrega habitaciones, asigna un anfitrión y publica cuando esté completa.' : 'Cambios guardados.',
+      msg: isNew ? 'Ficha creada con anfitrión. Agrega habitaciones y publica cuando esté completa.' : 'Cambios guardados.',
     });
     setActive(data);
+    setParams({hotel:data.id});
     reload();
   }
 
@@ -159,7 +166,7 @@ export default function AccommodationsPage() {
 
   return (
     <div className="ro-panel">
-      <div className="ro-panel-toolbar"><h2>Alojamientos</h2><button className="ro-btn ro-btn-ghost" onClick={()=>setParams({})}>Listado</button><button className="ro-btn ro-btn-ghost" onClick={()=>setParams({section:'hosts'})}>Invitar anfitrión</button><button className="ro-btn ro-btn-ghost" onClick={()=>setParams({section:'review'})}>Pendientes de revisión</button></div>
+      <div className="ro-panel-toolbar"><h2>Alojamientos</h2><button className="ro-btn ro-btn-ghost" onClick={()=>setParams({})}>Listado</button><button className="ro-btn ro-btn-ghost" onClick={()=>setParams({section:'review'})}>Pendientes de revisión</button></div>
       {hubSection === 'hosts' && <HostAccountsPage />}
       {hubSection === 'review' && <ListingSubmissions admin onApproved={reload} />}
       {hubSection === 'list' && <>
@@ -168,7 +175,7 @@ export default function AccommodationsPage() {
           <Search size={16} />
           <input placeholder="Buscar alojamientos…" value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
-        <button className="ro-btn ro-btn-primary" onClick={() => setActive({})}>
+        <button className="ro-btn ro-btn-primary" onClick={chooseHost}>
           <Plus size={16} /> Nuevo alojamiento
         </button>
       </div>
@@ -225,6 +232,7 @@ export default function AccommodationsPage() {
       )}
 
       </>}
+      {choosing&&<div className="ro-modal-overlay"><div className="ro-modal ro-modal-sm"><div className="ro-modal-header"><h3>1. Seleccionar anfitrión</h3></div><div className="ro-modal-body"><label>Anfitrión existente<select className="ro-input" value={hostId} onChange={e=>setHostId(e.target.value)}><option value="">Seleccionar</option>{hosts.map(h=><option key={h.id} value={h.id}>{h.display_name} {h.email||''}</option>)}</select></label><button className="ro-btn ro-btn-ghost" onClick={()=>setNewHost(true)}>Crear anfitrión</button></div><div className="ro-modal-footer"><button className="ro-btn ro-btn-ghost" onClick={()=>setChoosing(false)}>Cancelar</button><button className="ro-btn ro-btn-primary" disabled={!hostId} onClick={()=>{setChoosing(false);setActive({})}}>Continuar a alojamiento</button></div></div></div>}{newHost&&<EditForm table={{...hostsTable,columns:hostsTable.columns.filter(c=>!['bank_accounts','active'].includes(c.key))}} record={null} fkOptions={{}} saving={saving} onSave={saveHost} onCancel={()=>setNewHost(false)}/>}
       <Toast toast={toast} onClose={() => setToast(null)} />
     </div>
   );
