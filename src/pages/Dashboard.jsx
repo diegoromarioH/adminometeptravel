@@ -5,7 +5,8 @@ import { supabase } from '../lib/supabaseClient';
 import { TABLES, GROUPS } from '../config/tables';
 
 // Tablas más relevantes para las tarjetas grandes de resumen.
-const HIGHLIGHTS = ['requests', 'reservations', 'accommodations', 'homepage_banners'];
+const HIGHLIGHTS = ['requests', 'reservations', 'accommodations', 'experiences', 'profiles', 'newsletters'];
+const LABELS = {requests:'Solicitudes nuevas',reservations:'Reservaciones totales',accommodations:'Alojamientos activos',experiences:'Experiencias totales',profiles:'Viajeros registrados',newsletters:'Suscriptores activos'};
 const QUICK_ACTIONS=[['Editar landing','/marketing/homepage-banners'],['Revisar alojamientos','/alojamiento/accommodations'],['Invitar anfitrión','/alojamiento/accommodations?section=hosts'],['Gestionar solicitudes','/ventas/requests'],['Registrar reservas','/ventas/reservations'],['Dashboard de finanzas','/finanzas']];
 
 export default function Dashboard() {
@@ -21,7 +22,12 @@ export default function Dashboard() {
       const failures = [];
       await Promise.all(
         TABLES.filter(t=>HIGHLIGHTS.includes(t.key)).map(async (t) => {
-          const { count, error } = await supabase.from(t.key).select('*', { count: 'exact', head: true });
+          let query = supabase.from(t.key).select('*', { count: 'exact', head: true });
+          if(t.key==='requests') query=query.eq('status','received');
+          if(t.key==='accommodations') query=query.eq('active',true).is('archived_at',null);
+          if(t.key==='profiles') query=query.eq('role','guest');
+          if(t.key==='newsletters') query=query.eq('active',true);
+          const { count, error } = await query;
           if (error) failures.push(t.label);
           results[t.key] = error ? null : count ?? 0;
         })
@@ -46,18 +52,18 @@ export default function Dashboard() {
       {errors.length > 0 && <div className="ro-alert" role="alert">No se pudieron consultar: {errors.join(', ')}. Recarga para reintentar.</div>}
       <div className="ro-dashboard-hero">
         <div>
-          <h2>Hola de nuevo 👋</h2>
-          <p>Este es el estado general de Ometepe Travel en este momento.</p>
+          <h2>Tu centro de operaciones</h2>
+          <p>Gestiona las prioridades del día y consulta el estado de tu comunidad y catálogo.</p>
         </div>
         {!loading && typeof pendingRequests === 'number' && (
           <Link to="/ventas/requests" className="ro-hero-stat">
             <span className="ro-hero-stat-value">{pendingRequests}</span>
-            <span className="ro-hero-stat-label">solicitudes en total</span>
+            <span className="ro-hero-stat-label">solicitudes nuevas</span>
           </Link>
         )}
       </div>
 
-      <div className="ro-dashboard-grid">
+      <div className="ro-dashboard-grid" style={{gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:16}}>
         {highlightTables.map((t) => {
           const Icon = t.icon;
           return (
@@ -67,7 +73,7 @@ export default function Dashboard() {
               </div>
               <div className="ro-stat-card-body">
                 <div className="ro-stat-card-value">{loading ? '—' : counts[t.key] ?? '—'}</div>
-                <div className="ro-stat-card-label">{t.label}</div>
+                <div className="ro-stat-card-label">{LABELS[t.key] || t.label}</div>
               </div>
               <ArrowRight size={16} className="ro-stat-card-arrow" />
             </Link>
@@ -75,7 +81,7 @@ export default function Dashboard() {
         })}
       </div>
 
-      <div className="ro-dashboard-groups">{QUICK_ACTIONS.map(([label,path])=><Link className="ro-group-card" to={path} key={path}><h3>{label}</h3><ArrowRight size={18}/></Link>)}</div>
+      <h3 style={{margin:"12px 0 0"}}>Accesos rápidos</h3><div className="ro-dashboard-groups">{QUICK_ACTIONS.map(([label,path])=><Link className="ro-group-card" to={path} key={path}><h3>{label}</h3><ArrowRight size={18}/></Link>)}</div>
     </div>
   );
 }
