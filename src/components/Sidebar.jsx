@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { LayoutGrid, KeyRound, Building2, DollarSign, ChevronDown } from 'lucide-react';
+import { LayoutGrid, KeyRound, Building2, DollarSign, ChevronDown, Inbox, Users, MapPin, Megaphone, BarChart3, Settings, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { TABLES, GROUPS } from '../config/tables';
 
 // Páginas que no están ligadas a una sola tabla de Supabase (por ejemplo,
@@ -17,6 +17,7 @@ const NAV_GROUPS = [
  {label:'Estadísticas',keys:['analytics_events','conversion_funnel_events']},
  {label:'Configuración',keys:['site_settings','automation_rules','automation_logs','audit_logs']},
 ];
+const GROUP_ICONS = [Inbox, Building2, Users, MapPin, Megaphone, DollarSign, BarChart3, Settings];
 const EXTRA_PAGES = [
  {key:'finance-dashboard',label:'Dashboard de finanzas',icon:DollarSign,path:'/finanzas'},
  {key:'commission-collections',label:'Comisiones y cobros',icon:DollarSign,path:'/finanzas/collections'},
@@ -26,20 +27,22 @@ const EXTRA_PAGES = [
 export default function Sidebar({ open, onClose }) {
   const location=useLocation();
   const [expanded,setExpanded]=useState({});
+  const [compact,setCompact]=useState(false);
   return (
     <>
-      <aside className={`ro-sidebar ${open ? 'ro-sidebar-open' : ''}`}>
+      <aside className={`ro-sidebar ${compact?'ro-sidebar-compact':''} ${open ? 'ro-sidebar-open' : ''}`}>
         <div className="ro-sidebar-brand">
-          <span className="ro-brand-mark">OT</span>
+          <img className="ro-brand-mark" src="/brand/icon-color.svg" alt="Ometepe Travel"/>
           <div>
-            <div className="ro-brand-title">Centro de operaciones</div>
-            <div className="ro-brand-sub">Ometepe Travel</div>
+            <div className="ro-brand-title">Ometepe Travel</div>
+            <div className="ro-brand-sub">Operaciones</div>
           </div>
         </div>
+        <button type="button" className="ro-collapse-toggle" aria-label={compact?"Expandir menú":"Contraer menú"} title={compact?"Expandir menú":"Contraer menú"} onClick={()=>setCompact(v=>!v)}>{compact?<PanelLeftOpen size={18}/>:<PanelLeftClose size={18}/>}<span>Contraer menú</span></button>
         <nav className="ro-nav">
           <div className="ro-nav-group">
             <NavLink
-              to="/"
+              to="/" title="Resumen general"
               end
               onClick={onClose}
               className={({ isActive }) => `ro-nav-item ${isActive ? 'ro-nav-item-active' : ''}`}
@@ -48,9 +51,9 @@ export default function Sidebar({ open, onClose }) {
               <span>Resumen general</span>
             </NavLink>
           </div>
-          {NAV_GROUPS.map((group) => { const items=group.keys.map(key=>[...TABLES,...EXTRA_PAGES].find(t=>t.key===key)).filter(Boolean); const active=items.some(t=>location.pathname===t.path); const shown=expanded[group.label]??(active || group.label==='Operaciones'); return (
+          {NAV_GROUPS.map((group,index) => { const GroupIcon=GROUP_ICONS[index]; const items=group.keys.map(key=>[...TABLES,...EXTRA_PAGES].find(t=>t.key===key)).filter(Boolean); const active=items.some(t=>location.pathname===t.path); const shown=!compact && (expanded[group.label]??active); return (
             <div className="ro-nav-group" key={group.label}>
-              <button type="button" className="ro-nav-toggle" aria-expanded={shown} onClick={()=>setExpanded(old=>({...old,[group.label]:!shown}))}>{group.label}<ChevronDown size={15} className={shown?"ro-chevron-open":""}/></button>
+              <button type="button" className="ro-nav-toggle" aria-expanded={shown} title={group.label} onClick={()=>{setCompact(false);setExpanded({[group.label]:!shown});}}><GroupIcon size={17}/><span>{group.label}</span><ChevronDown size={15} className={shown?"ro-chevron-open":""}/></button>
               {shown && items.map((t) => {
                 const Icon = t.icon;
                 return (
@@ -68,7 +71,7 @@ export default function Sidebar({ open, onClose }) {
             </div>
           )})}
         </nav>
-        <NavLink to="/cuenta" onClick={onClose} className="ro-nav-item" style={{margin:'auto 12px 16px',padding:12}}><KeyRound size={16}/><span>Mi cuenta</span></NavLink>
+        <NavLink to="/cuenta" title="Mi cuenta" onClick={onClose} className="ro-nav-item" style={{margin:'auto 12px 16px',padding:12}}><KeyRound size={16}/><span>Mi cuenta</span></NavLink>
       </aside>
       {open && <div className="ro-sidebar-backdrop" onClick={onClose} />}
     </>
