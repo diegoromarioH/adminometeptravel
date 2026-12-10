@@ -3,6 +3,7 @@ import { FIELD } from '../lib/fieldTypes';
 // Recorta y formatea un valor para mostrarlo en una celda de la tabla.
 export function fmtCell(value, field) {
   if (value === null || value === undefined || value === '') return '—';
+  if (field?.format) return field.format(value);
   if(field?.type===FIELD.TIME && /^\d{2}:\d{2}/.test(String(value))){const [h,m]=String(value).split(':');return (Number(h)%12||12)+':'+m+' '+(Number(h)>=12?'PM':'AM');}
   if (field?.type === FIELD.BOOL) return value ? 'Sí' : 'No';
   if (field?.type === FIELD.JSON) {
