@@ -452,8 +452,8 @@ body {
 .ro-modal-footer { gap:12px; flex-wrap:wrap; }
 .ro-actions-col button { margin:3px 8px 3px 0; }
 .ro-actions-col button:last-child { margin-right:0; }
-.ro-btn + .ro-btn,.ro-icon-btn + .ro-btn,.ro-btn + .ro-icon-btn { margin-inline-start:8px; }
-.ro-toolbar-actions > button,.ro-hotel-actions > button,.ro-modal-footer > button,.ro-image-preview-actions > button,.ro-actions-col > button { margin-inline-start:0; }
+.ro-btn + .ro-btn,.ro-icon-btn + .ro-btn,.ro-btn + .ro-icon-btn,.ro-icon-btn + .ro-icon-btn { margin-inline-start:8px; margin-block-start:6px; }
+.ro-toolbar-actions > button,.ro-hotel-actions > button,.ro-modal-footer > button,.ro-image-preview-actions > button,.ro-panel-toolbar > button,.ot-boat-tabs > button,.ro-room-card-actions > button,.ro-actions-col > button { margin-inline-start:0; margin-block-start:0; }
 .ro-login-card > .ro-btn { display:flex; width:100%; min-height:44px; margin:12px 0 0; justify-content:center; }
 .ro-login-card > a { display:block; margin-top:20px; color:#0B480D; font-size:13px; line-height:1.5; }
 .ro-login-card .ro-field > .ro-btn { display:flex; margin-top:12px; min-height:44px; }
@@ -465,4 +465,24 @@ body {
  .ro-modal-footer > .ro-btn { flex:1 1 120px; }
  .ro-actions-col button { margin-block:5px; }
  .ro-icon-btn { min-width:44px; }
+}
+
+/* Consistent action groups and standalone controls */
+:root { --ro-action-gap:12px; }
+.ro-panel-toolbar,.ro-toolbar-actions,.ro-modal-footer,.ro-hotel-actions,.ro-image-preview-actions,.ot-boat-tabs { gap:var(--ro-action-gap); flex-wrap:wrap; }
+.ro-room-card-actions { gap:8px; }
+.ro-alert { flex-wrap:wrap; gap:10px; }
+.ro-alert > .ro-btn { margin-inline-start:8px; }
+.ro-req-section > .ro-btn { margin-block:12px; max-width:100%; white-space:normal; }
+form.ro-panel > label { display:block; margin-bottom:16px; }
+form.ro-panel > .ro-btn { margin-block:8px; }
+.ro-table td > p > .ro-btn { margin:6px 0 6px 8px; }
+.ro-table td > .ro-btn { margin-block:6px; }
+.ro-login-recovery-link:focus-visible { outline:2px solid #0B480D; outline-offset:4px; border-radius:6px; }
+.ro-login-recovery-link:disabled { opacity:.55; cursor:not-allowed!important; }
+@media(max-width:700px){
+ .ro-panel-toolbar > label { flex:1 1 160px; min-width:0; }
+ .ro-panel-toolbar > label > .ro-input { max-width:100%; }
+ .ro-modal-footer { padding:16px; }
+ .ro-btn { white-space:normal; text-align:center; }
 }
