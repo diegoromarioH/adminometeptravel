@@ -3,7 +3,7 @@ import { FIELD } from '../../lib/fieldTypes';
 
 const boatOperators = {
   key: "boat_operators",
-  label: "Contactos de navieras",
+  label: "Barcos y rutas",
   icon: Phone,
   group: "Movilidad",
   path: "/movilidad/boat-operators",
