@@ -121,7 +121,7 @@ export default function DataTable({ table, rowFilter, compareRows, initialRecord
   }
 
   return (
-    <div className="ro-panel">
+    <div className="ro-panel ro-panel-flush">
       <div className="ro-panel-toolbar">
         {!compact && <div className="ro-search-box">
           <Search size={16} />

@@ -47,13 +47,13 @@ export default function HotelPanel({ userId }) {
     } catch (e) { setError(e.message); }
     finally { setSaving(false); }
   }
-  return <div>
+  return <div className="ro-stack">
     <div className="ro-panel-toolbar"><h2>Mi alojamiento</h2><button className="ro-btn ro-btn-ghost" onClick={() => setVersion(v => v + 1)}>Actualizar</button></div>
     {error && <div className="ro-alert" role="alert">{error}</div>}{message && <p role="status">{message}</p>}
     <ListingSubmissions userId={userId} />
     {loading ? <div className="ro-empty">Cargando tus alojamientos…</div> : !hotels.length ? <div className="ro-panel ro-empty">Comienza con «Crear alojamiento». Cuando la OTA apruebe tu ficha, aparecerá aquí para administrar habitaciones.</div> : <>
-      <label htmlFor="owner-hotel">Alojamiento</label><select id="owner-hotel" className="ro-input" value={selected} onChange={e => { setSelected(e.target.value); setMessage(''); }}>{hotels.map(h => <option key={h.id} value={h.id}>{h.name}</option>)}</select>
-      <p>{hotel?.active ? 'Tu alojamiento está publicado.' : 'Tu alojamiento está oculto. El administrador controla su publicación.'}</p>
+      <div className="ro-owner-select"><label htmlFor="owner-hotel">Alojamiento</label><select id="owner-hotel" className="ro-input" value={selected} onChange={e => { setSelected(e.target.value); setMessage(''); }}>{hotels.map(h => <option key={h.id} value={h.id}>{h.name}</option>)}</select>
+      <p>{hotel?.active ? 'Tu alojamiento está publicado.' : 'Tu alojamiento está oculto. El administrador controla su publicación.'}</p></div>
       {hotel && <><nav className="ro-panel-toolbar" aria-label="Mi ficha">{[["info","Información y políticas"],["rooms","Habitaciones"],["activity","Solicitudes y reservas"]].map(([key,label])=><button className={"ro-btn "+(section===key?"ro-btn-primary":"ro-btn-ghost")} key={key} onClick={()=>setSection(key)}>{label}</button>)}</nav>{section === "info" && <AccommodationForm key={hotel.id} table={ownerTable} record={hotel} saving={saving} onSave={save} />}{section === "rooms" && <AccommodationRoomsPanel key={hotel.id + '-rooms'} accommodationId={hotel.id} accommodationName={hotel.name} />}{section === "activity" && <HotelActivity hotel={hotel} />}</>}
     </>}
   </div>;

@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ro-bg: #F8F7F2;
+  --ro-surface: #ffffff;
+  --ro-surface-2: #f5f8f2;
+  --ro-border: #dce5d9;
+  --ro-text: #062C20;
+  --ro-text-dim: #52665a;
+  --ro-text-faint: #65766b;
+  --ro-sidebar: var(--ro-text);
+  --ro-sidebar-text: #d5e5d5;
+  --ro-sidebar-active: #174a35;
+  --ro-lake: #0B480D;
+  --ro-lake-dim: #eaf1e3;
+  --ro-volcano: var(--ro-lake);
+  --ro-volcano-dim: #eaf1e3;
+  --ro-danger: #dc2b3e;
+  --ro-danger-dim: #fdeced;
+  --ro-success: #16a34a;
+  --ro-success-dim: #e8f8ee;
+  --ro-radius: 14px;
+  --ro-radius-sm: 9px;
+  --ro-shadow: 0 1px 2px rgba(20, 21, 31, 0.04), 0 8px 24px -12px rgba(20, 21, 31, 0.10);
+  --ro-shadow-lg: 0 20px 60px -20px rgba(17, 19, 31, 0.35);
+  --ro-type-caption: 12px;
+  --ro-type-small: 13px;
+  --ro-type-body: 14px;
+  --ro-type-subtitle: 16px;
+  --ro-type-title: 20px;
+  --ro-sage: #A8C69F;
+  --ro-lime: #D5E89B;
+  --ro-font-body: Manrope,system-ui,sans-serif;
+  --ro-font-display: "Bricolage Grotesque",Manrope,sans-serif;
+  --ro-space-8: 8px;
+  --ro-space-12: 12px;
+  --ro-space-16: 16px;
+  --ro-space-24: 24px;
+  --ro-space-32: 32px;
+  --ro-panel-inset: var(--ro-space-24);
+  --ro-section-gap: var(--ro-space-24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ro-font-body);
+  background: var(--ro-bg);
+  color: var(--ro-text);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+button,input,select,textarea {
+  font-family: inherit;
+}
+
+h1,h2,h3,h4,.ro-brand-title {
+  font-family: var(--ro-font-display);
+}

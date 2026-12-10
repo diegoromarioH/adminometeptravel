@@ -128,7 +128,7 @@ export default function RichTextField({ field, value, onChange }) {
         onBlur={sync}
         data-placeholder="Escribe el contenido del artículo…"
       />
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:10,gap:8}}><small>{new DOMParser().parseFromString(snapshot,"text/html").body.textContent.trim().split(/\s+/).filter(Boolean).length} palabras</small><button type="button" className="ro-btn ro-btn-ghost" onClick={()=>{sync();setPreview(v=>!v)}}><Eye size={15}/> {preview?"Cerrar vista previa":"Vista previa"}</button></div>
+      <div className="ro-richtext-status"><small>{new DOMParser().parseFromString(snapshot,"text/html").body.textContent.trim().split(/\s+/).filter(Boolean).length} palabras</small><button type="button" className="ro-btn ro-btn-ghost" onClick={()=>{sync();setPreview(v=>!v)}}><Eye size={15}/> {preview?"Cerrar vista previa":"Vista previa"}</button></div>
       {preview&&<div className="ro-richtext-body" style={{background:"#F8F7F2",color:"#062C20",overflowWrap:"anywhere"}} dangerouslySetInnerHTML={{__html:cleanHtml(snapshot)}}/>}
     </div>
   );

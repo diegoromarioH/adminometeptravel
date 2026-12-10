@@ -106,7 +106,7 @@ export default function LoginPage({ recovery = false, onRecovery = () => {} }) {
           {loading ? <Loader2 size={16} className="ro-spin" /> : null}
           {loading ? 'Ingresando…' : 'Ingresar'}
         </button>
-        <button type="button" className="ro-login-recovery-link" style={{display:"block",margin:"20px auto 0",padding:"8px 4px",border:0,background:"transparent",color:"#0B480D",font:"inherit",fontSize:14,fontWeight:600,cursor:"pointer",textDecoration:"underline",textUnderlineOffset:4}} disabled={loading} onClick={()=>{setError(null);setPassword("");onRecovery(true);}}>¿Olvidaste tu contraseña?</button>
+        <button type="button" className="ro-login-recovery-link" disabled={loading} onClick={()=>{setError(null);setPassword("");onRecovery(true);}}>¿Olvidaste tu contraseña?</button>
       </form>
     </div>
   );
