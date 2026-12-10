@@ -8,7 +8,8 @@ import { TABLES, GROUPS } from '../config/tables';
 // TABLES. Se agregan aquí a mano para que sí salgan en el menú, agrupadas
 // igual que el resto.
 const NAV_GROUPS = [
- {label:'Reservas',keys:['requests','reservations','contact_messages']},
+ {label:'Solicitudes',keys:['contact_messages','requests']},
+ {label:'Reservaciones',keys:['reservations']},
  {label:'Alojamientos',keys:['accommodations']},
  {label:'Experiencias',keys:['experiences','tour_guides']},
  {label:'Contenido',keys:['homepage_banners','pages','destinations','travel_guides','events','blog_posts','media_assets']},
