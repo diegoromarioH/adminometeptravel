@@ -1,12 +1,12 @@
 import React from 'react';
-import { LogOut, Menu } from 'lucide-react';
+import { LogOut, Menu, UserCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabaseClient';
 
 export default function Topbar({ title, subtitle, userEmail, onOpenSidebar }) {
   return (
     <header className="ro-topbar">
-      {onOpenSidebar && <button className="ro-icon-btn ro-only-mobile" onClick={onOpenSidebar}>
+      {onOpenSidebar && <button className="ro-icon-btn ro-only-mobile" onClick={onOpenSidebar} aria-label="Abrir menú">
         <Menu size={20} />
       </button>}
       <div>
@@ -15,10 +15,10 @@ export default function Topbar({ title, subtitle, userEmail, onOpenSidebar }) {
       </div>
       <div className="ro-topbar-user">
         <span>{userEmail}</span>
-        <Link className="ro-btn ro-btn-ghost" to="/cuenta">Mi cuenta</Link>
+        <details><summary className="ro-btn ro-btn-ghost" aria-label="Menú de cuenta"><UserCircle size={18}/> Cuenta</summary><div className="ro-account-menu"><Link className="ro-btn ro-btn-ghost" to="/cuenta" onClick={e=>e.currentTarget.closest("details").open=false}>Mi cuenta</Link>
         <button className="ro-btn ro-btn-ghost" onClick={() => supabase.auth.signOut()}>
           <LogOut size={15} /> Salir
-        </button>
+        </button></div></details>
       </div>
     </header>
   );
