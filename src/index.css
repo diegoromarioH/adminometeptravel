@@ -486,3 +486,24 @@ form.ro-panel > .ro-btn { margin-block:8px; }
  .ro-modal-footer { padding:16px; }
  .ro-btn { white-space:normal; text-align:center; }
 }
+
+/* Panel content rhythm — preserve full-bleed tables and toolbars. */
+:root{--ro-panel-inset:24px;--ro-section-gap:24px;}
+.ro-panel > :is(h1,h2,h3,h4,p,section,form,label,.ro-alert){margin-inline:var(--ro-panel-inset);}
+.ro-panel > :first-child:is(h1,h2,h3,h4,p,section,form,label,.ro-alert){margin-top:var(--ro-panel-inset);}
+.ro-panel > :last-child:is(h1,h2,h3,h4,p,section,form,label,.ro-alert){margin-bottom:var(--ro-panel-inset);}
+.ro-panel > h3{font-size:18px;line-height:1.35;margin-bottom:8px;}
+.ro-panel > p{line-height:1.65;color:var(--ro-text-dim);margin-top:8px;margin-bottom:20px;}
+.ro-panel > section{padding:18px;border:1px solid var(--ro-border);border-radius:12px;margin-block:16px;min-width:0;}
+.ro-panel > section > h4{margin:0 0 12px;font-size:15px;}
+.ro-panel > section > p{margin:0;line-height:1.6;color:var(--ro-text-dim);}
+.ro-panel > section > .ro-table-wrap{border:1px solid var(--ro-border);border-radius:8px;}
+.ro-modal-body > label{display:block;margin-bottom:16px;}
+.ro-modal-body > label > :is(input,select,textarea){display:block;margin-top:8px;width:100%;}
+.ro-modal-body > label + button{margin-top:4px;}
+.ro-modal-body > p{line-height:1.65;overflow-wrap:anywhere;}
+.ro-modal-body > .ro-field:last-child{margin-bottom:0;}
+.ro-panel-toolbar + .ro-panel-toolbar{border-top:0;}
+.ro-panel + .ro-panel{margin-top:20px;}
+.ro-panel > .ro-btn{margin:12px var(--ro-panel-inset);}
+@media(max-width:700px){:root{--ro-panel-inset:16px;--ro-section-gap:16px;}.ro-panel > section{padding:14px;}.ro-modal-body{padding:20px 16px;}.ro-panel > h3{font-size:17px;}}
