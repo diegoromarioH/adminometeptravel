@@ -21,7 +21,7 @@ export default function AccountPage() {
     finally { setSaving(false); }
   }
   return <div className="ro-panel"><h2>Mi cuenta</h2><p>Actualiza tu contraseña temporal por una contraseña personal.</p>
-    <form onSubmit={save} style={{ maxWidth: 480 }}>
+    <form onSubmit={save} className="ro-account-form">
       {error && <div className="ro-alert" role="alert">{error}</div>}{message && <p role="status">{message}</p>}
       <div className="ro-field"><label htmlFor="new-password">Nueva contraseña</label><input id="new-password" className="ro-input" type={show ? 'text' : 'password'} autoComplete="new-password" minLength={12} required value={password} onChange={e => setPassword(e.target.value)} /></div>
       <div className="ro-field"><label htmlFor="confirm-password">Confirmar contraseña</label><input id="confirm-password" className="ro-input" type={show ? 'text' : 'password'} autoComplete="new-password" minLength={12} required value={confirm} onChange={e => setConfirm(e.target.value)} /></div>

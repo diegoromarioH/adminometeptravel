@@ -72,7 +72,7 @@ export default function HostAccountsPage({ accommodationId }) {
         <h3>
           <KeyRound size={17} /> Dar acceso a un anfitrión
         </h3>
-        <p className="ro-req-empty" style={{ textAlign: 'left', marginBottom: 16 }}>
+        <p className="ro-host-description">
           Crea o vincula una cuenta para que el anfitrión inicie sesión en el panel de anfitriones y administre su
           ficha y habitaciones. Puedes asignarle un alojamiento existente o permitirle crear un borrador para revisión de la OTA. Las credenciales se comparten manualmente; esta acción no envía correos.
         </p>
