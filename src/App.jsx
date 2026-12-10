@@ -79,10 +79,11 @@ function CurrentTopbar({ onOpenSidebar, userEmail }) {
 export default function App() {
   const session = useSession();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const profileState = useProfile(session);
+  const [recovery, setRecovery] = useState(false);
+  const profileState = useProfile(recovery ? null : session);
 
   if (session === undefined) return <LoadingScreen />;
-  if (!session) return <LoginPage />;
+  if (recovery || !session) return <LoginPage recovery={recovery} onRecovery={setRecovery} />;
   if (profileState.loading) return <LoadingScreen />;
   const access = panelAccess(profileState.profile);
   if (profileState.error || access === 'denied') return <div className="ro-login-screen"><div className="ro-login-card">
