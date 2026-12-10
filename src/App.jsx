@@ -120,13 +120,13 @@ export default function App() {
             <Route path="/movilidad/boat-operators" element={<BoatOperatorsPage />} />
             <Route path="/movilidad/boat-schedules" element={<Navigate to='/movilidad/boat-operators' replace />} />
             <Route path="/movilidad/land-routes" element={<LandTransportRoutesPage />} />
-            <Route path="/movilidad/land-schedules" element={<LandTransportSchedulesPage />} />
+            <Route path="/movilidad/land-schedules" element={<Navigate to='/movilidad/land-routes?section=secondary' replace />} />
             <Route path="/contenido/experiences" element={<ExperiencesPage />} />
             <Route path="/contenido/tour-guides" element={<TourGuidesPage />} />
             <Route path="/contenido/destinations" element={<DestinationsPage />} />
             <Route path="/contenido/travel-guides" element={<TravelGuidesPage />} />
             <Route path="/contenido/events" element={<EventsPage />} />
-            <Route path="/contenido/blog-categories" element={<BlogCategoriesPage />} />
+            <Route path="/contenido/blog-categories" element={<Navigate to='/contenido/blog-posts?section=secondary' replace />} />
             <Route path="/contenido/blog-posts" element={<BlogPostsPage />} />
             <Route path="/contenido/pages" element={<PagesPage />} />
             <Route path="/marketing/homepage-banners" element={<HomepageBannersPage />} />
