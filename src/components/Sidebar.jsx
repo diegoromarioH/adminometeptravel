@@ -1,6 +1,6 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
-import { LayoutGrid, KeyRound, Building2, DollarSign } from 'lucide-react';
+import React, {useState} from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { LayoutGrid, KeyRound, Building2, DollarSign, ChevronDown } from 'lucide-react';
 import { TABLES, GROUPS } from '../config/tables';
 
 // Páginas que no están ligadas a una sola tabla de Supabase (por ejemplo,
@@ -8,11 +8,13 @@ import { TABLES, GROUPS } from '../config/tables';
 // TABLES. Se agregan aquí a mano para que sí salgan en el menú, agrupadas
 // igual que el resto.
 const NAV_GROUPS = [
- {label:'Operación',keys:['requests','reservations','accommodations','contact_messages']},
- {label:'Contenido',keys:['homepage_banners','pages','experiences','tour_guides','destinations','travel_guides','events','blog_posts','seo_entries','media_assets']},
+ {label:'Reservas',keys:['requests','reservations','contact_messages']},
+ {label:'Alojamientos',keys:['accommodations']},
+ {label:'Experiencias',keys:['experiences','tour_guides']},
+ {label:'Contenido',keys:['homepage_banners','pages','destinations','travel_guides','events','blog_posts','media_assets']},
  {label:'Movilidad',keys:['boat_operators','land_transport_routes','motorcycles']},
  {label:'Finanzas',keys:['finance-dashboard']},
- {label:'Marketing',keys:['campaigns','ads','newsletters']},
+ {label:'Marketing',keys:['campaigns','ads','newsletters','seo_entries']},
  {label:'Estadísticas',keys:['analytics_events','conversion_funnel_events']},
  {label:'Configuración',keys:['site_settings','profiles','automation_rules','automation_logs','audit_logs']},
 ];
@@ -23,6 +25,8 @@ const EXTRA_PAGES = [
 ];
 
 export default function Sidebar({ open, onClose }) {
+  const location=useLocation();
+  const [expanded,setExpanded]=useState({});
   return (
     <>
       <aside className={`ro-sidebar ${open ? 'ro-sidebar-open' : ''}`}>
@@ -45,10 +49,10 @@ export default function Sidebar({ open, onClose }) {
               <span>Inicio</span>
             </NavLink>
           </div>
-          {NAV_GROUPS.map((group) => (
+          {NAV_GROUPS.map((group) => { const items=group.keys.map(key=>[...TABLES,...EXTRA_PAGES].find(t=>t.key===key)).filter(Boolean); const active=items.some(t=>location.pathname===t.path); const shown=expanded[group.label]??active; return (
             <div className="ro-nav-group" key={group.label}>
-              <div className="ro-nav-group-label">{group.label}</div>
-              {group.keys.map(key => [...TABLES,...EXTRA_PAGES].find(t=>t.key===key)).filter(Boolean).map((t) => {
+              <button type="button" className="ro-nav-toggle" aria-expanded={shown} onClick={()=>setExpanded(old=>({...old,[group.label]:!shown}))}>{group.label}<ChevronDown size={15} className={shown?"ro-chevron-open":""}/></button>
+              {shown && items.map((t) => {
                 const Icon = t.icon;
                 return (
                   <NavLink
@@ -63,7 +67,7 @@ export default function Sidebar({ open, onClose }) {
                 );
               })}
             </div>
-          ))}
+          )})}
         </nav>
       </aside>
       {open && <div className="ro-sidebar-backdrop" onClick={onClose} />}
