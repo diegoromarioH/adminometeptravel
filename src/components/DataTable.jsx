@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabaseClient';
 import { FIELD } from '../lib/fieldTypes';
 import { fmtCell, columnFor } from '../utils/format';
 import { exportToCSV } from '../utils/csvExport';
+import { normalizeCatalogSlug } from '../utils/normalizeSlug';
 import EditForm from './EditForm';
 import Toast from './Toast';
 
@@ -92,6 +93,7 @@ export default function DataTable({ table, rowFilter, compareRows, initialRecord
     if (table.readOnly) return;
     setSaving(true);
     const payload = {...(typeof table.deriveOnSave === 'function' ? table.deriveOnSave(rawPayload) : rawPayload), ...table.scope};
+    if(typeof payload.slug==='string' && payload.slug.trim())payload.slug=normalizeCatalogSlug(payload.slug);
     const isNew = !editing?.id;
     const query = isNew
       ? supabase.from(table.key).insert(payload).select()
