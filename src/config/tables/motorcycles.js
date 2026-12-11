@@ -4,6 +4,7 @@ import { FIELD } from '../../lib/fieldTypes';
 const motorcycles = {
   key: "motorcycles",
   label: "Motos",
+  singularLabel: "moto",
   icon: Bike,
   group: "Movilidad",
   path: "/movilidad/motorcycles",
@@ -17,11 +18,11 @@ const motorcycles = {
 
     { key: "name", label: "Nombre", type: FIELD.TEXT, required: true },
     { key: "slug", label: "Slug", type: FIELD.TEXT, required: true },
-    { key: "motorcycle_type", label: "Tipo", type: FIELD.SELECT, options: ["Scooter automática", "Motocicleta manual", "Cuatrimoto", "Bicicleta eléctrica"] },
+    { key: "motorcycle_type", label: "Tipo", type: FIELD.SELECT, options: ["Scooter", "Scooter automática", "Motocicleta manual", "Cuatrimoto", "Bicicleta eléctrica"] },
     { key: "description", label: "Descripción", type: FIELD.TEXTAREA },
     { key: "capacity", label: "Capacidad (personas)", type: FIELD.NUMBER },
     { key: "requirements", label: "Requisitos", type: FIELD.ARRAY },
-    { key: "price_from", label: "Precio desde", type: FIELD.NUMBER },
+    { key: "price_from", label: "Precio desde", type: FIELD.NUMBER, format: v => String.fromCharCode(36)+Number(v).toLocaleString('es-NI',{maximumFractionDigits:2}) },
     { key: "currency", label: "Moneda", type: FIELD.TEXT },
     { key: "main_image_url", label: "Imagen principal", type: FIELD.IMAGE, bucket: "media" },
     { key: "active", label: "Activo", type: FIELD.BOOL },

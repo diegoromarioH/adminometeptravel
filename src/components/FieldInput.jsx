@@ -107,21 +107,22 @@ export default function FieldInput({ field, value, onChange, fkOptions, tableKey
       return <RichTextField field={field} value={value} onChange={onChange} />;
     case FIELD.ARRAY:
       return <ArrayOptions field={field} value={value} onChange={onChange}/>;
-    case FIELD.SELECT:
+    case FIELD.SELECT: {
+      const options=field.options||[];
+      const stored=String(value??'');
+      const present=options.some(opt=>String(typeof opt==='object'?opt.value:opt)===stored);
       return (
-        <select value={value ?? ''} onChange={(e) => onChange(e.target.value)} className="ro-input">
+        <select value={stored} onChange={e=>onChange(e.target.value)} className="ro-input">
           <option value="">Selecciona…</option>
-          {field.options.map((opt) => {
-            const optValue = typeof opt === 'object' ? opt.value : opt;
-            const optLabel = typeof opt === 'object' ? opt.label : opt;
-            return (
-              <option key={optValue} value={optValue}>
-                {optLabel}
-              </option>
-            );
+          {stored&&!present&&<option value={stored}>{stored} (valor guardado)</option>}
+          {options.map(opt=>{
+            const optValue=typeof opt==='object'?opt.value:opt;
+            const optLabel=typeof opt==='object'?opt.label:opt;
+            return <option key={optValue} value={optValue}>{optLabel}</option>;
           })}
         </select>
       );
+    }
     case FIELD.FK: {
       const opts = fkOptions?.[field.key] || [];
       return (

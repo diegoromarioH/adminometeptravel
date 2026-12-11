@@ -4,6 +4,8 @@ import { supabase } from '../lib/supabaseClient';
 import { FIELD } from '../lib/fieldTypes';
 import { fmtCell, columnFor } from '../utils/format';
 import { exportToCSV } from '../utils/csvExport';
+import { normalizeCatalogSlug } from '../utils/normalizeSlug';
+import { publicImagePreview } from '../utils/externalImageUrl';
 import EditForm from './EditForm';
 import Toast from './Toast';
 
@@ -92,6 +94,7 @@ export default function DataTable({ table, rowFilter, compareRows, initialRecord
     if (table.readOnly) return;
     setSaving(true);
     const payload = {...(typeof table.deriveOnSave === 'function' ? table.deriveOnSave(rawPayload) : rawPayload), ...table.scope};
+    if(typeof payload.slug==='string' && payload.slug.trim())payload.slug=normalizeCatalogSlug(payload.slug);
     const isNew = !editing?.id;
     const query = isNew
       ? supabase.from(table.key).insert(payload).select()
@@ -192,7 +195,7 @@ export default function DataTable({ table, rowFilter, compareRows, initialRecord
                     {table.imageField && (
                       <td className="ro-thumb-col">
                         {row[table.imageField] ? (
-                          <img className="ro-thumb" src={row[table.imageField]} alt="" />
+                          <img className="ro-thumb" src={publicImagePreview(row[table.imageField])} alt="" />
                         ) : (
                           <div className="ro-thumb ro-thumb-empty" />
                         )}
