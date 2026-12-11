@@ -204,6 +204,9 @@ body {
 .ro-room-card-actions .ro-icon-btn { background: rgba(255,255,255,0.92); }
 
 /* Switch */
+.ro-field .ro-switch{display:inline-flex;align-items:center;gap:9px;max-width:100%;width:max-content;flex-wrap:nowrap;min-height:32px;cursor:pointer}
+.ro-field .ro-switch-track{display:inline-block;flex:0 0 38px;min-width:38px}
+.ro-field .ro-switch-label{display:inline-block;white-space:nowrap;flex-shrink:0}
 .ro-switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .ro-switch input { display: none; }
 .ro-switch-track { width: 38px; height: 21px; background: #dcdee8; border-radius: 20px; position: relative; transition: background .15s; }
