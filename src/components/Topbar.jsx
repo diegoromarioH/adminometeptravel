@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabaseClient';
 export default function Topbar({ title, subtitle, userEmail, onOpenSidebar }) {
   return (
     <header className="ro-topbar">
-      {onOpenSidebar && <button className="ro-icon-btn ro-only-mobile" onClick={onOpenSidebar} aria-label="Abrir menú">
+      {onOpenSidebar && <button className="ro-icon-btn" onClick={onOpenSidebar} aria-label="Alternar menú lateral" title="Alternar menú lateral">
         <Menu size={20} />
       </button>}
       <div>
