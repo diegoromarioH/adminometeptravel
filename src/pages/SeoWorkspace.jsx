@@ -2,6 +2,7 @@ import React,{useCallback,useEffect,useMemo,useState} from 'react';
 import {AlertTriangle,CheckCircle2,ExternalLink,Eye,FileText,Filter,Globe2,Image as ImageIcon,RefreshCw,Save,Search,SearchCheck} from 'lucide-react';
 import {supabase} from '../lib/supabaseClient';
 import './SeoWorkspace.css';
+import {PAGE_DEFAULTS} from './seoPageDefaults';
 
 const HOST='https://ometepetravel.com';
 const LANGS=[{value:'es',label:'Español'},{value:'en',label:'English'},{value:'de',label:'Deutsch'}];
@@ -62,9 +63,11 @@ function useSeoCatalog(){
    for(const result of results)if(result.error)throw result.error;
    const translations=results[1].data||[];
    const list=PAGES.map(([slug,label])=>({
-    key:'page:'+slug,type:'page',slug:'/'+slug,label,title:label+' | Ometepe Travel',
-    description:'Información para planificar tu visita a la Isla de Ometepe, Nicaragua.',
-    image:HOST+'/RO.png',langs:['es','en','de'],hasBody:true
+    key:'page:'+slug,type:'page',slug:'/'+slug,label,
+    title:PAGE_DEFAULTS[slug]?.es?.title||label+' | Ometepe Travel',
+    description:PAGE_DEFAULTS[slug]?.es?.description||'',
+    image:HOST+'/RO.png',langs:['es','en','de'],hasBody:true,
+    variants:{en:PAGE_DEFAULTS[slug]?.en,de:PAGE_DEFAULTS[slug]?.de}
    }));
    TYPES.forEach((config,i)=>{
     for(const row of results[i+2].data||[]){
