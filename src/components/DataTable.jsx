@@ -5,6 +5,7 @@ import { FIELD } from '../lib/fieldTypes';
 import { fmtCell, columnFor } from '../utils/format';
 import { exportToCSV } from '../utils/csvExport';
 import { normalizeCatalogSlug } from '../utils/normalizeSlug';
+import { publicImagePreview } from '../utils/externalImageUrl';
 import EditForm from './EditForm';
 import Toast from './Toast';
 
@@ -194,7 +195,7 @@ export default function DataTable({ table, rowFilter, compareRows, initialRecord
                     {table.imageField && (
                       <td className="ro-thumb-col">
                         {row[table.imageField] ? (
-                          <img className="ro-thumb" src={row[table.imageField]} alt="" />
+                          <img className="ro-thumb" src={publicImagePreview(row[table.imageField])} alt="" />
                         ) : (
                           <div className="ro-thumb ro-thumb-empty" />
                         )}
