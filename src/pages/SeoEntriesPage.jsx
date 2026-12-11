@@ -3,6 +3,7 @@ import { RefreshCw, RotateCcw } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import DataTable from '../components/DataTable';
 import seoEntries from '../config/tables/seoEntries';
+import SeoWorkspace from './SeoWorkspace';
 
 const LABELS = {
  pending: 'Pendiente', key_fetch: 'Verificando clave', submitting: 'Enviando',
@@ -59,12 +60,13 @@ function IndexNowHistory() {
 }
 
 export default function SeoEntriesPage() {
- const [tab,setTab]=useState('indexnow');
+ const [tab,setTab]=useState('center');
  return <div className="ro-panel">
-  <nav className="ro-panel-toolbar" aria-label="SEO e indexación">
+  <nav className="ro-panel-toolbar" aria-label="SEO e indexación" style={{gap:12,padding:16}}>
+   <button className={`ro-btn ${tab==='center'?'ro-btn-primary':'ro-btn-ghost'}`} onClick={()=>setTab('center')}>Centro SEO</button>
    <button className={`ro-btn ${tab==='indexnow'?'ro-btn-primary':'ro-btn-ghost'}`} onClick={()=>setTab('indexnow')}>IndexNow</button>
-   <button className={`ro-btn ${tab==='meta'?'ro-btn-primary':'ro-btn-ghost'}`} onClick={()=>setTab('meta')}>Metadatos SEO</button>
+   <button className={`ro-btn ${tab==='advanced'?'ro-btn-primary':'ro-btn-ghost'}`} onClick={()=>setTab('advanced')}>Configuración avanzada</button>
   </nav>
-  {tab==='indexnow'?<IndexNowHistory/>:<DataTable table={seoEntries}/>}
+  {tab==='center'?<SeoWorkspace/>:tab==='indexnow'?<IndexNowHistory/>:<DataTable table={seoEntries}/>}
  </div>;
 }
