@@ -642,3 +642,20 @@ form.ro-panel > .ro-btn { margin-block:8px; }
 .ot-editor-side-card .ro-image-preview img{max-width:100%}
 @media(max-width:1100px){.ot-editor-layout{grid-template-columns:minmax(0,1fr)}.ot-editor-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.ot-editor-sidebar section:last-child{grid-column:1/-1}}
 @media(max-width:650px){.ot-editor-row{align-items:flex-start;flex-wrap:wrap}.ot-editor-row>img,.ot-editor-noimage{width:90px;height:85px;flex-basis:90px}.ot-editor-row-actions{width:100%;justify-content:flex-end}.ot-editor-sidebar{grid-template-columns:1fr}.ot-editor-sidebar section:last-child{grid-column:auto}.ot-editor-top-actions{width:100%}.ot-editor-top-actions .ro-btn{flex:1;justify-content:center}.ot-editor-main{padding:18px}.ot-editor-seo-body{padding:14px}}
+
+/* Opciones de imagen del editor de artículos */
+.ro-article-image-tools{display:grid;gap:12px;background:var(--ro-surface-2);border:1px solid var(--ro-border);border-radius:14px;padding:16px}
+.ro-article-image-tools-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ro-article-image-tools-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ro-article-image-tools-row>span{min-width:70px;font-size:.82rem;font-weight:800}
+.ro-article-image-tools-row .ro-btn{font-size:.78rem;padding:7px 10px}
+.ro-article-image-alt{display:grid;gap:8px;font-size:.82rem;font-weight:750}
+.ro-richtext-body img,.ot-editor-article-body img{display:block;max-width:100%;height:auto;clear:both;object-fit:contain}
+.ro-richtext-body img[data-ot-size="small"],.ot-editor-article-body img[data-ot-size="small"]{width:min(100%,240px)}
+.ro-richtext-body img[data-ot-size="medium"],.ot-editor-article-body img[data-ot-size="medium"]{width:min(100%,420px)}
+.ro-richtext-body img[data-ot-size="wide"],.ot-editor-article-body img[data-ot-size="wide"]{width:min(100%,680px)}
+.ro-richtext-body img[data-ot-size="full"],.ot-editor-article-body img[data-ot-size="full"]{width:100%}
+.ro-richtext-body img[data-ot-align="left"],.ot-editor-article-body img[data-ot-align="left"]{margin:20px auto 20px 0}
+.ro-richtext-body img[data-ot-align="right"],.ot-editor-article-body img[data-ot-align="right"]{margin:20px 0 20px auto}
+.ro-richtext-body img[data-ot-align="center"],.ot-editor-article-body img[data-ot-align="center"]{margin:20px auto}
+@media(max-width:600px){.ro-article-image-tools-row>span{width:100%}.ro-richtext-body img,.ot-editor-article-body img{max-width:100%}}
