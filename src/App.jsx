@@ -80,6 +80,7 @@ function CurrentTopbar({ onOpenSidebar, userEmail }) {
 export default function App() {
   const session = useSession();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [compact,setCompact]=useState(false);
   const [recovery, setRecovery] = useState(false);
   const profileState = useProfile(recovery ? null : session);
 
@@ -103,9 +104,9 @@ export default function App() {
 
   return (
     <div className="ro-app">
-      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar compact={compact} setCompact={setCompact} open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <div className="ro-main">
-        <CurrentTopbar onOpenSidebar={() => setSidebarOpen(true)} userEmail={session?.user?.email} />
+        <CurrentTopbar onOpenSidebar={() => {if(window.matchMedia('(max-width: 900px)').matches)setSidebarOpen(v=>!v);else setCompact(v=>!v);}} userEmail={session?.user?.email} />
         <main className="ro-content">
           <Routes>
             <Route path="/" element={<Dashboard />} />
