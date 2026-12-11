@@ -1,0 +1,30 @@
+-- Reviewed editorial translations of the 12 live catalog entries on 2026-12-10.
+-- Original ES content remains authoritative; no prices, departure times or live availability are inferred.
+insert into public.content_translations(entity_type,entity_id,lang,title,description,body,active,reviewed_at)
+values
+('accommodations','6791ac94-8bfa-478e-a3bb-7b0c9c6ff79f','en','Congos Lodge','Ideal for travelers who want the freedom to explore Ometepe and enjoy a peaceful stay near the lake and mountains.','',true,now()),
+('accommodations','6791ac94-8bfa-478e-a3bb-7b0c9c6ff79f','de','Congos Lodge','Ideal für Reisende, die Ometepe flexibel erkunden und einen ruhigen Aufenthalt in der Nähe des Sees und der Berge genießen möchten.','',true,now()),
+('blog_posts','0c1c80f3-1f0e-42fa-b171-5a1c0b3d56f2','en','How to travel from Managua to Ometepe Island','A practical guide to reaching Ometepe from Managua using road transport and boat connections.','To travel from Managua to Ometepe Island, first reach San Jorge and then take a boat to Moyogalpa or San José del Sur.',true,now()),
+('blog_posts','0c1c80f3-1f0e-42fa-b171-5a1c0b3d56f2','de','Anreise von Managua zur Insel Ometepe','Ein praktischer Reiseführer für die Fahrt von Managua nach Ometepe über Land und mit dem Schiff.','Um von Managua zur Insel Ometepe zu reisen, fahre zuerst nach San Jorge und nimm von dort ein Schiff nach Moyogalpa oder San José del Sur.',true,now()),
+('destinations','0d481d30-7afd-4981-916c-d41c2dcb2969','en','Centro PUMA','Community café, environmental education center and local guide cooperative in the heart of Altagracia.','Centro PUMA (Protectores Unidos por el Medio Ambiente) is a community space in Altagracia where sustainable tourism meets local development. One block north of Central Park, it serves as a café, visitor center, library and cooperative of certified local guides.',true,now()),
+('destinations','0d481d30-7afd-4981-916c-d41c2dcb2969','de','Centro PUMA','Gemeinschaftscafé, Umweltbildungszentrum und Genossenschaft lokaler Reiseführer im Herzen von Altagracia.','Centro PUMA (Protectores Unidos por el Medio Ambiente) ist ein gemeinschaftlicher Ort in Altagracia, an dem nachhaltiger Tourismus und lokale Entwicklung zusammenkommen. Einen Block nördlich des Zentralparks befinden sich ein Café, ein Besucherzentrum, eine Bibliothek und eine Genossenschaft zertifizierter lokaler Reiseführer.',true,now()),
+('experiences','3aafac59-8556-4f6f-ac74-0385b8461d00','en','Traditional Nicaraguan cooking','Request a quote for a traditional cooking experience to learn about Ometepe''s local ingredients, recipes and customs.','',true,now()),
+('experiences','3aafac59-8556-4f6f-ac74-0385b8461d00','de','Traditionelle nicaraguanische Küche','Frage ein Koch­erlebnis an und lerne lokale Zutaten, Rezepte und Traditionen von Ometepe kennen.','',true,now()),
+('experiences','a1c230c3-5023-48c5-877e-ae27e1f3f74c','en','Nicaraguan dance','Learn the basic steps of traditional Nicaraguan dance.','',true,now()),
+('experiences','a1c230c3-5023-48c5-877e-ae27e1f3f74c','de','Nicaraguanischer Tanz','Lerne die Grundschritte des traditionellen nicaraguanischen Tanzes.','',true,now()),
+('experiences','90d01f37-6c6a-4ded-87e7-4099b9529bc2','en','Kayaking on Ometepe','Request a quote for kayaking to enjoy island landscapes, birds and freshwater scenery.','',true,now()),
+('experiences','90d01f37-6c6a-4ded-87e7-4099b9529bc2','de','Kajakfahren auf Ometepe','Frage eine Kajaktour an und genieße die Landschaft, die Vogelwelt und das Süßwasser der Insel.','',true,now()),
+('experiences','307426f7-22ce-4de6-b246-f1f1c0276c21','en','Local market visit','Request a guided local market visit to discover ingredients, producers and everyday culture.','',true,now()),
+('experiences','307426f7-22ce-4de6-b246-f1f1c0276c21','de','Besuch auf dem lokalen Markt','Frage eine geführte Marktbesichtigung an und entdecke Zutaten, Erzeuger und die Alltagskultur.','',true,now()),
+('experiences','97f7f1b5-d908-4298-ad6e-84c49a8db984','en','Museums and cultural heritage','Enquire about visits to the Museo de la Moneda, Museo El Ceibo, petroglyphs and other historical sites.','',true,now()),
+('experiences','97f7f1b5-d908-4298-ad6e-84c49a8db984','de','Museen und Kulturerbe','Frage Besuche im Museo de la Moneda, im Museo El Ceibo, zu Petroglyphen und weiteren historischen Stätten an.','',true,now()),
+('experiences','8c722243-221f-4c03-af13-7b62259b3942','en','Hiking and volcanoes','Enquire about hiking or volcano ascents with a local guide, based on your fitness and available time.','',true,now()),
+('experiences','8c722243-221f-4c03-af13-7b62259b3942','de','Wandern und Vulkane','Frage Wanderungen oder Vulkanaufstiege mit einem lokalen Guide an, passend zu deiner Fitness und verfügbaren Zeit.','',true,now()),
+('motorcycles','b41c292d-c84c-4df2-80f5-2c86e45721e7','en','ATV (quad bike) — 24 hours','ATV rental for a period of 24 hours.','',true,now()),
+('motorcycles','b41c292d-c84c-4df2-80f5-2c86e45721e7','de','Quad (ATV) — 24 Stunden','Quad-Verleih für einen Zeitraum von 24 Stunden.','',true,now()),
+('motorcycles','3832716f-5bfa-42d6-bf48-2985c3510187','en','Motorbike — 24 hours','A practical choice for exploring Ometepe''s local roads over a 24-hour rental period.','',true,now()),
+('motorcycles','3832716f-5bfa-42d6-bf48-2985c3510187','de','Motorrad — 24 Stunden','Eine praktische Möglichkeit, die Straßen Ometepes während einer 24-stündigen Miete zu erkunden.','',true,now()),
+('motorcycles','baf5f781-eecc-4913-921a-b0a1c2dd30b3','en','Automatic scooter — 24 hours','Explore the island freely on an automatic scooter during a 24-hour rental period.','',true,now()),
+('motorcycles','baf5f781-eecc-4913-921a-b0a1c2dd30b3','de','Automatikroller — 24 Stunden','Erkunde die Insel flexibel mit einem Automatikroller während einer 24-stündigen Miete.','',true,now())
+on conflict (entity_type,entity_id,lang) do update set
+ title=excluded.title,description=excluded.description,body=excluded.body,active=excluded.active,reviewed_at=excluded.reviewed_at;
