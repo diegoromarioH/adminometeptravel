@@ -43,6 +43,7 @@ import CampaignsPage from './pages/CampaignsPage';
 import AdsPage from './pages/AdsPage';
 import NewslettersPage from './pages/NewslettersPage';
 import SeoEntriesPage from './pages/SeoEntriesPage';
+import TranslationsPage from './pages/TranslationsPage';
 import MediaAssetsPage from './pages/MediaAssetsPage';
 import RequestsPage from './pages/RequestsPage';
 import ReservationsPage from './pages/ReservationsPage';
@@ -68,7 +69,7 @@ function LoadingScreen() {
 function CurrentTopbar({ onOpenSidebar, userEmail }) {
   const location = useLocation();
   const table = TABLES.find((t) => t.path === location.pathname);
-  const title = location.pathname === '/comunicaciones' ? 'Comunicaciones' : location.pathname === '/finanzas' ? 'Dashboard de finanzas' : location.pathname === '/alojamiento/host-accounts' ? 'Anfitriones e invitaciones' : location.pathname === '/finanzas/collections' ? 'Comisiones y cobros' : location.pathname === '/cuenta' ? 'Mi cuenta' : location.pathname === '/alojamiento/hotel-profiles' ? 'Perfiles de alojamientos' : table ? table.label : 'Inicio';
+  const title = location.pathname === '/marketing/translations' ? 'SEO internacional' : location.pathname === '/comunicaciones' ? 'Comunicaciones' : location.pathname === '/finanzas' ? 'Dashboard de finanzas' : location.pathname === '/alojamiento/host-accounts' ? 'Anfitriones e invitaciones' : location.pathname === '/finanzas/collections' ? 'Comisiones y cobros' : location.pathname === '/cuenta' ? 'Mi cuenta' : location.pathname === '/alojamiento/hotel-profiles' ? 'Perfiles de alojamientos' : table ? table.label : 'Inicio';
   const subtitle = table
     ? table.readOnly
       ? 'Registro de solo lectura'
@@ -139,6 +140,7 @@ export default function App() {
             <Route path="/marketing/ads" element={<AdsPage />} />
             <Route path="/marketing/newsletters" element={<NewslettersPage />} />
             <Route path="/marketing/seo" element={<SeoEntriesPage />} />
+            <Route path="/marketing/translations" element={<TranslationsPage />} />
             <Route path="/marketing/media" element={<MediaAssetsPage />} />
             <Route path="/ventas/requests" element={<RequestsPage />} />
             <Route path="/ventas/reservations" element={<ReservationsPage />} />
