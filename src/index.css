@@ -659,3 +659,11 @@ form.ro-panel > .ro-btn { margin-block:8px; }
 .ro-richtext-body img[data-ot-align="right"],.ot-editor-article-body img[data-ot-align="right"]{margin:20px 0 20px auto}
 .ro-richtext-body img[data-ot-align="center"],.ot-editor-article-body img[data-ot-align="center"]{margin:20px auto}
 @media(max-width:600px){.ro-article-image-tools-row>span{width:100%}.ro-richtext-body img,.ot-editor-article-body img{max-width:100%}}
+
+/* Newsletter visual composer */
+.ot-campaign-composer{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:22px;align-items:start}
+.ot-campaign-composer .ro-field{display:grid;gap:7px;font-size:.83rem;font-weight:700;color:var(--ro-text)}
+.ot-campaign-composer .ro-input{width:100%;min-width:0}
+.ot-campaign-preview-wrap{position:sticky;top:0;min-width:0;background:var(--ro-surface-2);padding:15px;border:1px solid var(--ro-border);border-radius:16px}
+.ro-campaign-modal .ro-modal-body{max-height:calc(94vh - 160px)}
+@media(max-width:850px){.ot-campaign-composer{grid-template-columns:1fr}.ot-campaign-preview-wrap{position:static}.ro-campaign-modal .ro-modal-body{max-height:calc(94vh - 150px)}}
