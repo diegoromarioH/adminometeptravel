@@ -1,78 +1,66 @@
 import React, { useState } from 'react';
-import { AlertCircle, CheckCircle2, Loader2, Send, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, Send, X, Eye } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import { defaultNewsletter, renderNewsletterEmail } from './newsletterTemplate';
 
-// Llama a la Edge Function "send-campaign" (ver /supabase/functions/send-campaign)
-// que envía el correo vía Resend. Si el proyecto todavía no tiene configurada
-// la llave RESEND_API_KEY como secreto de Supabase, la función responde con
-// un error claro que se muestra aquí mismo, en vez de fallar en silencio.
 export default function CampaignComposer({ segment, segmentLabel, onClose, onToast }) {
-  const [subject, setSubject] = useState('');
-  const [body, setBody] = useState('');
-  const [sending, setSending] = useState(false);
-  const [result, setResult] = useState(null); // { ok, message }
-
-  const recipients = segment.filter((r) => r.active !== false && r.email);
-
-  async function send() {
-    setSending(true);
-    setResult(null);
-    try {
-      const { data, error } = await supabase.functions.invoke('send-campaign', {
-        body: {
-          subject,
-          html: body.replace(/\n/g, '<br/>'),
-          recipients: recipients.map((r) => ({ email: r.email, name: r.name || '' })),
-        },
-      });
-      if (error) throw error;
-      if (data?.error) throw new Error(data.error);
-      setResult({ ok: true, message: `Campaña enviada a ${data?.sent ?? recipients.length} suscriptor(es).` });
-      onToast?.({ type: 'success', msg: 'Campaña enviada.' });
-    } catch (err) {
-      setResult({ ok: false, message: err.message || 'No se pudo enviar la campaña.' });
-    } finally {
-      setSending(false);
-    }
+  const [mode,setMode]=useState('editorial');
+  const [draft,setDraft]=useState({...defaultNewsletter,cards:defaultNewsletter.cards.map(x=>({...x}))});
+  const [plain,setPlain]=useState('');
+  const [preview,setPreview]=useState(true);
+  const [sending,setSending]=useState(false);
+  const [result,setResult]=useState(null);
+  const recipients=segment.filter(r=>r.active!==false&&r.email);
+  const set=(key,value)=>setDraft(prev=>({...prev,[key]:value}));
+  const setCard=(i,key,value)=>setDraft(prev=>({...prev,cards:prev.cards.map((c,j)=>j===i?{...c,[key]:value}:c)}));
+  const html=mode==='editorial'?renderNewsletterEmail(draft):('<div style="font-family:Arial,sans-serif;background:#FFFFFF;color:#062C20;padding:24px;line-height:1.7">'+plain.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/\n/g,'<br>')+'</div>');
+  async function send(){
+    if(!window.confirm('¿Enviar esta campaña a '+recipients.length+' suscriptores activos?'))return;
+    setSending(true);setResult(null);
+    try{
+      const {data,error}=await supabase.functions.invoke('send-campaign',{body:{subject:draft.subject,html,recipients:recipients.map(r=>({email:r.email,name:r.name||''}))}});
+      if(error)throw error;
+      if(data?.error)throw new Error(data.error);
+      const sent=Number(data?.sent||0),failed=Number(data?.failed||0);
+      const ok=sent>0&&failed===0;
+      setResult({ok,message:failed?('Aceptados: '+sent+'. Fallidos: '+failed+'. '+(data?.errors||[]).join('; ')):'Resend aceptó '+sent+' correos. La entrega final depende de cada proveedor.'});
+      onToast?.({type:ok?'success':'error',msg:ok?'Campaña aceptada por Resend.':'Revisa los resultados de la campaña.'});
+    }catch(err){setResult({ok:false,message:err.message||'No se pudo enviar la campaña.'});}
+    finally{setSending(false);}
   }
-
-  return (
-    <div className="ro-modal-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="ro-modal ro-campaign-modal">
-        <div className="ro-modal-header">
-          <h3>Redactar campaña</h3>
-          <button className="ro-icon-btn" onClick={onClose}>
-            <X size={18} />
-          </button>
-        </div>
-        <div className="ro-modal-body">
-          <div className="ro-campaign-target">
-            Se enviará a <b>{recipients.length}</b> suscriptor(es) activos — segmento: <b>{segmentLabel}</b>
+  const field=(label,key,placeholder='',rows=0)=><label className="ro-field" key={key}><span>{label}</span>{rows?<textarea className="ro-input" rows={rows} value={draft[key]||''} onChange={e=>set(key,e.target.value)} placeholder={placeholder}/>:<input className="ro-input" value={draft[key]||''} onChange={e=>set(key,e.target.value)} placeholder={placeholder}/>}</label>;
+  return <div className="ro-modal-overlay" onMouseDown={e=>{if(e.target===e.currentTarget&&!sending)onClose()}}>
+    <div className="ro-modal ro-campaign-modal" style={{width:'min(1200px,96vw)',maxWidth:'1200px',maxHeight:'94vh'}} role="dialog" aria-modal="true" aria-label="Redactar newsletter">
+      <div className="ro-modal-header"><div><h3 style={{margin:0}}>Crear newsletter</h3><small>Campaña visual · Ometepe Travel</small></div><button className="ro-icon-btn" onClick={onClose} disabled={sending} aria-label="Cerrar"><X size={18}/></button></div>
+      <div className="ro-modal-body" style={{overflow:'auto'}}>
+        <div className="ro-campaign-target">Destinatarios activos: <b>{recipients.length}</b> · {segmentLabel}</div>
+        <div className="ro-field"><label>Asunto</label><input className="ro-input" maxLength={160} value={draft.subject} onChange={e=>set('subject',e.target.value)}/></div>
+        <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'14px 0'}}><button className={'ro-btn '+(mode==='editorial'?'ro-btn-primary':'ro-btn-ghost')} onClick={()=>setMode('editorial')}>Plantilla editorial</button><button className={'ro-btn '+(mode==='plain'?'ro-btn-primary':'ro-btn-ghost')} onClick={()=>setMode('plain')}>Texto sencillo</button><button className="ro-btn ro-btn-ghost" onClick={()=>setPreview(v=>!v)}><Eye size={15}/>{preview?'Ocultar vista previa':'Ver vista previa'}</button></div>
+        <div className="ot-campaign-composer">
+          <div style={{display:'grid',gap:16,minWidth:0}}>
+          {mode==='editorial'?<>
+            {field('Texto de vista previa del correo','preheader')}
+            <h4 style={{margin:'8px 0 0'}}>Portada</h4>
+            {field('Imagen de portada (URL HTTPS)','heroImage','https://...')}
+            {field('Título principal','heroTitle')}
+            {field('Mensaje de bienvenida / introducción','heroText','',4)}
+            {field('Texto del botón','heroButton')}
+            {field('Enlace del botón','heroUrl')}
+            <h4 style={{margin:'8px 0 0'}}>Recomendaciones</h4>
+            {field('Título de la sección','sectionTitle')}
+            {draft.cards.map((card,i)=><fieldset key={i} style={{border:'1px solid var(--ro-border)',borderRadius:12,display:'grid',gap:10,padding:14,minWidth:0}}><legend>Tarjeta {i+1}</legend>{[['Título','title'],['Descripción','text'],['Imagen (URL HTTPS)','image'],['Enlace','url']].map(([label,key])=><label className="ro-field" key={key}><span>{label}</span><input className="ro-input" value={card[key]||''} onChange={e=>setCard(i,key,e.target.value)}/></label>)}</fieldset>)}
+            <h4 style={{margin:'8px 0 0'}}>Blog y cierre</h4>
+            {field('Título del blog','blogTitle')}
+            {field('Descripción del blog','blogText','',3)}
+            {field('Enlace al blog','blogUrl')}
+            {field('Mensaje final','footerText')}
+          </>:<label className="ro-field"><span>Mensaje</span><textarea className="ro-input" value={plain} onChange={e=>setPlain(e.target.value)} rows={14} placeholder="¡Hola, viajero! 🌿"/></label>}
           </div>
-          <div className="ro-field">
-            <label>Asunto</label>
-            <input className="ro-input" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Ej. Nuevas experiencias disponibles en Ometepe" />
-          </div>
-          <div className="ro-field">
-            <label>Mensaje</label>
-            <textarea className="ro-input" rows={10} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Escribe el contenido del correo. Los saltos de línea se conservan." />
-          </div>
-          {result && (
-            <div className={result.ok ? 'ro-campaign-ok' : 'ro-alert'}>
-              {result.ok ? <CheckCircle2 size={15} /> : <AlertCircle size={15} />} {result.message}
-            </div>
-          )}
+          {preview&&<div className="ot-campaign-preview-wrap"><div style={{fontWeight:800,marginBottom:12}}>Vista previa del correo</div><iframe title="Vista previa del newsletter" srcDoc={html} sandbox="" style={{width:'100%',height:700,border:'1px solid var(--ro-border)',borderRadius:15,background:'#F8F7F2'}}/></div>}
         </div>
-        <div className="ro-modal-footer">
-          <button className="ro-btn ro-btn-ghost" onClick={onClose}>
-            Cerrar
-          </button>
-          <button className="ro-btn ro-btn-primary" disabled={!subject || !body || !recipients.length || sending} onClick={send}>
-            {sending ? <Loader2 size={16} className="ro-spin" /> : <Send size={16} />}
-            {sending ? 'Enviando…' : 'Enviar campaña'}
-          </button>
-        </div>
+        {result&&<div className={result.ok?'ro-campaign-ok':'ro-alert'} role="status">{result.ok?<CheckCircle2 size={16}/>:<AlertCircle size={16}/>} {result.message}</div>}
       </div>
+      <div className="ro-modal-footer"><button className="ro-btn ro-btn-ghost" disabled={sending} onClick={onClose}>Cerrar</button><button className="ro-btn ro-btn-primary" disabled={sending||!draft.subject.trim()||!recipients.length||(mode==='plain'&&!plain.trim())} onClick={send}>{sending?<Loader2 size={16} className="ro-spin"/>:<Send size={16}/>} {sending?'Enviando…':'Enviar campaña'}</button></div>
     </div>
-  );
+  </div>;
 }
