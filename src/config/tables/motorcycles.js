@@ -33,36 +33,3 @@ const motorcycles = {
 };
 
 export default motorcycles;
- + Number(v).toLocaleString('es-NI',{maximumFractionDigits:2}) },
-    { key: "currency", label: "Moneda", type: FIELD.TEXT },
-    { key: "main_image_url", label: "Imagen principal", type: FIELD.IMAGE, bucket: "media" },
-    { key: "active", label: "Activo", type: FIELD.BOOL },
-    { key: "featured", label: "Destacado", type: FIELD.BOOL },
-    { key: "sort_order", label: "Orden", type: FIELD.NUMBER },
-    { key: "metadata", label: "Metadata (JSON)", type: FIELD.JSON },
-  ],
-};
-
-export default motorcycles;
- + Number(v).toLocaleString('es-NI',{maximumFractionDigits:2}) },
-    { key: "currency", label: "Moneda", type: FIELD.TEXT },
-    { key: "main_image_url", label: "Imagen principal", type: FIELD.IMAGE, bucket: "media" },
-    { key: "active", label: "Activo", type: FIELD.BOOL },
-    { key: "featured", label: "Destacado", type: FIELD.BOOL },
-    { key: "sort_order", label: "Orden", type: FIELD.NUMBER },
-    { key: "metadata", label: "Metadata (JSON)", type: FIELD.JSON },
-  ],
-};
-
-export default motorcycles;
- + Number(v).toLocaleString('es-NI',{maximumFractionDigits:2}) },
-    { key: "currency", label: "Moneda", type: FIELD.TEXT },
-    { key: "main_image_url", label: "Imagen principal", type: FIELD.IMAGE, bucket: "media" },
-    { key: "active", label: "Activo", type: FIELD.BOOL },
-    { key: "featured", label: "Destacado", type: FIELD.BOOL },
-    { key: "sort_order", label: "Orden", type: FIELD.NUMBER },
-    { key: "metadata", label: "Metadata (JSON)", type: FIELD.JSON },
-  ],
-};
-
-export default motorcycles;
