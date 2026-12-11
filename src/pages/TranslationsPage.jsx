@@ -1,4 +1,5 @@
 import React,{useCallback,useEffect,useMemo,useState} from 'react';
+import {useSearchParams} from 'react-router-dom';
 import {Globe2,Save,RefreshCw,CheckCircle2,ExternalLink} from 'lucide-react';
 import {supabase} from '../lib/supabaseClient';
 const TYPES=[
@@ -12,9 +13,13 @@ const TYPES=[
 ];
 const BLANK={title:'',description:'',body:'',active:false};
 export default function TranslationsPage(){
- const [type,setType]=useState(TYPES[0].id);
- const [entity,setEntity]=useState('');
- const [lang,setLang]=useState('en');
+ const [params]=useSearchParams();
+ const initialType=TYPES.some(t=>t.id===params.get('type'))?params.get('type'):TYPES[0].id;
+ const initialEntity=params.get('entity')||'';
+ const initialLang=['en','de'].includes(params.get('lang'))?params.get('lang'):'en';
+ const [type,setType]=useState(initialType);
+ const [entity,setEntity]=useState(initialEntity);
+ const [lang,setLang]=useState(initialLang);
  const [catalog,setCatalog]=useState({});
  const [translations,setTranslations]=useState([]);
  const [form,setForm]=useState(BLANK);
