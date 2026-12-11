@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useRef, useState, useId } from 'react';
 import { ImageOff, Loader2, Trash2, UploadCloud } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { resizeImageFile } from '../utils/resizeImage';
@@ -30,19 +30,20 @@ export default function ImageUploadField({ bucket, folder, value, onChange }) {
   const [error, setError] = useState(null);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef(null);
+  const importId=useId();
   const [remoteUrl,setRemoteUrl]=useState('');
   const [importing,setImporting]=useState(false);
 
   const handleFile = useCallback(
     async (file) => {
-      if (!file) return;
+      if (!file) return false;
       if (!file.type.startsWith('image/')) {
         setError('Solo se permiten imágenes.');
-        return;
+        return false;
       }
       if (file.size > MAX_MB * 1024 * 1024) {
         setError(`La imagen pesa más de ${MAX_MB}MB.`);
-        return;
+        return false;
       }
       setError(null);
       setUploading(true);
@@ -56,11 +57,12 @@ export default function ImageUploadField({ bucket, folder, value, onChange }) {
       setUploading(false);
       if (uploadError) {
         setError(uploadError.message);
-        return;
+        return false;
       }
       const { data } = supabase.storage.from(bucket).getPublicUrl(path);
       onChange(data.publicUrl);
-      } catch (e) { setError(e.message || 'No se pudo subir la imagen.'); }
+      return true;
+      } catch (e) { setError(e.message || 'No se pudo subir la imagen.'); return false; }
       finally { setUploading(false); if (inputRef.current) inputRef.current.value = ''; }
     },
     [bucket, folder, onChange]
@@ -89,8 +91,7 @@ export default function ImageUploadField({ bucket, folder, value, onChange }) {
       if(blob.size>MAX_MB*1024*1024)throw Error('La imagen supera el límite de '+MAX_MB+' MB.');
       const ext=blob.type==='image/png'?'png':blob.type==='image/webp'?'webp':'jpg';
       const file=new File([blob],'imagen-importada-'+Date.now()+'.'+ext,{type:blob.type});
-      await handleFile(file);
-      setRemoteUrl('');
+      if(await handleFile(file))setRemoteUrl('');
     }catch(e){setError(e?.message||'No se pudo importar la imagen.');}
     finally{setImporting(false);}
   }
@@ -138,9 +139,9 @@ export default function ImageUploadField({ bucket, folder, value, onChange }) {
         </div>
       )}
       <div className="ro-image-import">
-        <label htmlFor={'external-photo-'+folder}>Importar desde URL de imagen</label>
+        <label htmlFor={importId}>Importar desde URL de imagen</label>
         <div className="ro-image-import-controls">
-          <input id={'external-photo-'+folder} type="text" className="ro-input" value={remoteUrl}
+          <input id={importId} type="text" className="ro-input" value={remoteUrl}
             placeholder="https://... o enlace directo lh3.googleusercontent.com"
             onChange={e=>setRemoteUrl(e.target.value)}
             onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();void importUrl()}}}
