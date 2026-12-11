@@ -5,6 +5,7 @@ import DataTable from '../components/DataTable';
 import seoEntries from '../config/tables/seoEntries';
 import SeoWorkspace from './SeoWorkspace';
 import CoreWebVitalsPage from './CoreWebVitalsPage';
+import SeoCrawlPage from './SeoCrawlPage';
 
 const LABELS = {
  pending: 'Pendiente', key_fetch: 'Verificando clave', submitting: 'Enviando',
@@ -66,9 +67,10 @@ export default function SeoEntriesPage() {
   <nav className="ro-panel-toolbar" aria-label="SEO e indexación" style={{gap:12,padding:16}}>
    <button className={`ro-btn ${tab==='center'?'ro-btn-primary':'ro-btn-ghost'}`} onClick={()=>setTab('center')}>Centro SEO</button>
    <button className={`ro-btn ${tab==='vitals'?'ro-btn-primary':'ro-btn-ghost'}`} onClick={()=>setTab('vitals')}>Velocidad</button>
+   <button className={`ro-btn ${tab==='crawl'?'ro-btn-primary':'ro-btn-ghost'}`} onClick={()=>setTab('crawl')}>Rastreo</button>
    <button className={`ro-btn ${tab==='indexnow'?'ro-btn-primary':'ro-btn-ghost'}`} onClick={()=>setTab('indexnow')}>IndexNow</button>
    <button className={`ro-btn ${tab==='advanced'?'ro-btn-primary':'ro-btn-ghost'}`} onClick={()=>setTab('advanced')}>Configuración avanzada</button>
   </nav>
-  {tab==='center'?<SeoWorkspace/>:tab==='vitals'?<CoreWebVitalsPage/>:tab==='indexnow'?<IndexNowHistory/>:<DataTable table={seoEntries}/>}
+  {tab==='center'?<SeoWorkspace/>:tab==='vitals'?<CoreWebVitalsPage/>:tab==='crawl'?<SeoCrawlPage/>:tab==='indexnow'?<IndexNowHistory/>:<DataTable table={seoEntries}/>}
  </div>;
 }
