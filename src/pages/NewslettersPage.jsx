@@ -55,6 +55,7 @@ export default function NewslettersPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [interestFilter, setInterestFilter] = useState('Todos');
+  const [languageFilter,setLanguageFilter]=useState('Todos');
   const [sourceFilter, setSourceFilter] = useState('Todos');
   const [selected, setSelected] = useState(new Set());
   const [toast, setToast] = useState(null);
@@ -78,12 +79,13 @@ export default function NewslettersPage() {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return rows.filter((r) => {
+      if(languageFilter!=='Todos' && r.language!==languageFilter)return false;
       if (interestFilter !== 'Todos' && r.interest !== interestFilter) return false;
       if (sourceFilter !== 'Todos' && r.source !== sourceFilter) return false;
       if (q && !String(r.email || '').toLowerCase().includes(q) && !String(r.name || '').toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [rows, search, interestFilter, sourceFilter]);
+  }, [rows, search, interestFilter, sourceFilter, languageFilter]);
 
   const stats = useMemo(() => {
     const now = new Date();
@@ -170,6 +172,7 @@ export default function NewslettersPage() {
             <option key={s}>{s}</option>
           ))}
         </select>
+        <select aria-label="Idioma" className="ro-input ro-toolbar-select" value={languageFilter} onChange={e=>setLanguageFilter(e.target.value)}>{["Todos",...new Set(rows.map(r=>r.language).filter(Boolean))].map(l=><option key={l} value={l}>{l==="Todos"?"Todos los idiomas":l}</option>)}</select>
         <div className="ro-toolbar-actions">
           <span className="ro-row-count">{filtered.length} registro{filtered.length === 1 ? '' : 's'}</span>
           <button className="ro-btn ro-btn-ghost" onClick={reload} title="Recargar">
@@ -183,7 +186,7 @@ export default function NewslettersPage() {
           >
             <Download size={15} />
           </button>
-          <button className="ro-btn ro-btn-primary" disabled={!filtered.length} onClick={() => setComposing(true)}>
+          <button className="ro-btn ro-btn-primary" disabled={!filtered.some(r=>r.active===true&&(!selected.size||selected.has(r.id)))} onClick={() => setComposing(true)}>
             <Send size={15} /> Redactar campaña
           </button>
         </div>
@@ -251,7 +254,7 @@ export default function NewslettersPage() {
 
       {composing && (
         <CampaignComposer
-          segment={filtered}
+          segment={filtered.filter(r=>r.active===true && (!selected.size||selected.has(r.id)))}
           segmentLabel={`${interestFilter !== 'Todos' ? interestFilter : ''}${sourceFilter !== 'Todos' ? ' · ' + sourceFilter : ''}` || 'Todos los suscriptores'}
           onClose={() => setComposing(false)}
           onToast={setToast}
