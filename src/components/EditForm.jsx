@@ -84,7 +84,7 @@ export default function EditForm({ table, record, fkOptions, onCancel, onSave, s
   const form = (
     <form ref={formRef} tabIndex={-1} onKeyDown={handleKeys} role={variant==='modal'?'dialog':undefined} aria-modal={variant==='modal'||undefined} aria-labelledby="edit-record-heading" className={variant === 'inline' ? 'ro-modal ro-inline-card' : 'ro-modal'} onSubmit={handleSubmit}>
       <div className="ro-modal-header">
-        <h3 id="edit-record-heading">{record?.id ? `Editar ${table.label.toLowerCase()}` : `Nuevo registro — ${table.label}`}</h3>
+        <h3 id="edit-record-heading">{record?.id ? `Editar ${table.singularLabel || table.label.toLowerCase()}` : `Nuevo registro — ${table.label}`}</h3>
         {variant === 'modal' && (
           <button type="button" aria-label="Cerrar editor" className="ro-icon-btn" onClick={requestClose}>
             <X size={18} />
