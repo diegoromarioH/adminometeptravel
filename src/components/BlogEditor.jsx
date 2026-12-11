@@ -20,7 +20,11 @@ function makePreviewHtml(html) {
     if(forbidden.has(el.tagName)){el.remove();continue;}
     if(!allowed.has(el.tagName)){el.replaceWith(...el.childNodes);continue;}
     for(const attr of Array.from(el.attributes)){
-      if(!((el.tagName==='A' && attr.name==='href') || (el.tagName==='IMG' && ['src','alt'].includes(attr.name))))el.removeAttribute(attr.name);
+      if(!((el.tagName==='A' && attr.name==='href') || (el.tagName==='IMG' && ['src','alt','data-ot-size','data-ot-align'].includes(attr.name))))el.removeAttribute(attr.name);
+    }
+    if(el.tagName==='IMG'){
+      if(!['small','medium','wide','full'].includes(el.getAttribute('data-ot-size')))el.removeAttribute('data-ot-size');
+      if(!['left','center','right'].includes(el.getAttribute('data-ot-align')))el.removeAttribute('data-ot-align');
     }
     const key=el.tagName==='IMG'?'src':el.tagName==='A'?'href':null;
     if(key && el.hasAttribute(key)){
