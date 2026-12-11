@@ -25,13 +25,13 @@ const EXTRA_PAGES = [
  {key:'host-accounts',label:'Anfitriones e invitaciones',icon:KeyRound,path:'/alojamiento/host-accounts'},
 ];
 
-export default function Sidebar({ open, onClose }) {
+export default function Sidebar({ open, onClose, compact, setCompact }) {
   const location=useLocation();
   const [expanded,setExpanded]=useState({});
-  const [compact,setCompact]=useState(false);
+
   return (
     <>
-      <aside className={`ro-sidebar ${compact?'ro-sidebar-compact':''} ${open ? 'ro-sidebar-open' : ''}`}>
+      <aside className={`ro-sidebar ${compact&&!open?'ro-sidebar-compact':''} ${open ? 'ro-sidebar-open' : ''}`}>
         <div className="ro-sidebar-brand">
           <img className="ro-brand-mark" src="/brand/icon-color.svg" alt="Ometepe Travel"/>
           <div>
@@ -52,7 +52,7 @@ export default function Sidebar({ open, onClose }) {
               <span>Resumen general</span>
             </NavLink>
           </div>
-          {NAV_GROUPS.map((group,index) => { const GroupIcon=GROUP_ICONS[index]; const items=group.keys.map(key=>[...TABLES,...EXTRA_PAGES].find(t=>t.key===key)).filter(Boolean); const active=items.some(t=>location.pathname===t.path); const shown=!compact && (expanded[group.label]??active); return (
+          {NAV_GROUPS.map((group,index) => { const GroupIcon=GROUP_ICONS[index]; const items=group.keys.map(key=>[...TABLES,...EXTRA_PAGES].find(t=>t.key===key)).filter(Boolean); const active=items.some(t=>location.pathname===t.path); const shown=(!compact||open) && (expanded[group.label]??active); return (
             <div className="ro-nav-group" key={group.label}>
               <button type="button" className="ro-nav-toggle" aria-expanded={shown} title={group.label} onClick={()=>{setCompact(false);setExpanded({[group.label]:!shown});}}><GroupIcon size={17}/><span>{group.label}</span><ChevronDown size={15} className={shown?"ro-chevron-open":""}/></button>
               {shown && items.map((t) => {
