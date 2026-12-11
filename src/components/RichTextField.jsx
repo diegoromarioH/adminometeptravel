@@ -11,7 +11,11 @@ function cleanHtml(value) {
     if (blocked.has(el.tagName)) { el.remove(); continue; }
     if (!allowed.has(el.tagName)) { el.replaceWith(...el.childNodes); continue; }
     for (const attr of Array.from(el.attributes)) {
-      if (!((el.tagName==='A' && attr.name==='href') || (el.tagName==='IMG' && ['src','alt'].includes(attr.name)))) el.removeAttribute(attr.name);
+      if (!((el.tagName==='A' && attr.name==='href') || (el.tagName==='IMG' && ['src','alt','data-ot-size','data-ot-align'].includes(attr.name)))) el.removeAttribute(attr.name);
+    }
+    if (el.tagName==='IMG') {
+      if (!['small','medium','wide','full'].includes(el.getAttribute('data-ot-size'))) el.removeAttribute('data-ot-size');
+      if (!['left','center','right'].includes(el.getAttribute('data-ot-align'))) el.removeAttribute('data-ot-align');
     }
     for (const key of ['href','src']) if (el.hasAttribute(key)) {
       try { const u = new URL(el.getAttribute(key), location.origin); if (!(key==='src'?['https:']:['https:','http:','mailto:']).includes(u.protocol)) el.removeAttribute(key); }
@@ -45,6 +49,8 @@ export default function RichTextField({ field, value, onChange }) {
   const ref = useRef(null);
   const [uploading, setUploading] = useState(false);
   const [preview,setPreview]=useState(false);
+  const [selectedImage,setSelectedImage]=useState(null);
+  const [imageSettings,setImageSettings]=useState({size:'wide',align:'center',alt:''});
   const [snapshot,setSnapshot]=useState(value||'');
   const selection=useRef(null);
 
@@ -58,6 +64,24 @@ export default function RichTextField({ field, value, onChange }) {
   const sync = useCallback(() => {
     if (ref.current) { const html=cleanHtml(ref.current.innerHTML); setSnapshot(html); onChange(html); }
   }, [onChange]);
+
+  function chooseImage(img) {
+    if (!img || !ref.current?.contains(img)) return;
+    setSelectedImage(img);
+    setImageSettings({
+      size: img.getAttribute('data-ot-size') || 'wide',
+      align: img.getAttribute('data-ot-align') || 'center',
+      alt: img.getAttribute('alt') || '',
+    });
+  }
+  function changeImage(key,value) {
+    if (!selectedImage || !ref.current?.contains(selectedImage)) return;
+    if(key==='size') selectedImage.setAttribute('data-ot-size',value);
+    if(key==='align') selectedImage.setAttribute('data-ot-align',value);
+    if(key==='alt') selectedImage.setAttribute('alt',value);
+    setImageSettings(prev=>({...prev,[key]:value}));
+    sync();
+  }
 
   function exec(cmd, arg) {
     ref.current?.focus();
@@ -91,6 +115,8 @@ export default function RichTextField({ field, value, onChange }) {
     }
     const { data } = supabase.storage.from(bucket).getPublicUrl(path);
     exec('insertImage', data.publicUrl);
+    const uploaded=[...ref.current.querySelectorAll('img')].find(img=>img.src===data.publicUrl && !img.hasAttribute('data-ot-size'));
+    if(uploaded){uploaded.setAttribute('data-ot-size','wide');uploaded.setAttribute('data-ot-align','center');chooseImage(uploaded);sync();}
     } catch(error) { window.alert('No se pudo subir la imagen: '+error.message); } finally { setUploading(false); }
   }
 
@@ -113,12 +139,20 @@ export default function RichTextField({ field, value, onChange }) {
         </label>
         <button type="button" onClick={() => exec('removeFormat')} title="Quitar formato"><Eraser size={15} /></button>
       </div>
+      {selectedImage&&<div className="ro-article-image-tools" role="group" aria-label="Opciones de imagen seleccionada">
+        <div className="ro-article-image-tools-head"><strong>Imagen seleccionada</strong><button type="button" className="ro-btn ro-btn-ghost" onClick={()=>setSelectedImage(null)}>Cerrar</button></div>
+        <div className="ro-article-image-tools-row"><span>Tamaño</span>{[['small','Pequeña'],['medium','Mediana'],['wide','Grande'],['full','Ancho completo']].map(([key,label])=><button type="button" key={key} className={'ro-btn '+(imageSettings.size===key?'ro-btn-primary':'ro-btn-ghost')} aria-pressed={imageSettings.size===key} onClick={()=>changeImage('size',key)}>{label}</button>)}</div>
+        <div className="ro-article-image-tools-row"><span>Posición</span>{[['left','Izquierda'],['center','Centro'],['right','Derecha']].map(([key,label])=><button type="button" key={key} className={'ro-btn '+(imageSettings.align===key?'ro-btn-primary':'ro-btn-ghost')} aria-pressed={imageSettings.align===key} onClick={()=>changeImage('align',key)}>{label}</button>)}</div>
+        <label className="ro-article-image-alt">Descripción accesible (texto alternativo)<input className="ro-input" value={imageSettings.alt} maxLength={250} onChange={e=>changeImage('alt',e.target.value)} placeholder="Describe lo que aparece en la fotografía"/></label>
+        <small>Haz clic sobre cualquier imagen del artículo para editar sus opciones. En celulares las imágenes nunca se salen de la pantalla.</small>
+      </div>}
       <div
         ref={ref}
         className="ro-richtext-body"
         role="textbox"
         aria-label="Contenido del artículo"
         aria-multiline="true"
+        onClick={e=>{if(e.target.tagName==='IMG')chooseImage(e.target);else if(selectedImage)setSelectedImage(null)}}
         onMouseUp={()=>{const s=window.getSelection();if(s.rangeCount)selection.current=s.getRangeAt(0).cloneRange()}}
         onKeyUp={()=>{const s=window.getSelection();if(s.rangeCount)selection.current=s.getRangeAt(0).cloneRange()}}
         onPaste={e=>{e.preventDefault();document.execCommand("insertText",false,e.clipboardData.getData("text/plain"));sync();}}
