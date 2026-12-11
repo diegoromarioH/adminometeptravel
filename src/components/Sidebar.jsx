@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { LayoutGrid, KeyRound, Building2, DollarSign, ChevronDown, Inbox, Users, MapPin, Megaphone, BarChart3, Settings, PanelLeftClose, PanelLeftOpen, Mail } from 'lucide-react';
+import { LayoutGrid, KeyRound, Building2, DollarSign, ChevronDown, Inbox, Users, MapPin, Megaphone, BarChart3, Settings, PanelLeftClose, PanelLeftOpen, Mail, Languages } from 'lucide-react';
 import { TABLES, GROUPS } from '../config/tables';
 
 // Páginas que no están ligadas a una sola tabla de Supabase (por ejemplo,
@@ -12,7 +12,7 @@ const NAV_GROUPS = [
  {label:'Alianzas y catálogo',keys:['accommodations','host-accounts','experiences','tour_guides']},
  {label:'Comunidad',keys:['profiles','newsletters']},
  {label:'Destino y movilidad',keys:['destinations','travel_guides','events','boat_operators','land_transport_routes','motorcycles']},
- {label:'Sitio y marketing',keys:['homepage_banners','pages','blog_posts','media_assets','campaigns','ads','benefits','seo_entries']},
+ {label:'Sitio y marketing',keys:['homepage_banners','pages','blog_posts','media_assets','campaigns','ads','benefits','seo_entries','translations']},
  {label:'Finanzas',keys:['finance-dashboard','commission-collections','finance_transactions']},
  {label:'Estadísticas',keys:['analytics_events','conversion_funnel_events']},
  {label:'Configuración',keys:['site_settings','automation_rules','automation_logs','audit_logs']},
@@ -20,6 +20,7 @@ const NAV_GROUPS = [
 const GROUP_ICONS = [Inbox, Building2, Users, MapPin, Megaphone, DollarSign, BarChart3, Settings];
 const EXTRA_PAGES = [
  {key:'communications',label:'Comunicaciones',icon:Mail,path:'/comunicaciones'},
+ {key:'translations',label:'SEO internacional',icon:Languages,path:'/marketing/translations'},
  {key:'finance-dashboard',label:'Dashboard de finanzas',icon:DollarSign,path:'/finanzas'},
  {key:'commission-collections',label:'Comisiones y cobros',icon:DollarSign,path:'/finanzas/collections'},
  {key:'host-accounts',label:'Anfitriones e invitaciones',icon:KeyRound,path:'/alojamiento/host-accounts'},
