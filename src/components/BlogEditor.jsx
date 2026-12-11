@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, BookOpen, Check, Clock3, ExternalLink, Eye, FileText, Globe, Image as ImageIcon, Loader2, Save, Search, Star, Trash2, X } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import RichTextField from './RichTextField';
@@ -10,7 +11,7 @@ const empty = () => ({ title:'', slug:'', excerpt:'', content_html:'', cover_ima
 const slugify = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const wordsIn = value => (String(value || '').replace(/<[^>]*>/g,' ').trim().match(/\S+/g) || []).length;
 const safeMeta = value => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
-function articleLink(slug){return SITE+'/es/blog/'+encodeURIComponent(slug || '');}
+function articleLink(slug,lang='es'){return SITE+'/'+(lang==='es'?'':lang+'/')+'blog/'+encodeURIComponent(slug || '');}
 function makePreviewHtml(html) {
   const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
   const allowed = new Set(['P','DIV','H2','H3','H4','UL','OL','LI','BLOCKQUOTE','STRONG','B','EM','I','BR','HR','A','IMG','FIGURE','FIGCAPTION','PRE','CODE']);
@@ -30,6 +31,8 @@ function makePreviewHtml(html) {
   return doc.body.innerHTML;
 }
 export default function BlogEditor(){
+  const navigate = useNavigate();
+  const [translationStatus,setTranslationStatus]=useState({});
   const [rows,setRows]=useState([]);
   const [cats,setCats]=useState([]);
   const [loading,setLoading]=useState(true);
@@ -56,6 +59,14 @@ export default function BlogEditor(){
     setLoading(false);
   }
   useEffect(()=>{load()},[]);
+  useEffect(()=>{
+    if(!editing?.id){setTranslationStatus({});return;}
+    let cancelled=false;
+    supabase.from('content_translations').select('lang,active').eq('entity_type','blog_posts').eq('entity_id',editing.id).then(({data})=>{
+      if(!cancelled)setTranslationStatus(Object.fromEntries((data||[]).map(x=>[x.lang,x.active?'published':'draft'])));
+    });
+    return ()=>{cancelled=true;};
+  },[editing?.id]);
   const visible=useMemo(()=>rows.filter(p=>(filter==='all'||p.status===filter)&&[p.title,p.excerpt,p.slug].join(' ').toLowerCase().includes(query.trim().toLowerCase())),[rows,filter,query]);
   const wordCount=editing?wordsIn(editing.content_html):0;
   const readingMinutes=Math.max(1,Math.ceil(wordCount/210));
@@ -142,6 +153,17 @@ export default function BlogEditor(){
       </div>}</section>
     </main><aside className="ot-editor-sidebar">
       <section className="ot-editor-side-card"><h3>Publicación</h3><label className="ot-editor-field">Estado<select className="ro-input" value={editing.status||'draft'} onChange={e=>update('status',e.target.value)}><option value="draft">Borrador</option><option value="published">Publicado</option><option value="archived">Archivado</option></select></label><label className="ot-editor-check"><input type="checkbox" checked={!!editing.featured} onChange={e=>update('featured',e.target.checked)}/><Star size={16}/> Destacar en el blog</label>{editing.id&&editing.status==='published'&&<a className="ro-btn ro-btn-ghost" href={articleLink(editing.slug)} target="_blank" rel="noopener noreferrer"><ExternalLink size={15}/> Ver artículo publicado</a>}<button className="ro-btn ro-btn-primary" disabled={busy} onClick={()=>save(editing.status||'draft')}><Check size={15}/> Guardar cambios</button></section>
+      <section className="ot-editor-side-card"><h3><Globe size={17} style={{verticalAlign:'middle'}}/> Idiomas del artículo</h3>
+        <p style={{margin:0,fontSize:13,color:'var(--ro-text-dim)'}}>El español es el original. Las versiones en inglés y alemán se publican por separado después de revisarlas.</p>
+        {[['es','Español (original)'],['en','English'],['de','Deutsch']].map(([lang,label])=><div key={lang} style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:10,flexWrap:'wrap'}}>
+          <span style={{fontSize:13,fontWeight:700}}>{label}</span>
+          <span className={'ot-editor-status '+(lang==='es'?'published':translationStatus[lang]||'draft')}>{lang==='es'?'Original':translationStatus[lang]==='published'?'Publicada':translationStatus[lang]==='draft'?'Borrador':'Pendiente'}</span>
+        </div>)}
+        <button type="button" className="ro-btn ro-btn-ghost" disabled={!editing.id || dirty} onClick={()=>navigate('/marketing/translations?type=blog_posts&entity='+encodeURIComponent(editing.id)+'&lang=en')}>Traducir al inglés</button>
+        <button type="button" className="ro-btn ro-btn-ghost" disabled={!editing.id || dirty} onClick={()=>navigate('/marketing/translations?type=blog_posts&entity='+encodeURIComponent(editing.id)+'&lang=de')}>Traducir al alemán</button>
+        {!editing.id&&<small>Guarda el artículo primero para habilitar sus traducciones.</small>}
+        {dirty&&editing.id&&<small>Guarda los cambios antes de abrir el traductor.</small>}
+      </section>
       <section className="ot-editor-side-card"><h3>Imagen de portada</h3><ImageUploadField bucket="blog" folder="blog_posts" value={editing.cover_image_url} onChange={value=>update('cover_image_url',value)}/></section>
       <section className="ot-editor-side-card"><h3>Detalles</h3><label className="ot-editor-field">Categoría<select className="ro-input" value={editing.category_id||''} onChange={e=>update('category_id',e.target.value||null)}><option value="">Sin categoría</option>{cats.filter(c=>c.active||c.id===editing.category_id).map(c=><option value={c.id} key={c.id}>{c.name}</option>)}</select></label><label className="ot-editor-field">Autor<input className="ro-input" value={editing.author_name||''} onChange={e=>update('author_name',e.target.value)} /></label><label className="ot-editor-field">Minutos de lectura<input className="ro-input" type="number" min="1" value={editing.reading_minutes??''} onChange={e=>update('reading_minutes',e.target.value===''?null:Number(e.target.value))} placeholder={'Automático: '+readingMinutes}/></label></section>
     </aside></div>
