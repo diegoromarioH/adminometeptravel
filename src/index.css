@@ -570,3 +570,12 @@ form.ro-panel > .ro-btn { margin-block:8px; }
 .comms-page textarea{resize:vertical}
 .comms-page button:focus-visible{outline:2px solid #16865c;outline-offset:3px}
 @media(max-width:640px){.comms-rule{align-items:flex-start;flex-direction:column;gap:10px}.comms-actions{width:100%;flex-wrap:wrap}.comms-actions small{width:auto}.comms-dialog-inner{padding:16px}.comms-tabs button{padding:9px 10px;font-size:13px}}
+
+/* Importación de imagen desde un enlace: misma paleta, controles responsivos. */
+.ro-image-import{display:grid;gap:8px;margin-top:14px}
+.ro-field .ro-image-import>label{font-size:12px;font-weight:700;margin:0;line-height:1.4}
+.ro-image-import-controls{display:flex;align-items:center;gap:9px;min-width:0}
+.ro-image-import-controls .ro-input{flex:1;min-width:0}
+.ro-image-import-controls .ro-btn{white-space:nowrap}
+.ro-image-import small{color:var(--ro-text-dim);line-height:1.55;font-size:11px}
+@media(max-width:560px){.ro-image-import-controls{flex-direction:column;align-items:stretch}.ro-image-import-controls .ro-btn{width:100%}}
