@@ -9,9 +9,9 @@ const boatRoutes = {
   path: "/movilidad/boat-routes",
   orderBy: "sort_order",
   ascending: true,
-  list: ["name", "origin", "destination", "status", "active"],
+  list: ["name", "origin", "destination", "weather_status", "weather_confirmed_at", "active"],
   columns: [
-    { key: "weather_confirmed_at", label: "Fecha y hora de confirmación del zarpe", type: FIELD.DATETIME },
+    { key: "weather_confirmed_at", label: "Último reporte de zarpe", type: FIELD.DATETIME, format: v => new Date(v).toLocaleString('es-NI',{timeZone:'America/Managua',dateStyle:'short',timeStyle:'short'}) },
     { key: "weather_source", label: "Fuente del reporte", type: FIELD.TEXT },
 
     { key: "name", label: "Nombre", type: FIELD.TEXT, required: true },
