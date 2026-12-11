@@ -1,0 +1,23 @@
+.ro-crawl{display:grid;gap:20px;padding:20px}
+.ro-crawl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.ro-crawl-head h2{display:flex;align-items:center;gap:10px;font-size:21px;margin:0 0 7px}
+.ro-crawl-head p{font-size:13px;line-height:1.6;max-width:720px;color:var(--ro-text-dim);margin:0}
+.ro-crawl-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ro-crawl-stats>div{border:1px solid var(--ro-border);background:var(--ro-surface-2);border-radius:14px;padding:18px}
+.ro-crawl-stats small{display:block;color:var(--ro-text-dim);font-size:12px;font-weight:700}
+.ro-crawl-stats strong{display:block;margin-top:8px;font-size:27px;line-height:1.15}
+.ro-crawl-list{display:grid;gap:8px}
+.ro-crawl-check{border:1px solid var(--ro-border);border-radius:12px;padding:15px 17px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ro-crawl-check h3{font-size:14px;margin:0 0 4px}
+.ro-crawl-check p{margin:0;font-size:12px;color:var(--ro-text-dim);line-height:1.5}
+.ro-crawl-status{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;font-weight:800;color:#167441}
+.ro-crawl-status.ro-crawl-warning{color:#946018}.ro-crawl-status.ro-crawl-error{color:#b42318}
+.ro-crawl-foot{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.65;color:var(--ro-text-dim);margin:0}
+.ro-crawl-foot svg{flex-shrink:0}
+.ro-crawl-subhead{font-size:16px;margin:15px 0 0}
+.ro-crawl-portals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ro-crawl-portals>article{padding:20px;border:1px solid var(--ro-border);background:var(--ro-surface-2);border-radius:15px}
+.ro-crawl-portals h3{font-size:16px;margin:0 0 9px}
+.ro-crawl-portals p{font-size:12px;color:var(--ro-text-dim);margin:0 0 14px;line-height:1.6}
+.ro-crawl-portals a{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:750;color:var(--ro-lake)}
+@media(max-width:650px){.ro-crawl{padding:14px}.ro-crawl-stats{grid-template-columns:1fr}.ro-crawl-portals{grid-template-columns:1fr}.ro-crawl-check{align-items:flex-start;flex-direction:column}.ro-crawl-head h2{font-size:19px}}
