@@ -4,14 +4,19 @@ import { supabase } from '../lib/supabaseClient';
 
 export default function ConversionFunnelPage() {
   const [rows, setRows] = useState([]);
+  const date=(days)=>{const d=new Date(Date.now()-days*86400000);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
+  const [from,setFrom]=useState(()=>date(29));
+  const [to,setTo]=useState(()=>date(0));
+  const [refresh,setRefresh]=useState(0);
   const [loading, setLoading] = useState(true);
 
   const [error,setError]=useState(false);
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const since=new Date(Date.now()-30*86400000).toISOString();
-      const until=new Date().toISOString();
+      setError(false);
+      const since=new Date(from+'T00:00:00').toISOString();
+      const until=new Date(to+'T23:59:59.999').toISOString();
       const all=[];
       for(let start=0;;start+=500){
         const {data,error}=await supabase.from('conversion_funnel_events')
@@ -23,7 +28,7 @@ export default function ConversionFunnelPage() {
       }
       setLoading(false);
     })();
-  }, []);
+  }, [from,to,refresh]);
 
   const funnels = useMemo(() => {
     const byFunnel = {};
@@ -35,6 +40,7 @@ export default function ConversionFunnelPage() {
       if (r.session_id) byFunnel[name].sessionsByStep[r.step_name].add(r.session_id);
     });
     return Object.entries(byFunnel).map(([name, data]) => {
+      // Independent step counts are not a validated chronological funnel.
       const steps = data.order.map((step) => ({ step, count: data.sessionsByStep[step]?.size || 0 }));
       const max = steps.length ? steps[0].count : 1;
       return {
@@ -42,7 +48,7 @@ export default function ConversionFunnelPage() {
         steps: steps.map((s, i) => ({
           ...s,
           pct: max ? Math.round((s.count / max) * 100) : 0,
-          dropFromPrev: i > 0 && steps[i - 1].count ? Math.round((1 - s.count / steps[i - 1].count) * 100) : null,
+          dropFromPrev: null,
         })),
       };
     });
@@ -50,7 +56,9 @@ export default function ConversionFunnelPage() {
 
   return (
     <div className="ro-panel">
-      <h2>Embudo de los últimos 30 días</h2>
+      <h2>Eventos del recorrido de conversión</h2>
+      <p>Sesiones por paso registrado. Los pasos no representan necesariamente un recorrido secuencial ni una tasa real de abandono.</p>
+      <div className="ot-analytics-filters" style={{marginBottom:16}}><label>Desde<input className="ro-input" type="date" value={from} max={to} onChange={e=>setFrom(e.target.value)}/></label><label>Hasta<input className="ro-input" type="date" value={to} min={from} onChange={e=>setTo(e.target.value)}/></label><button type="button" className="ro-btn ro-btn-ghost" onClick={()=>setRefresh(x=>x+1)}>Actualizar</button></div>
       {error ? <p role="alert">No se pudieron cargar las conversiones. <button onClick={()=>location.reload()}>Reintentar</button></p> : loading ? (
         <div className="ro-empty">
           <Loader2 size={18} className="ro-spin" /> Cargando…
