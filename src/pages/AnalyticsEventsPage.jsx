@@ -49,7 +49,6 @@ export default function AnalyticsEventsPage(){
  const [end,setEnd]=useState(today());
  const [eventFilter,setEventFilter]=useState('all');
  const [deviceFilter,setDeviceFilter]=useState('all');
- const [domainFilter,setDomainFilter]=useState('all');
  const [search,setSearch]=useState('');
  const [rows,setRows]=useState([]);
  const [loading,setLoading]=useState(false);
@@ -78,28 +77,29 @@ export default function AnalyticsEventsPage(){
    })();
    return()=>{cancelled=true;};
  },[start,end,valid,revision]);
- const filtered=useMemo(()=>rows.filter(r=>(domainFilter==='all'||identifyDomain(r)===domainFilter)&&(eventFilter==='all'||r.event_name===eventFilter)&&(deviceFilter==='all'||r.device===deviceFilter)&&(!search||[r.page,r.service,r.event_name,r.source,r.campaign].join(' ').toLowerCase().includes(search.toLowerCase()))),[rows,eventFilter,deviceFilter,domainFilter,search]);
+ const filtered=useMemo(()=>rows.filter(r=>identifyDomain(r)==='current'&&(eventFilter==='all'||r.event_name===eventFilter)&&(deviceFilter==='all'||r.device===deviceFilter)&&(!search||[r.page,r.service,r.event_name,r.source,r.campaign].join(' ').toLowerCase().includes(search.toLowerCase()))),[rows,eventFilter,deviceFilter,search]);
  const sessions=new Set(filtered.map(r=>r.session_id).filter(Boolean));
+ const unassigned=rows.filter(r=>identifyDomain(r)==='unknown').length;
  const views=filtered.filter(r=>r.event_name==='page_view').length;
  const top=groups(filtered,'event_name',1)[0]?.name||'—';
  return <div className="ot-analytics-page">
-   <div className="ro-panel-toolbar"><div><h2>Analítica de eventos</h2><p>Eventos registrados en Supabase con consentimiento. Puedes separar Reserva Ometepe, Ometepe Travel y entornos de prueba; los registros sin dominio quedan sin atribuir.</p></div><button type="button" className="ro-btn ro-btn-ghost" disabled={loading} onClick={()=>setRevision(x=>x+1)}><RefreshCw size={16}/>Actualizar</button></div>
+   <div className="ro-panel-toolbar"><div><h2>Analítica de eventos</h2><p>Únicamente eventos identificados de ometepetravel.com. Los datos históricos y los entornos de prueba no se incluyen.</p></div><button type="button" className="ro-btn ro-btn-ghost" disabled={loading} onClick={()=>setRevision(x=>x+1)}><RefreshCw size={16}/>Actualizar</button></div>
    <div className="ro-panel ot-analytics-filters">
      <label>Período<select className="ro-input" value={preset} onChange={e=>range(e.target.value)}><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="365">Últimos 12 meses</option><option value="custom">Personalizado</option></select></label>
      <label>Desde<input aria-label="Fecha inicial" className="ro-input" type="date" max={end} value={start} onChange={e=>{setStart(e.target.value);setPreset('custom');}}/></label>
      <label>Hasta<input aria-label="Fecha final" className="ro-input" type="date" min={start} max={today()} value={end} onChange={e=>{setEnd(e.target.value);setPreset('custom');}}/></label>
-     <label>Dominio<select className="ro-input" value={domainFilter} onChange={e=>setDomainFilter(e.target.value)}>{['all','current','legacy','development','unknown'].map(x=><option key={x} value={x}>{domainLabel(x)}</option>)}</select></label>
      <label>Evento<select className="ro-input" value={eventFilter} onChange={e=>setEventFilter(e.target.value)}><option value="all">Todos</option>{[...new Set(rows.map(r=>r.event_name).filter(Boolean))].sort().map(x=><option key={x} value={x}>{eventLabel(x)}</option>)}</select></label>
      <label>Dispositivo<select className="ro-input" value={deviceFilter} onChange={e=>setDeviceFilter(e.target.value)}><option value="all">Todos</option>{[...new Set(rows.map(r=>r.device).filter(Boolean))].sort().map(x=><option key={x}>{x}</option>)}</select></label>
      <label>Buscar<input className="ro-input" type="search" placeholder="Página, evento, campaña..." value={search} onChange={e=>setSearch(e.target.value)}/></label>
    </div>
    {!valid&&<p className="ro-alert" role="alert">Selecciona un rango válido: la fecha inicial no debe ser posterior a la final ni la fecha final posterior a hoy.</p>}
    {error&&<p className="ro-alert" role="alert">{error}</p>}
+   {unassigned>0&&!loading&&<p className="ro-panel" role="status">Hay {unassigned.toLocaleString("es-NI")} eventos del período sin dominio identificado; se excluyen para no mezclar estadísticas.</p>}
    {capped&&<p className="ro-alert" role="status">Se alcanzó el límite de 20.000 eventos. Reduce el intervalo para obtener resultados completos.</p>}
    {loading?<div className="ro-empty"><Loader2 className="ro-spin" size={20}/> Cargando datos del período…</div>:valid&&!error&&<>
      <div className="ro-stats-row"><Stat label="Eventos" value={filtered.length.toLocaleString('es-NI')} Icon={Activity}/><Stat label="Sesiones registradas" value={sessions.size.toLocaleString('es-NI')} Icon={Users}/><Stat label="Vistas de página" value={views.toLocaleString('es-NI')} Icon={Activity}/><Stat label="Evento más frecuente" value={eventLabel(top)} Icon={MousePointerClick}/></div>
      <Trend rows={filtered} start={start} end={end}/>
-     <div className="ot-analytics-breakdowns"><BarList title="Origen por dominio" rows={groups(rows.map(r=>({domain:domainLabel(identifyDomain(r))})),'domain')}/><BarList title="Tipos de eventos" rows={groups(filtered,'event_name').map(x=>({...x,name:eventLabel(x.name)}))}/><BarList title="Páginas" rows={groups(filtered,'page')}/><BarList title="Dispositivos" rows={groups(filtered,'device')}/><BarList title="Fuentes de tráfico" rows={groups(filtered,'source')}/></div>
+     <div className="ot-analytics-breakdowns"><BarList title="Tipos de eventos" rows={groups(filtered,'event_name').map(x=>({...x,name:eventLabel(x.name)}))}/><BarList title="Páginas" rows={groups(filtered,'page')}/><BarList title="Dispositivos" rows={groups(filtered,'device')}/><BarList title="Fuentes de tráfico" rows={groups(filtered,'source')}/></div>
      <div className="ro-panel"><div className="ro-panel-toolbar"><div><h3>Detalle de eventos</h3><small>{filtered.length.toLocaleString('es-NI')} registros para el período y los filtros seleccionados</small></div><button className="ro-btn ro-btn-ghost" type="button" disabled={!filtered.length} onClick={()=>exportCSV(filtered)}><Download size={16}/> Exportar CSV</button></div>
        <div className="ro-table-wrap"><table className="ro-table"><thead><tr>{['Fecha','Dominio','Evento','Página','Servicio','Dispositivo','Fuente','Campaña'].map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{filtered.slice(0,250).map(r=><tr key={r.id}><td>{new Date(r.created_at).toLocaleString('es-NI')}</td><td>{domainLabel(identifyDomain(r))}</td><td>{eventLabel(r.event_name)}</td><td>{r.page||'—'}</td><td>{r.service||'—'}</td><td>{r.device||'—'}</td><td>{r.source||'—'}</td><td>{r.campaign||'—'}</td></tr>)}</tbody></table></div>
        {!filtered.length&&<div className="ro-empty">Sin eventos para esos filtros.</div>}{filtered.length>250&&<small>Se muestran 250 filas en pantalla; el CSV incluye todos los eventos filtrados.</small>}
