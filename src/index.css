@@ -667,3 +667,20 @@ form.ro-panel > .ro-btn { margin-block:8px; }
 .ot-campaign-preview-wrap{position:sticky;top:0;min-width:0;background:var(--ro-surface-2);padding:15px;border:1px solid var(--ro-border);border-radius:16px}
 .ro-campaign-modal .ro-modal-body{max-height:calc(94vh - 160px)}
 @media(max-width:850px){.ot-campaign-composer{grid-template-columns:1fr}.ot-campaign-preview-wrap{position:static}.ro-campaign-modal .ro-modal-body{max-height:calc(94vh - 150px)}}
+
+/* Analytics dashboard with responsive date filters and real data charts */
+.ot-analytics-page{display:grid;gap:20px;min-width:0}
+.ot-analytics-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;padding:20px;min-width:0}
+.ot-analytics-filters label{display:grid;gap:7px;font-size:.83rem;font-weight:750;color:var(--ro-text-dim);min-width:0}
+.ot-analytics-filters .ro-input{min-width:0;width:100%;border-radius:12px;min-height:44px}
+.ot-analytics-block{padding:22px;min-width:0}
+.ot-analytics-block h3{margin:0 0 20px;font-size:1.05rem}
+.ot-analytics-block svg{display:block;overflow:visible}
+.ot-analytics-breakdowns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ot-analytics-bar-row{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(50px,2fr) 50px;gap:10px;align-items:center;font-size:.8rem;margin:12px 0}
+.ot-analytics-bar-row>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ro-text-dim)}
+.ot-analytics-bar-row>b{text-align:right;font-variant-numeric:tabular-nums}
+.ot-analytics-bar-track{height:10px;border-radius:50px;background:var(--ro-lake-dim);overflow:hidden}
+.ot-analytics-bar-track>div{height:100%;background:var(--ro-lake);border-radius:50px}
+@media(max-width:850px){.ot-analytics-breakdowns{grid-template-columns:1fr}}
+@media(max-width:500px){.ot-analytics-filters{grid-template-columns:1fr 1fr;padding:14px;gap:10px}.ot-analytics-bar-row{grid-template-columns:minmax(75px,1fr) minmax(40px,1fr) 36px;gap:7px}}
