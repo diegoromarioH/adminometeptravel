@@ -20,7 +20,7 @@ export default function ConversionFunnelPage() {
       const all=[];
       for(let start=0;;start+=500){
         const {data,error}=await supabase.from('conversion_funnel_events')
-          .select('id,created_at,funnel_name,step_name,session_id').gte('created_at',since).lte('created_at',until)
+          .select('id,created_at,funnel_name,step_name,session_id,metadata').in('metadata->>hostname',['ometepetravel.com','www.ometepetravel.com']).gte('created_at',since).lte('created_at',until)
           .order('created_at').order('id').range(start,start+499);
         if(error){setError(true);break}
         all.push(...data);
@@ -57,7 +57,7 @@ export default function ConversionFunnelPage() {
   return (
     <div className="ro-panel">
       <h2>Eventos del recorrido de conversión</h2>
-      <p>Sesiones por paso registrado. Los pasos no representan necesariamente un recorrido secuencial ni una tasa real de abandono.</p>
+      <p>Solo eventos del dominio ometepetravel.com identificados en Supabase. Los pasos no representan necesariamente un recorrido secuencial ni una tasa real de abandono; los eventos anteriores sin dominio se excluyen.</p>
       <div className="ot-analytics-filters" style={{marginBottom:16}}><label>Desde<input className="ro-input" type="date" value={from} max={to} onChange={e=>setFrom(e.target.value)}/></label><label>Hasta<input className="ro-input" type="date" value={to} min={from} onChange={e=>setTo(e.target.value)}/></label><button type="button" className="ro-btn ro-btn-ghost" onClick={()=>setRefresh(x=>x+1)}>Actualizar</button></div>
       {error ? <p role="alert">No se pudieron cargar las conversiones. <button onClick={()=>location.reload()}>Reintentar</button></p> : loading ? (
         <div className="ro-empty">
