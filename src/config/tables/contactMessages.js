@@ -15,6 +15,10 @@ const contactMessages = {
     { key: "type", label: "Tipo", type: FIELD.TEXT },
     { key: "name", label: "Nombre", type: FIELD.TEXT },
     { key: "email", label: "Correo", type: FIELD.TEXT },
+    { key: "phone", label: "Teléfono / WhatsApp", type: FIELD.TEXT },
+    { key: "business_type", label: "Tipo de negocio", type: FIELD.TEXT },
+    { key: "latitude", label: "Latitud del pin", type: FIELD.NUMBER },
+    { key: "longitude", label: "Longitud del pin", type: FIELD.NUMBER },
     { key: "message", label: "Mensaje", type: FIELD.TEXTAREA },
   ],
 };
