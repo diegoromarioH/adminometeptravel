@@ -42,13 +42,15 @@ function Trend({rows,start,end}){
  <text x={left} y={h-9} fill="#52665A" fontSize="12">{days.length>62?points[0].key:humanDate(points[0].key)}</text>
  <text x={w-right} y={h-9} textAnchor="end" fill="#52665A" fontSize="12">{days.length>62?points.at(-1).key:humanDate(points.at(-1).key)}</text></svg></section>;
 }
-function exportCSV(rows){const cols=['created_at','domain','event_name','page','service','device','source','medium','campaign','language','session_id'];const value=v=>'"'+String(v??'').replace(/"/g,'""').replace(/^[=+@\-]/,"'$&")+'"';const text=[cols.join(','),...rows.map(r=>cols.map(k=>value(k==='domain'?domainLabel(identifyDomain(r)):r[k])).join(','))].join('\r\n');const blob=new Blob(['\uFEFF'+text],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='analitica-ometepetravel-'+today()+'.csv';a.click();URL.revokeObjectURL(url);}
+function exportCSV(rows){const cols=['created_at','domain','event_name','page','service','device','source','medium','campaign','language','country','session_id'];const value=v=>'"'+String(v??'').replace(/"/g,'""').replace(/^[=+@\-]/,"'$&")+'"';const text=[cols.join(','),...rows.map(r=>cols.map(k=>value(k==='domain'?domainLabel(identifyDomain(r)):r[k])).join(','))].join('\r\n');const blob=new Blob(['\uFEFF'+text],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='analitica-ometepetravel-'+today()+'.csv';a.click();URL.revokeObjectURL(url);}
 export default function AnalyticsEventsPage(){
  const [preset,setPreset]=useState('30');
  const [start,setStart]=useState(daysAgo(29));
  const [end,setEnd]=useState(today());
  const [eventFilter,setEventFilter]=useState('all');
  const [deviceFilter,setDeviceFilter]=useState('all');
+ const [languageFilter,setLanguageFilter]=useState('all');
+ const [countryFilter,setCountryFilter]=useState('all');
  const [search,setSearch]=useState('');
  const [rows,setRows]=useState([]);
  const [loading,setLoading]=useState(false);
@@ -65,7 +67,7 @@ export default function AnalyticsEventsPage(){
      const all=[];const pageSize=1000,maxRecords=20000;
      try{
        for(let from=0;from<maxRecords;from+=pageSize){
-         const {data,error:queryError}=await supabase.from('analytics_events').select('id,created_at,event_name,page,service,device,source,medium,campaign,language,session_id,metadata').gte('created_at',startIso(start)).lte('created_at',endIso(end)).order('created_at',{ascending:false}).order('id',{ascending:false}).range(from,from+pageSize-1);
+         const {data,error:queryError}=await supabase.from('analytics_events').select('id,created_at,event_name,page,service,device,source,medium,campaign,language,session_id,metadata,country').gte('created_at',startIso(start)).lte('created_at',endIso(end)).order('created_at',{ascending:false}).order('id',{ascending:false}).range(from,from+pageSize-1);
          if(queryError)throw queryError;
          all.push(...(data||[]));
          if((data||[]).length<pageSize)break;
@@ -77,19 +79,22 @@ export default function AnalyticsEventsPage(){
    })();
    return()=>{cancelled=true;};
  },[start,end,valid,revision]);
- const filtered=useMemo(()=>rows.filter(r=>identifyDomain(r)==='current'&&(eventFilter==='all'||r.event_name===eventFilter)&&(deviceFilter==='all'||r.device===deviceFilter)&&(!search||[r.page,r.service,r.event_name,r.source,r.campaign].join(' ').toLowerCase().includes(search.toLowerCase()))),[rows,eventFilter,deviceFilter,search]);
+ const production=useMemo(()=>rows.filter(r=>identifyDomain(r)==='current'),[rows]);
+ const filtered=useMemo(()=>production.filter(r=>(eventFilter==='all'||r.event_name===eventFilter)&&(deviceFilter==='all'||r.device===deviceFilter)&&(languageFilter==='all'||r.language===languageFilter)&&(countryFilter==='all'||(r.country||'')===countryFilter)&&(!search||[r.page,r.service,r.event_name,r.source,r.campaign].join(' ').toLowerCase().includes(search.toLowerCase()))),[production,eventFilter,deviceFilter,languageFilter,countryFilter,search]);
  const sessions=new Set(filtered.map(r=>r.session_id).filter(Boolean));
  const unassigned=rows.filter(r=>identifyDomain(r)==='unknown').length;
  const views=filtered.filter(r=>r.event_name==='page_view').length;
  const top=groups(filtered,'event_name',1)[0]?.name||'—';
  return <div className="ot-analytics-page">
-   <div className="ro-panel-toolbar"><div><h2>Analítica de eventos</h2><p>Únicamente eventos identificados de ometepetravel.com. Los datos históricos y los entornos de prueba no se incluyen.</p></div><button type="button" className="ro-btn ro-btn-ghost" disabled={loading} onClick={()=>setRevision(x=>x+1)}><RefreshCw size={16}/>Actualizar</button></div>
+   <div className="ro-panel-toolbar"><div><h2>Analítica de eventos</h2><p>Únicamente eventos identificados de ometepetravel.com. Filtra por idioma o país cuando exista información; los países sin identificar no se atribuyen automáticamente.</p></div><button type="button" className="ro-btn ro-btn-ghost" disabled={loading} onClick={()=>setRevision(x=>x+1)}><RefreshCw size={16}/>Actualizar</button></div>
    <div className="ro-panel ot-analytics-filters">
      <label>Período<select className="ro-input" value={preset} onChange={e=>range(e.target.value)}><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="365">Últimos 12 meses</option><option value="custom">Personalizado</option></select></label>
      <label>Desde<input aria-label="Fecha inicial" className="ro-input" type="date" max={end} value={start} onChange={e=>{setStart(e.target.value);setPreset('custom');}}/></label>
      <label>Hasta<input aria-label="Fecha final" className="ro-input" type="date" min={start} max={today()} value={end} onChange={e=>{setEnd(e.target.value);setPreset('custom');}}/></label>
      <label>Evento<select className="ro-input" value={eventFilter} onChange={e=>setEventFilter(e.target.value)}><option value="all">Todos</option>{[...new Set(rows.map(r=>r.event_name).filter(Boolean))].sort().map(x=><option key={x} value={x}>{eventLabel(x)}</option>)}</select></label>
      <label>Dispositivo<select className="ro-input" value={deviceFilter} onChange={e=>setDeviceFilter(e.target.value)}><option value="all">Todos</option>{[...new Set(rows.map(r=>r.device).filter(Boolean))].sort().map(x=><option key={x}>{x}</option>)}</select></label>
+     <label>Idioma<select className="ro-input" value={languageFilter} onChange={e=>setLanguageFilter(e.target.value)}><option value="all">Todos</option>{[...new Set(production.map(r=>r.language).filter(Boolean))].sort().map(x=><option key={x} value={x}>{x}</option>)}</select></label>
+     <label>País<select className="ro-input" value={countryFilter} onChange={e=>setCountryFilter(e.target.value)}><option value="all">Todos</option>{[...new Set(production.map(r=>r.country).filter(Boolean))].sort().map(x=><option key={x} value={x}>{x}</option>)}</select></label>
      <label>Buscar<input className="ro-input" type="search" placeholder="Página, evento, campaña..." value={search} onChange={e=>setSearch(e.target.value)}/></label>
    </div>
    {!valid&&<p className="ro-alert" role="alert">Selecciona un rango válido: la fecha inicial no debe ser posterior a la final ni la fecha final posterior a hoy.</p>}
@@ -99,9 +104,9 @@ export default function AnalyticsEventsPage(){
    {loading?<div className="ro-empty"><Loader2 className="ro-spin" size={20}/> Cargando datos del período…</div>:valid&&!error&&<>
      <div className="ro-stats-row"><Stat label="Eventos" value={filtered.length.toLocaleString('es-NI')} Icon={Activity}/><Stat label="Sesiones registradas" value={sessions.size.toLocaleString('es-NI')} Icon={Users}/><Stat label="Vistas de página" value={views.toLocaleString('es-NI')} Icon={Activity}/><Stat label="Evento más frecuente" value={eventLabel(top)} Icon={MousePointerClick}/></div>
      <Trend rows={filtered} start={start} end={end}/>
-     <div className="ot-analytics-breakdowns"><BarList title="Tipos de eventos" rows={groups(filtered,'event_name').map(x=>({...x,name:eventLabel(x.name)}))}/><BarList title="Páginas" rows={groups(filtered,'page')}/><BarList title="Dispositivos" rows={groups(filtered,'device')}/><BarList title="Fuentes de tráfico" rows={groups(filtered,'source')}/></div>
+     <div className="ot-analytics-breakdowns"><BarList title="Tipos de eventos" rows={groups(filtered,'event_name').map(x=>({...x,name:eventLabel(x.name)}))}/><BarList title="Páginas" rows={groups(filtered,'page')}/><BarList title="Dispositivos" rows={groups(filtered,'device')}/><BarList title="Fuentes de tráfico" rows={groups(filtered,'source')}/><BarList title="Idiomas registrados" rows={groups(filtered,'language')}/><BarList title="Países registrados" rows={groups(filtered,'country')}/></div>
      <div className="ro-panel"><div className="ro-panel-toolbar"><div><h3>Detalle de eventos</h3><small>{filtered.length.toLocaleString('es-NI')} registros para el período y los filtros seleccionados</small></div><button className="ro-btn ro-btn-ghost" type="button" disabled={!filtered.length} onClick={()=>exportCSV(filtered)}><Download size={16}/> Exportar CSV</button></div>
-       <div className="ro-table-wrap"><table className="ro-table"><thead><tr>{['Fecha','Dominio','Evento','Página','Servicio','Dispositivo','Fuente','Campaña'].map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{filtered.slice(0,250).map(r=><tr key={r.id}><td>{new Date(r.created_at).toLocaleString('es-NI')}</td><td>{domainLabel(identifyDomain(r))}</td><td>{eventLabel(r.event_name)}</td><td>{r.page||'—'}</td><td>{r.service||'—'}</td><td>{r.device||'—'}</td><td>{r.source||'—'}</td><td>{r.campaign||'—'}</td></tr>)}</tbody></table></div>
+       <div className="ro-table-wrap"><table className="ro-table"><thead><tr>{['Fecha','Dominio','Evento','Página','Servicio','Dispositivo','Idioma','País','Fuente','Campaña'].map(x=><th key={x}>{x}</th>)}</tr></thead><tbody>{filtered.slice(0,250).map(r=><tr key={r.id}><td>{new Date(r.created_at).toLocaleString('es-NI')}</td><td>{domainLabel(identifyDomain(r))}</td><td>{eventLabel(r.event_name)}</td><td>{r.page||'—'}</td><td>{r.service||'—'}</td><td>{r.device||'—'}</td><td>{r.language||'—'}</td><td>{r.country||'Sin identificar'}</td><td>{r.source||'—'}</td><td>{r.campaign||'—'}</td></tr>)}</tbody></table></div>
        {!filtered.length&&<div className="ro-empty">Sin eventos para esos filtros.</div>}{filtered.length>250&&<small>Se muestran 250 filas en pantalla; el CSV incluye todos los eventos filtrados.</small>}
      </div>
    </>}
