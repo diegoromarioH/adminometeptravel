@@ -25,7 +25,7 @@ function slugifyFilename(name) {
 // Supabase Storage que le corresponde a la tabla, y guarda la URL pública
 // resultante como valor del campo. bucket y folder vienen de la config de
 // la tabla (field.bucket / table.key).
-export default function ImageUploadField({ bucket, folder, value, onChange }) {
+export default function ImageUploadField({ bucket, folder, value, onChange, allowUrlImport = true, onUploadingChange }) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState(null);
   const [dragOver, setDragOver] = useState(false);
@@ -47,6 +47,7 @@ export default function ImageUploadField({ bucket, folder, value, onChange }) {
       }
       setError(null);
       setUploading(true);
+      onUploadingChange?.(true);
       try {
       const resized = await resizeImageFile(file);
       const path = await uploadPath(folder, slugifyFilename(resized.name));
@@ -63,9 +64,9 @@ export default function ImageUploadField({ bucket, folder, value, onChange }) {
       onChange(data.publicUrl);
       return true;
       } catch (e) { setError(e.message || 'No se pudo subir la imagen.'); return false; }
-      finally { setUploading(false); if (inputRef.current) inputRef.current.value = ''; }
+      finally { setUploading(false); onUploadingChange?.(false); if (inputRef.current) inputRef.current.value = ''; }
     },
-    [bucket, folder, onChange]
+    [bucket, folder, onChange, onUploadingChange]
   );
 
   async function importUrl(){
@@ -138,7 +139,7 @@ export default function ImageUploadField({ bucket, folder, value, onChange }) {
           )}
         </div>
       )}
-      <div className="ro-image-import">
+      {allowUrlImport && <div className="ro-image-import">
         <label htmlFor={importId}>Importar desde URL de imagen</label>
         <div className="ro-image-import-controls">
           <input id={importId} type="text" className="ro-input" value={remoteUrl}
@@ -153,7 +154,7 @@ export default function ImageUploadField({ bucket, folder, value, onChange }) {
           </button>
         </div>
         <small>Pega una URL directa o una foto codificada de Google Maps. Solo importa imágenes propias o con permiso. Se guardará en nuestro Storage.</small>
-      </div>
+      </div>}
       <input
         ref={inputRef}
         type="file"
