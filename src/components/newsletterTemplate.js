@@ -21,6 +21,84 @@ export const defaultNewsletter = {
   blogUrl:'https://ometepetravel.com/blog',
   footerText:'Nos vemos en la isla. 💚',
 };
+
+// Presets editables para avisos frecuentes. Los textos entre corchetes se
+// dejan como campos guía para que el equipo complete la información real.
+export const newsletterPresets = {
+  editorial: defaultNewsletter,
+  newYear: {
+    subject:'🎆 Feliz Año Nuevo desde Ometepe Travel',
+    preheader:'Celebremos un nuevo año con más viajes, naturaleza y momentos en la isla.',
+    heroTitle:'Un nuevo año para descubrir Ometepe ✨',
+    heroText:'Gracias por acompañarnos. Te deseamos un año lleno de buenos caminos, paisajes y experiencias inolvidables.',
+    heroImage:'',
+    heroButton:'Planificar mi viaje',
+    heroUrl:'https://ometepetravel.com/',
+    sectionTitle:'Empieza el año con una escapada',
+    cards:[
+      {title:'Rutas para explorar',text:'Elige tu próxima aventura y recorre la isla a tu ritmo.',image:'',url:'https://ometepetravel.com/destinos'},
+      {title:'Experiencias locales',text:'Conoce lugares, actividades y recomendaciones para tu visita.',image:'',url:'https://ometepetravel.com/experiencias'}
+    ],
+    blogTitle:'Guía para tu próximo viaje',
+    blogText:'Ideas prácticas para organizar una visita especial a Ometepe.',
+    blogUrl:'https://ometepetravel.com/blog',
+    footerText:'¡Feliz Año Nuevo! Nos vemos en Ometepe. 💚',
+  },
+  specialBoatSchedule: {
+    subject:'⛴️ Horario especial de embarcaciones · [fecha]',
+    preheader:'Consulta los horarios especiales de embarcaciones antes de viajar.',
+    heroTitle:'Horario especial de embarcaciones',
+    heroText:'Para el día [fecha], las embarcaciones operarán con el siguiente horario: [resumen del cambio].',
+    heroImage:'',
+    heroButton:'Consultar horarios',
+    heroUrl:'https://ometepetravel.com/horarios',
+    sectionTitle:'Información importante',
+    cards:[
+      {title:'Salidas desde San Jorge',text:'[Hora de salida] · [operador / embarcación] · [observación]',image:'',url:'https://ometepetravel.com/horarios'},
+      {title:'Salidas desde Moyogalpa',text:'[Hora de salida] · [operador / embarcación] · [observación]',image:'',url:'https://ometepetravel.com/horarios'}
+    ],
+    blogTitle:'Antes de embarcar',
+    blogText:'Te recomendamos llegar con anticipación y confirmar cualquier cambio el mismo día.',
+    blogUrl:'https://ometepetravel.com/horarios',
+    footerText:'Revisa la información actualizada antes de salir. 💚',
+  },
+  departuresSuspended: {
+    subject:'⚠️ Zarpes suspendidos temporalmente · [fecha]',
+    preheader:'Aviso importante sobre la operación de embarcaciones.',
+    heroTitle:'Zarpes suspendidos temporalmente',
+    heroText:'Por [motivo / condiciones], los zarpes quedan suspendidos desde [hora] del [fecha]. Te avisaremos cuando el servicio sea reanudado.',
+    heroImage:'',
+    heroButton:'Ver actualizaciones',
+    heroUrl:'https://ometepetravel.com/horarios',
+    sectionTitle:'Estado del servicio',
+    cards:[
+      {title:'Rutas afectadas',text:'[Indicar rutas, puertos u operadores afectados].',image:'',url:'https://ometepetravel.com/horarios'},
+      {title:'Recomendación',text:'No te dirijas al puerto hasta contar con una nueva confirmación.',image:'',url:'https://ometepetravel.com/contacto'}
+    ],
+    blogTitle:'Te mantendremos informado',
+    blogText:'Consulta nuestros canales oficiales para conocer la próxima actualización.',
+    blogUrl:'https://ometepetravel.com/horarios',
+    footerText:'Lamentamos los inconvenientes y agradecemos tu comprensión.',
+  },
+  departuresResumed: {
+    subject:'✅ Zarpes reanudados · [fecha]',
+    preheader:'Las embarcaciones vuelven a operar. Consulta los horarios disponibles.',
+    heroTitle:'Zarpes reanudados',
+    heroText:'El servicio de embarcaciones se reanuda a partir de [hora] del [fecha]. La operación queda sujeta a las condiciones del día.',
+    heroImage:'',
+    heroButton:'Consultar salidas',
+    heroUrl:'https://ometepetravel.com/horarios',
+    sectionTitle:'Planifica tu salida',
+    cards:[
+      {title:'Próximos zarpes',text:'[Agregar horarios confirmados y puertos de salida].',image:'',url:'https://ometepetravel.com/horarios'},
+      {title:'Recomendación',text:'Llega con anticipación y confirma tu salida antes de viajar.',image:'',url:'https://ometepetravel.com/contacto'}
+    ],
+    blogTitle:'Información actualizada',
+    blogText:'Revisa horarios y novedades antes de dirigirte al puerto.',
+    blogUrl:'https://ometepetravel.com/horarios',
+    footerText:'Gracias por tu paciencia. ¡Buen viaje a Ometepe! 💚',
+  },
+};
 export function renderNewsletterEmail(form) {
   const heroImg=blockImage(form.heroImage,form.heroTitle);
   const cards=(form.cards||[]).slice(0,2).map(c=>`<td width="50%" valign="top" style="padding:8px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #DCE5D9;border-radius:14px;background:#FFFFFF"><tr><td style="padding:8px">${blockImage(c.image,c.title)||'<div style="height:18px;background:#EDF4E5;border-radius:8px"></div>'}</td></tr><tr><td style="padding:12px 14px 18px"><h3 style="color:#062C20;margin:0 0 9px;font-size:17px">${escapeHtml(c.title)}</h3><p style="color:#374A40;line-height:1.6;font-size:14px;margin:0 0 14px">${escapeHtml(c.text)}</p>${button('Descubrir →',c.url)}</td></tr></table></td>`).join('');
