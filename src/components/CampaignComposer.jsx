@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { AlertCircle, CheckCircle2, Loader2, Send, X, Eye } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
-import { defaultNewsletter, renderNewsletterEmail } from './newsletterTemplate';
+import { defaultNewsletter, newsletterPresets, renderNewsletterEmail } from './newsletterTemplate';
 import ImageUploadField from './ImageUploadField';
 
 export default function CampaignComposer({ segment, segmentLabel, onClose, onToast }) {
   const [mode,setMode]=useState('editorial');
   const [draft,setDraft]=useState({...defaultNewsletter,cards:defaultNewsletter.cards.map(x=>({...x}))});
+  const [presetKey,setPresetKey]=useState('editorial');
   const [plain,setPlain]=useState('');
   const [preview,setPreview]=useState(true);
   const [sending,setSending]=useState(false);
@@ -17,6 +18,13 @@ export default function CampaignComposer({ segment, segmentLabel, onClose, onToa
   const recipients=segment.filter(r=>r.active!==false&&r.email);
   const set=(key,value)=>setDraft(prev=>({...prev,[key]:value}));
   const setCard=(i,key,value)=>setDraft(prev=>({...prev,cards:prev.cards.map((c,j)=>j===i?{...c,[key]:value}:c)}));
+  function applyPreset(key){
+    const preset=newsletterPresets[key]||defaultNewsletter;
+    setPresetKey(key);
+    setMode('editorial');
+    setDraft({...preset,cards:(preset.cards||[]).map(card=>({...card}))});
+    setResult(null);
+  }
   const html=mode==='editorial'?renderNewsletterEmail(draft):('<div style="font-family:Arial,sans-serif;background:#FFFFFF;color:#062C20;padding:24px;line-height:1.7">'+plain.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/\n/g,'<br>')+'</div>');
   async function send(){
     if(uploading)return;
@@ -40,7 +48,21 @@ export default function CampaignComposer({ segment, segmentLabel, onClose, onToa
       <div className="ro-modal-body" style={{overflow:'auto'}}>
         <div className="ro-campaign-target">Destinatarios activos: <b>{recipients.length}</b> · {segmentLabel}</div>
         <div className="ro-field"><label>Asunto</label><input className="ro-input" maxLength={160} value={draft.subject} onChange={e=>set('subject',e.target.value)}/></div>
-        <div style={{display:'flex',gap:8,flexWrap:'wrap',margin:'14px 0'}}><button className={'ro-btn '+(mode==='editorial'?'ro-btn-primary':'ro-btn-ghost')} onClick={()=>setMode('editorial')}>Plantilla editorial</button><button className={'ro-btn '+(mode==='plain'?'ro-btn-primary':'ro-btn-ghost')} onClick={()=>setMode('plain')}>Texto sencillo</button><button className="ro-btn ro-btn-ghost" onClick={()=>setPreview(v=>!v)}><Eye size={15}/>{preview?'Ocultar vista previa':'Ver vista previa'}</button></div>
+        <div style={{display:'flex',gap:8,flexWrap:'wrap',alignItems:'center',margin:'14px 0'}}>
+          <label className="ro-field" style={{margin:0,minWidth:'min(330px,100%)'}}>
+            <span>Usar plantilla base</span>
+            <select className="ro-input" value={presetKey} onChange={e=>applyPreset(e.target.value)} disabled={sending}>
+              <option value="editorial">Newsletter editorial</option>
+              <option value="newYear">Año Nuevo</option>
+              <option value="specialBoatSchedule">Horario especial de embarcaciones</option>
+              <option value="departuresSuspended">Zarpes suspendidos</option>
+              <option value="departuresResumed">Reanudación de zarpes</option>
+            </select>
+          </label>
+          <button className={'ro-btn '+(mode==='editorial'?'ro-btn-primary':'ro-btn-ghost')} onClick={()=>setMode('editorial')}>Editar diseño</button>
+          <button className={'ro-btn '+(mode==='plain'?'ro-btn-primary':'ro-btn-ghost')} onClick={()=>setMode('plain')}>Texto sencillo</button>
+          <button className="ro-btn ro-btn-ghost" onClick={()=>setPreview(v=>!v)}><Eye size={15}/>{preview?'Ocultar vista previa':'Ver vista previa'}</button>
+        </div>
         <div className="ot-campaign-composer">
           <div style={{display:'grid',gap:16,minWidth:0}}>
           {mode==='editorial'?<>
