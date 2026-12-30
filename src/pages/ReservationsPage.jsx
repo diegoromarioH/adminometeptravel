@@ -41,6 +41,6 @@ export default function ReservationsPage() {
    if(live)setState({loading:false,record,requestType});
   }catch(e){if(live)setState({loading:false,error:e.message});}
  })();return()=>{live=false;};},[requestId]);
- const table = state.requestType === 'accommodation' ? reservations : serviceReservations;
+ const table = !requestId || state.requestType === 'accommodation' ? reservations : serviceReservations;
  return <><div className="ro-panel"><p>Registra la operación vinculada a la solicitud. Para motos y experiencias puedes completar el monto, fechas y estado sin forzar campos propios de un alojamiento.</p><p>La comisión se calcula con el porcentaje acordado de esta reserva. Cancelar conserva el historial; no se eliminan reservas.</p></div>{state.error ? <p role="alert" className="ro-alert">{state.error}</p> : state.loading ? <p>Cargando solicitud…</p> : <DataTable key={requestId || 'all'} table={table} initialRecord={state.record} />}</>;
 }
