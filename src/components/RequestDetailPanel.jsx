@@ -3,9 +3,13 @@ import { Link } from 'react-router-dom';
 import { X, MessageCircle, Mail, Loader2, Save, Trash2 } from 'lucide-react';
 import { STAGES, STATUS_LABELS, REQUEST_TYPE_LABELS, whatsappLink } from '../config/requestStages';
 
+const RESERVABLE_TYPES = new Set(['accommodation', 'motorcycle', 'experience']);
+
 export default function RequestDetailPanel({ request, saving, onClose, onSave, onDelete }) {
   const [status, setStatus] = useState(request.status);
   const [notes, setNotes] = useState(request.notes || '');
+  const requestType = request.target_type || request.request_type;
+  const canRegisterOperation = RESERVABLE_TYPES.has(requestType);
 
   const waMsg = `Hola ${request.customer_name}, te escribimos de Ometepe Travel sobre tu solicitud ${request.code} (${request.service_name || REQUEST_TYPE_LABELS[request.request_type] || 'servicio'}).`;
   const wa = whatsappLink(request.customer_whatsapp, waMsg);
@@ -46,7 +50,7 @@ export default function RequestDetailPanel({ request, saving, onClose, onSave, o
 
           <section className="ro-req-section">
             <h4>Servicio solicitado</h4>
-            {request.target_type === 'accommodation' && <Link className="ro-btn ro-btn-primary" to={`/ventas/reservations?request=${request.id}`}>Registrar reserva en la plataforma</Link>}
+            {canRegisterOperation && <Link className="ro-btn ro-btn-primary" to={`/ventas/reservations?request=${request.id}`}>Registrar reserva/servicio</Link>}
             <div className="ro-req-row"><span>Tipo</span><b>{REQUEST_TYPE_LABELS[request.request_type] || request.request_type}</b></div>
             <div className="ro-req-row"><span>Servicio</span><b>{request.service_name || '—'}</b></div>
             {request.target_slug && <div className="ro-req-row"><span>Slug</span><b>{request.target_slug}</b></div>}
