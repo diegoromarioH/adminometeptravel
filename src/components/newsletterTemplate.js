@@ -27,22 +27,22 @@ export const defaultNewsletter = {
 export const newsletterPresets = {
   editorial: defaultNewsletter,
   newYear: {
-    subject:'🎆 Feliz Año Nuevo desde Ometepe Travel',
-    preheader:'Celebremos un nuevo año con más viajes, naturaleza y momentos en la isla.',
-    heroTitle:'Un nuevo año para descubrir Ometepe ✨',
-    heroText:'Gracias por acompañarnos. Te deseamos un año lleno de buenos caminos, paisajes y experiencias inolvidables.',
+    subject:'✨ Gracias por acompañarnos este año',
+    preheader:'Un mensaje cercano desde Ometepe Travel para comenzar el nuevo año.',
+    heroTitle:'Gracias por estar cerca',
+    heroText:'Al cerrar este año, queremos agradecerte por confiar en nosotros y por dejar que Ometepe forme parte de tus planes, recuerdos y caminos.',
     heroImage:'',
-    heroButton:'Planificar mi viaje',
-    heroUrl:'https://ometepetravel.com/',
-    sectionTitle:'Empieza el año con una escapada',
+    heroButton:'',
+    heroUrl:'',
+    sectionTitle:'Que el nuevo año nos encuentre cerca',
     cards:[
-      {title:'Rutas para explorar',text:'Elige tu próxima aventura y recorre la isla a tu ritmo.',image:'',url:'https://ometepetravel.com/destinos'},
-      {title:'Experiencias locales',text:'Conoce lugares, actividades y recomendaciones para tu visita.',image:'',url:'https://ometepetravel.com/experiencias'}
+      {title:'Más momentos tranquilos',text:'Esperamos que el nuevo año te regale tiempo para descansar, compartir y disfrutar de las cosas sencillas.',image:'',url:''},
+      {title:'Una puerta siempre abierta',text:'Cuando quieras volver a la isla, aquí estaremos para recibirte con la misma alegría.',image:'',url:''}
     ],
-    blogTitle:'Guía para tu próximo viaje',
-    blogText:'Ideas prácticas para organizar una visita especial a Ometepe.',
-    blogUrl:'https://ometepetravel.com/blog',
-    footerText:'¡Feliz Año Nuevo! Nos vemos en Ometepe. 💚',
+    blogTitle:'De parte de todo el equipo',
+    blogText:'Te deseamos salud, calma y muchos motivos para sonreír. Gracias por ser parte de esta pequeña comunidad que quiere tanto a Ometepe.',
+    blogUrl:'',
+    footerText:'Con cariño, el equipo de Ometepe Travel 💚',
   },
   specialBoatSchedule: {
     subject:'⛴️ Horario especial de embarcaciones · [fecha]',
