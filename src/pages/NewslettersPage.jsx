@@ -87,6 +87,13 @@ export default function NewslettersPage() {
     });
   }, [rows, search, interestFilter, sourceFilter, languageFilter]);
 
+  const selectable = useMemo(() => filtered.filter((r) => r.active !== false && r.email), [filtered]);
+  const allActiveSelected = selectable.length > 0 && selectable.every((r) => selected.has(r.id));
+  const campaignRecipients = useMemo(
+    () => filtered.filter((r) => r.active !== false && r.email && (!selected.size || selected.has(r.id))),
+    [filtered, selected],
+  );
+
   const stats = useMemo(() => {
     const now = new Date();
     const thisMonth = rows.filter((r) => {
@@ -111,7 +118,11 @@ export default function NewslettersPage() {
   }
 
   function toggleSelectAll() {
-    setSelected((prev) => (prev.size === filtered.length ? new Set() : new Set(filtered.map((r) => r.id))));
+    const activeIds = new Set(selectable.map((r) => r.id));
+    setSelected((prev) => {
+      if (allActiveSelected) return new Set([...prev].filter((id) => !activeIds.has(id)));
+      return new Set([...prev, ...activeIds]);
+    });
   }
 
   async function bulkDeactivate() {
@@ -186,8 +197,8 @@ export default function NewslettersPage() {
           >
             <Download size={15} />
           </button>
-          <button className="ro-btn ro-btn-primary" disabled={!filtered.some(r=>r.active===true&&(!selected.size||selected.has(r.id)))} onClick={() => setComposing(true)}>
-            <Send size={15} /> Redactar campaña
+          <button className="ro-btn ro-btn-primary" disabled={!campaignRecipients.length} onClick={() => setComposing(true)}>
+            <Send size={15} /> {selected.size ? 'Redactar para seleccionados' : 'Redactar para todos los activos'}
           </button>
         </div>
       </div>
@@ -219,7 +230,7 @@ export default function NewslettersPage() {
             <thead>
               <tr>
                 <th className="ro-check-col">
-                  <input type="checkbox" checked={selected.size === filtered.length} onChange={toggleSelectAll} />
+                  <input type="checkbox" aria-label="Seleccionar suscriptores activos" checked={allActiveSelected} onChange={toggleSelectAll} />
                 </th>
                 <th>Correo</th>
                 <th>Nombre</th>
@@ -254,8 +265,8 @@ export default function NewslettersPage() {
 
       {composing && (
         <CampaignComposer
-          segment={filtered.filter(r=>r.active===true && (!selected.size||selected.has(r.id)))}
-          segmentLabel={`${interestFilter !== 'Todos' ? interestFilter : ''}${sourceFilter !== 'Todos' ? ' · ' + sourceFilter : ''}` || 'Todos los suscriptores'}
+          segment={campaignRecipients}
+          segmentLabel={`${selected.size ? `${selected.size} seleccionado(s)` : 'Todos los suscriptores activos'}${interestFilter !== 'Todos' ? ' · ' + interestFilter : ''}${sourceFilter !== 'Todos' ? ' · ' + sourceFilter : ''}`}
           onClose={() => setComposing(false)}
           onToast={setToast}
         />
