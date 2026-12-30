@@ -19,7 +19,6 @@ const serviceReservations = {
       { value: "motorcycle", label: "Moto" },
       { value: "experience", label: "Experiencia" },
     ] },
-    { key: "target_id", label: "ID del servicio (opcional)", type: FIELD.TEXT },
     { key: "target_slug", label: "Slug del servicio", type: FIELD.TEXT },
     { key: "customer_name", label: "Nombre del cliente", required: true, type: FIELD.TEXT },
     { key: "customer_email", label: "Correo del cliente", type: FIELD.TEXT },
