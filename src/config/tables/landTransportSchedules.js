@@ -13,8 +13,8 @@ const landTransportSchedules = {
   columns: [
     { key: "route_id", label: "Ruta", type: FIELD.FK, required: true, table: "land_transport_routes", display: "name" },
     { key: "departure_time", label: "Hora de salida", type: FIELD.TIME, required: true },
-    { key: "days", label: "Días", type: FIELD.ARRAY },
-    { key: "notes", label: "Notas", type: FIELD.TEXTAREA },
+    { key: "days", label: "Días activos (lun, mar, mié…)", type: FIELD.ARRAY },
+    { key: "notes", label: "Nota del horario / fuente", type: FIELD.TEXTAREA },
     { key: "active", label: "Activo", type: FIELD.BOOL },
     { key: "sort_order", label: "Orden", type: FIELD.NUMBER },
   ],
