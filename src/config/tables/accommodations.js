@@ -41,7 +41,21 @@ const accommodations = {
     { key: "price_from", label: "Precio desde", type: FIELD.NUMBER, section: "precios" },
     { key: "currency", label: "Moneda", type: FIELD.SELECT, options: [{ value: "USD", label: "Dólar estadounidense (USD)" }, { value: "NIO", label: "Córdoba nicaragüense (NIO)" }], section: "precios" },
     { key: "deposit_required", label: "Requiere depósito", type: FIELD.BOOL, section: "precios" },
+    { key: "deposit_type", label: "Tipo de depósito", type: FIELD.SELECT, options: [
+      { value: "none", label: "Sin depósito" },
+      { value: "fixed", label: "Monto fijo" },
+      { value: "percentage", label: "Porcentaje" },
+      { value: "first_night", label: "Primera noche" },
+      { value: "full", label: "Pago completo" },
+      { value: "custom", label: "Según propuesta" },
+    ], section: "precios" },
+    { key: "deposit_amount", label: "Monto del depósito (si aplica)", type: FIELD.NUMBER, section: "precios" },
     { key: "deposit_percent", label: "Porcentaje de depósito", type: FIELD.NUMBER, section: "precios" },
+    { key: "payment_methods", label: "Métodos de pago aceptados", type: FIELD.CHECKLIST, section: "precios", groups: [
+      { label: "Pago directo al alojamiento", options: ["Transferencia bancaria", "Efectivo al llegar", "Enlace de pago del alojamiento", "Otro método acordado"] },
+    ] },
+    { key: "payment_due_hours", label: "Horas para pagar después de aceptar", type: FIELD.NUMBER, section: "precios" },
+    { key: "payment_instructions", label: "Instrucciones de pago (se envían con la propuesta)", type: FIELD.TEXTAREA, section: "precios", rows: 4 },
     { key: "payment_policy", label: "Política de pago", type: FIELD.POLICY, section: "precios", presets: [
       { label: "Depósito + saldo al llegar", text: "Se requiere un depósito para confirmar la reserva; el saldo se paga al momento del check-in en efectivo o transferencia." },
       { label: "Pago completo por adelantado", text: "Pago completo por adelantado mediante transferencia bancaria o plataforma de pago en línea." },

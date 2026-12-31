@@ -345,6 +345,12 @@ body {
 .ro-req-section { margin-bottom: 22px; }
 .ro-req-section:last-child { margin-bottom: 0; }
 .ro-req-section h4 { margin: 0 0 10px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--ro-text-faint); }
+.ro-proposal-editor { border: 1px solid var(--ro-border); border-radius: 12px; padding: 14px; background: var(--ro-surface-2); }
+.ro-proposal-heading p { margin: -4px 0 14px; font-size: 12px; color: var(--ro-text-dim); line-height: 1.45; }
+.ro-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ro-check-row { display: flex; align-items: center; gap: 8px; margin: 2px 0 14px; font-size: 13px; font-weight: 600; }
+.ro-check-row input { accent-color: var(--ro-volcano); }
+.ro-field small { font-weight: 500; color: var(--ro-text-faint); }
 .ro-req-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--ro-border); font-size: 13.5px; }
 .ro-req-row:last-of-type { border-bottom: none; }
 .ro-req-row span { color: var(--ro-text-dim); }
