@@ -26,7 +26,7 @@ const boatRoutes = {
     ] },
     { key: "weather_note", label: "Nota adicional sobre el clima (opcional)", type: FIELD.TEXTAREA },
     { key: "phone", label: "Teléfono / WhatsApp", type: FIELD.TEXT },
-    { key: "notes", label: "Notas", type: FIELD.TEXTAREA },
+    { key: "notes", label: "Fuente y advertencias del horario", type: FIELD.TEXTAREA },
     { key: "contact_info", label: "Contacto adicional (JSON opcional)", type: FIELD.JSON },
     { key: "active", label: "Activo", type: FIELD.BOOL },
     { key: "sort_order", label: "Orden", type: FIELD.NUMBER },
