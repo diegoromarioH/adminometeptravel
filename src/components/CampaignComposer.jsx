@@ -52,7 +52,7 @@ export default function CampaignComposer({ segment, segmentLabel, onClose, onToa
           <label className="ro-field" style={{margin:0,minWidth:'min(330px,100%)'}}>
             <span>Usar plantilla base</span>
             <select className="ro-input" value={presetKey} onChange={e=>applyPreset(e.target.value)} disabled={sending}>
-              <option value="editorial">Newsletter editorial</option>
+              <option value="editorial">Correo editorial</option>
               <option value="newYear">Año Nuevo</option>
               <option value="specialBoatSchedule">Horario especial de embarcaciones</option>
               <option value="departuresSuspended">Zarpes suspendidos</option>
@@ -83,7 +83,7 @@ export default function CampaignComposer({ segment, segmentLabel, onClose, onToa
             {field('Mensaje final','footerText')}
           </>:<label className="ro-field"><span>Mensaje</span><textarea className="ro-input" value={plain} onChange={e=>setPlain(e.target.value)} rows={14} placeholder="¡Hola, viajero! 🌿"/></label>}
           </div>
-          {preview&&<div className="ot-campaign-preview-wrap"><div style={{fontWeight:800,marginBottom:12}}>Vista previa del correo</div><iframe title="Vista previa del newsletter" srcDoc={html} sandbox="" style={{width:'100%',height:700,border:'1px solid var(--ro-border)',borderRadius:15,background:'#F8F7F2'}}/></div>}
+          {preview&&<div className="ot-campaign-preview-wrap"><div style={{fontWeight:800,marginBottom:12}}>Vista previa del correo</div><iframe title="Vista previa del correo" srcDoc={html} sandbox="" style={{width:'100%',height:700,border:'1px solid var(--ro-border)',borderRadius:15,background:'#F8F7F2'}}/></div>}
         </div>
         {result&&<div className={result.ok?'ro-campaign-ok':'ro-alert'} role="status">{result.ok?<CheckCircle2 size={16}/>:<AlertCircle size={16}/>} {result.message}</div>}
       </div>
