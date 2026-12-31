@@ -43,8 +43,8 @@ export default function CampaignComposer({ segment, segmentLabel, onClose, onToa
   }
   const field=(label,key,placeholder='',rows=0)=><label className="ro-field" key={key}><span>{label}</span>{rows?<textarea className="ro-input" rows={rows} value={draft[key]||''} onChange={e=>set(key,e.target.value)} placeholder={placeholder}/>:<input className="ro-input" value={draft[key]||''} onChange={e=>set(key,e.target.value)} placeholder={placeholder}/>}</label>;
   return <div className="ro-modal-overlay" onMouseDown={e=>{if(e.target===e.currentTarget&&!sending)onClose()}}>
-    <div className="ro-modal ro-campaign-modal" style={{width:'min(1200px,96vw)',maxWidth:'1200px',maxHeight:'94vh'}} role="dialog" aria-modal="true" aria-label="Redactar newsletter">
-      <div className="ro-modal-header"><div><h3 style={{margin:0}}>Crear newsletter</h3><small>Campaña visual · Ometepe Travel</small></div><button className="ro-icon-btn" onClick={onClose} disabled={sending} aria-label="Cerrar"><X size={18}/></button></div>
+    <div className="ro-modal ro-campaign-modal" style={{width:'min(1200px,96vw)',maxWidth:'1200px',maxHeight:'94vh'}} role="dialog" aria-modal="true" aria-label="Redactar correo">
+      <div className="ro-modal-header"><div><h3 style={{margin:0}}>Crear correo especial</h3><small>Mensaje visual · Ometepe Travel</small></div><button className="ro-icon-btn" onClick={onClose} disabled={sending} aria-label="Cerrar"><X size={18}/></button></div>
       <div className="ro-modal-body" style={{overflow:'auto'}}>
         <div className="ro-campaign-target">Destinatarios activos: <b>{recipients.length}</b> · {segmentLabel}</div>
         <div className="ro-field"><label>Asunto</label><input className="ro-input" maxLength={160} value={draft.subject} onChange={e=>set('subject',e.target.value)}/></div>
@@ -76,10 +76,10 @@ export default function CampaignComposer({ segment, segmentLabel, onClose, onToa
             <h4 style={{margin:'8px 0 0'}}>Recomendaciones</h4>
             {field('Título de la sección','sectionTitle')}
             {draft.cards.map((card,i)=><fieldset key={i} style={{border:'1px solid var(--ro-border)',borderRadius:12,display:'grid',gap:10,padding:14,minWidth:0}}><legend>Tarjeta {i+1}</legend>{[['Título','title'],['Descripción','text']].map(([label,key])=><label className="ro-field" key={key}><span>{label}</span><input className="ro-input" value={card[key]||''} onChange={e=>setCard(i,key,e.target.value)}/></label>)}<div className="ro-field"><span>Fotografía de la tarjeta</span><ImageUploadField bucket="media" folder="newsletters" value={card.image} onChange={url=>setCard(i,'image',url||'')} allowUrlImport={false} onUploadingChange={status=>setUpload('card-'+i,status)}/></div><label className="ro-field"><span>Enlace de la tarjeta</span><input className="ro-input" value={card.url||''} onChange={e=>setCard(i,'url',e.target.value)}/></label></fieldset>)}
-            <h4 style={{margin:'8px 0 0'}}>Blog y cierre</h4>
-            {field('Título del blog','blogTitle')}
-            {field('Descripción del blog','blogText','',3)}
-            {field('Enlace al blog','blogUrl')}
+            <h4 style={{margin:'8px 0 0'}}>{presetKey==='newYear'?'Cierre del año':'Blog y cierre'}</h4>
+            {field(presetKey==='newYear'?'Título del cierre':'Título del blog','blogTitle')}
+            {field(presetKey==='newYear'?'Mensaje de cierre':'Descripción del blog','blogText','',3)}
+            {presetKey!=='newYear'&&field('Enlace al blog','blogUrl')}
             {field('Mensaje final','footerText')}
           </>:<label className="ro-field"><span>Mensaje</span><textarea className="ro-input" value={plain} onChange={e=>setPlain(e.target.value)} rows={14} placeholder="¡Hola, viajero! 🌿"/></label>}
           </div>
