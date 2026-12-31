@@ -30,24 +30,24 @@ export const newsletterPresets = {
   editorial: defaultNewsletter,
   newYear: {
     emailVariant:'newYear',
-    subject:'🌿 Un nuevo año para seguir explorando Ometepe',
-    preheader:'Un abrazo de fin de año desde la isla, con deseos de salud, calma y muchos caminos por recorrer.',
-    heroTitle:'Gracias por caminar con nosotros',
-    heroText:'Cerramos el año con el corazón lleno de gratitud. Gracias por dejarnos acompañarte a descubrir Ometepe, sus paisajes, sus caminos y la gente que hace especial a esta isla.',
+    subject:'✨ Feliz 2027 desde Ometepe',
+    preheader:'Que el nuevo año te encuentre en el camino, entre amaneceres, volcanes y ganas de explorar.',
+    heroTitle:'Que el nuevo año te encuentre en el camino',
+    heroText:'Un nuevo año trae caminos por descubrir, amaneceres distintos y lugares que todavía no conocemos. Ometepe seguirá aquí, entre volcanes, agua, pueblos tranquilos y aventuras que esperan ser vividas.',
     heroImage:'https://nnhhdxknriatpzzvuglq.supabase.co/storage/v1/object/public/home/site_settings/1787986469101-0e20b4-49772ca751614714bb63bea6785e3e99-mv2.png',
     heroButton:'',
     heroUrl:'',
-    sectionTitle:'Que el nuevo año nos encuentre en el camino',
+    sectionTitle:'Brindemos por lo que viene',
     cards:[
-      {title:'Más amaneceres y caminos',text:'Que vengan días para explorar sin prisa, descubrir un rincón nuevo y dejarse sorprender por la isla.',image:'',url:''},
-      {title:'Ometepe siempre te espera',text:'Aquí seguiremos, compartiendo rutas, historias y experiencias para cuando llegue el momento de volver.',image:'',url:''}
+      {title:'Más caminos por recorrer',text:'Que este 2027 te regale viajes sin prisa, paisajes nuevos y la libertad de dejarte sorprender.',image:'',url:''},
+      {title:'Una isla que siempre espera',text:'Cuando llegue el momento de volver, Ometepe seguirá aquí, con el lago, los volcanes y la gente que la hace especial.',image:'',url:''}
     ],
-    blogEyebrow:'UN MENSAJE DESDE LA ISLA',
+    blogEyebrow:'FELIZ 2027 · DESDE LA ISLA',
     blogTitle:'Nos vemos en Ometepe',
-    blogText:'Que el nuevo año llegue con salud, calma, muchos viajes y momentos que te hagan sonreír. Gracias por ser parte de esta comunidad que lleva a Ometepe en el corazón.',
+    blogText:'Que nunca falten los caminos, las historias y las ganas de explorar. Gracias por llevar un pedacito de esta isla contigo.',
     blogButton:'',
     blogUrl:'',
-    footerText:'Con cariño, el equipo de Ometepe Travel 💚',
+    footerText:'Feliz 2027 · Con cariño, Ometepe Travel 💚',
   },
   specialBoatSchedule: {
     subject:'⛴️ Horario especial de embarcaciones · [fecha]',
@@ -112,19 +112,21 @@ function renderNewYearEmail(form) {
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
   @keyframes ot-breathe{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.16)}}
   @keyframes ot-shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  @keyframes ot-twinkle{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
   .ot-year-glow{animation:ot-breathe 4s ease-in-out infinite}
+  .ot-year-spark{animation:ot-twinkle 3.2s ease-in-out infinite}
   .ot-year-sky{background-size:200% 200%;animation:ot-shift 12s ease-in-out infinite}
-  @media (prefers-reduced-motion:reduce){.ot-year-glow,.ot-year-sky{animation:none}}
+  @media (prefers-reduced-motion:reduce){.ot-year-glow,.ot-year-spark,.ot-year-sky{animation:none}}
   </style></head><body style="margin:0;padding:0;background:#0B2E26;color:#173D32;font-family:Arial,Helvetica,sans-serif">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0">${escapeHtml(form.preheader||'')}</div>
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#0B2E26" style="padding:24px 10px;background:#0B2E26"><tr><td align="center">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#081D1A" style="padding:24px 10px;background:#081D1A"><tr><td align="center">
   <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#F8F7F2;border-radius:24px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.24)">
-    <tr><td class="ot-year-sky" style="padding:20px 28px;background:linear-gradient(120deg,#062C20,#0B480D,#B87945);color:#FFFFFF">
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td><p style="margin:0;color:#D5E89B;letter-spacing:2px;font-size:10px;font-weight:bold">FIN DE AÑO · OMETEPE</p><strong style="display:block;margin-top:6px;font-size:22px">Ometepe Travel</strong></td><td align="right" valign="middle"><span class="ot-year-glow" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#D5E89B;box-shadow:0 0 18px #D5E89B"></span></td></tr></table>
+    <tr><td class="ot-year-sky" style="padding:20px 28px;background:radial-gradient(circle at 88% 18%,rgba(213,232,155,.55) 0 2px,transparent 3px),radial-gradient(circle at 72% 65%,rgba(255,255,255,.34) 0 1px,transparent 2px),linear-gradient(120deg,#041C1A,#0B480D,#B87945);color:#FFFFFF">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td><p style="margin:0;color:#D5E89B;letter-spacing:2px;font-size:10px;font-weight:bold">FELIZ 2027 · OMETEPE</p><strong style="display:block;margin-top:6px;font-size:22px">Ometepe Travel</strong></td><td align="right" valign="middle"><span class="ot-year-glow" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#D5E89B;box-shadow:0 0 18px #D5E89B"></span><span class="ot-year-spark" style="display:inline-block;margin-left:12px;color:#FFE9A8;font-size:20px;line-height:1">✦</span></td></tr></table>
     </td></tr>
     <tr><td>${cover}</td></tr>
     <tr><td style="padding:34px 34px 28px;text-align:center">
-      <p style="margin:0 0 12px;color:#A86E43;letter-spacing:2px;font-size:10px;font-weight:bold">UN AÑO DE CAMINOS COMPARTIDOS</p>
+      <p style="margin:0 0 12px;color:#A86E43;letter-spacing:2px;font-size:10px;font-weight:bold">UN NUEVO AÑO, NUEVOS CAMINOS</p>
       <h1 style="font-family:Georgia,'Times New Roman',serif;font-size:36px;line-height:1.12;font-weight:400;font-style:italic;color:#0B3B31;margin:0 0 18px">${escapeHtml(form.heroTitle)}</h1>
       <p style="font-size:17px;line-height:1.75;color:#40564C;margin:0">${escapeHtml(form.heroText)}</p>
     </td></tr>
@@ -134,7 +136,7 @@ function renderNewYearEmail(form) {
       <td width="50%" valign="top" style="padding:0 0 0 8px"><div style="padding:19px 17px;background:#F1DED0;border-radius:16px;min-height:126px"><p style="margin:0 0 9px;color:#9A5C3A;font-weight:bold;font-size:15px">${escapeHtml(form.cards?.[1]?.title||'Ometepe siempre te espera')}</p><p style="margin:0;color:#40564C;font-size:13px;line-height:1.6">${escapeHtml(form.cards?.[1]?.text||'')}</p></div></td>
     </tr></table></td></tr>
     <tr><td style="padding:30px;background:#062C20;text-align:center;color:#FFFFFF"><p style="margin:0 0 10px;color:#D5E89B;letter-spacing:2px;font-size:10px;font-weight:bold">${escapeHtml(form.blogEyebrow||'UN MENSAJE DESDE LA ISLA')}</p><h2 style="font-family:Georgia,'Times New Roman',serif;font-size:27px;font-weight:400;margin:0 0 13px;color:#FFFFFF">${escapeHtml(form.blogTitle||'Nos vemos en Ometepe')}</h2><p style="margin:0 auto;color:#E5EEE8;font-size:15px;line-height:1.7;max-width:470px">${escapeHtml(form.blogText||'')}</p><div style="margin:22px auto 0;width:42px;height:2px;background:#D5E89B"></div></td></tr>
-    <tr><td style="padding:27px 30px;text-align:center;background:#F8F7F2"><p style="color:#0B3B31;margin:0;font-size:16px;font-weight:bold">${escapeHtml(form.footerText||'Con cariño, el equipo de Ometepe Travel 💚')}</p><p style="color:#7B8C83;margin:9px 0 0;font-size:12px">Ometepe Travel · Isla de Ometepe, Nicaragua</p></td></tr>
+    <tr><td style="padding:27px 30px;text-align:center;background:#F8F7F2"><p style="color:#0B3B31;margin:0;font-size:16px;font-weight:bold">${escapeHtml(form.footerText||'Feliz 2027 · Con cariño, Ometepe Travel 💚')}</p><p style="color:#A86E43;margin:9px 0 0;font-size:12px;letter-spacing:1px">✦ &nbsp; Ometepe Travel · Isla de Ometepe, Nicaragua &nbsp; ✦</p></td></tr>
     <tr><td style="padding:18px 30px;background:#EEF1E9;color:#68786F;font-size:11px;line-height:1.6;text-align:center">Recibes este mensaje porque te suscribiste a las novedades de Ometepe Travel.<br>Para dejar de recibir correos, usa el enlace de cancelación incluido al final.</td></tr>
   </table></td></tr></table></body></html>`;
 }
