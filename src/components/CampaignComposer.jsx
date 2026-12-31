@@ -11,6 +11,7 @@ export default function CampaignComposer({ segment, segmentLabel, onClose, onToa
   const [plain,setPlain]=useState('');
   const [preview,setPreview]=useState(true);
   const [sending,setSending]=useState(false);
+  const [testRecipient,setTestRecipient]=useState('');
   const [uploadStates,setUploadStates]=useState({});
   const uploading=Object.values(uploadStates).some(Boolean);
   const setUpload=(key,status)=>setUploadStates(prev=>({...prev,[key]:status}));
@@ -39,6 +40,18 @@ export default function CampaignComposer({ segment, segmentLabel, onClose, onToa
       setResult({ok,message:failed?('Aceptados: '+sent+'. Fallidos: '+failed+'. '+(data?.errors||[]).join('; ')):'Resend aceptó '+sent+' correos. La entrega final depende de cada proveedor.'});
       onToast?.({type:ok?'success':'error',msg:ok?'Campaña aceptada por Resend.':'Revisa los resultados de la campaña.'});
     }catch(err){setResult({ok:false,message:err.message||'No se pudo enviar la campaña.'});}
+    finally{setSending(false);}
+  }
+  async function sendTest(){
+    const recipient=testRecipient.trim();
+    if(!/^\S+@\S+\.\S+$/.test(recipient)){setResult({ok:false,message:'Escribe un correo válido para enviar la prueba.'});return;}
+    if(!window.confirm('¿Enviar una prueba de este correo a '+recipient+'?'))return;
+    setSending(true);setResult(null);
+    try{
+      const {data,error}=await supabase.functions.invoke('send-manual-email',{body:{kind:'test',id:crypto.randomUUID(),recipient,subject:draft.subject,body:draft.heroText||'Vista previa del correo especial de Ometepe Travel.',html}});
+      if(error||!data?.accepted)throw error||new Error(data?.error||'No se confirmó el envío de la prueba.');
+      setResult({ok:true,message:'Prueba aceptada por Resend para '+recipient+'. Revisa también Promociones o Spam.'});
+    }catch(err){setResult({ok:false,message:err.message||'No se pudo enviar la prueba.'});}
     finally{setSending(false);}
   }
   const field=(label,key,placeholder='',rows=0)=><label className="ro-field" key={key}><span>{label}</span>{rows?<textarea className="ro-input" rows={rows} value={draft[key]||''} onChange={e=>set(key,e.target.value)} placeholder={placeholder}/>:<input className="ro-input" value={draft[key]||''} onChange={e=>set(key,e.target.value)} placeholder={placeholder}/>}</label>;
@@ -87,7 +100,7 @@ export default function CampaignComposer({ segment, segmentLabel, onClose, onToa
         </div>
         {result&&<div className={result.ok?'ro-campaign-ok':'ro-alert'} role="status">{result.ok?<CheckCircle2 size={16}/>:<AlertCircle size={16}/>} {result.message}</div>}
       </div>
-      <div className="ro-modal-footer"><button className="ro-btn ro-btn-ghost" disabled={sending} onClick={onClose}>Cerrar</button><button className="ro-btn ro-btn-primary" disabled={sending||uploading||!draft.subject.trim()||!recipients.length||(mode==='plain'&&!plain.trim())} onClick={send}>{sending?<Loader2 size={16} className="ro-spin"/>:<Send size={16}/>} {sending?'Enviando…':uploading?'Subiendo imágenes…':'Enviar campaña'}</button></div>
+      <div className="ro-modal-footer" style={{flexWrap:'wrap'}}><div style={{display:'flex',gap:8,alignItems:'center',flex:'1 1 360px',minWidth:260}}><input className="ro-input" type="email" value={testRecipient} onChange={e=>setTestRecipient(e.target.value)} placeholder="correo para prueba" aria-label="Correo destinatario de la prueba"/><button className="ro-btn ro-btn-ghost" disabled={sending||uploading||!draft.subject.trim()||!testRecipient.trim()||(mode==='plain'&&!plain.trim())} onClick={sendTest}>Enviar prueba</button></div><button className="ro-btn ro-btn-ghost" disabled={sending} onClick={onClose}>Cerrar</button><button className="ro-btn ro-btn-primary" disabled={sending||uploading||!draft.subject.trim()||!recipients.length||(mode==='plain'&&!plain.trim())} onClick={send}>{sending?<Loader2 size={16} className="ro-spin"/>:<Send size={16}/>} {sending?'Enviando…':uploading?'Subiendo imágenes…':'Enviar campaña'}</button></div>
     </div>
   </div>;
 }
