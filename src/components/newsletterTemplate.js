@@ -18,6 +18,8 @@ export const defaultNewsletter = {
   ],
   blogTitle:'Una lectura para inspirarte',
   blogText:'Consejos y novedades para organizar tu próxima visita.',
+  blogEyebrow:'UNA GUÍA PARA TU VIAJE',
+  blogButton:'Leer el blog',
   blogUrl:'https://ometepetravel.com/blog',
   footerText:'Nos vemos en la isla. 💚',
 };
@@ -27,20 +29,22 @@ export const defaultNewsletter = {
 export const newsletterPresets = {
   editorial: defaultNewsletter,
   newYear: {
-    subject:'✨ Gracias por acompañarnos este año',
-    preheader:'Un mensaje cercano desde Ometepe Travel para comenzar el nuevo año.',
-    heroTitle:'Gracias por estar cerca',
-    heroText:'Al cerrar este año, queremos agradecerte por confiar en nosotros y por dejar que Ometepe forme parte de tus planes, recuerdos y caminos.',
+    subject:'🌿 Un nuevo año para seguir explorando Ometepe',
+    preheader:'Un abrazo de fin de año desde la isla, con deseos de salud, calma y muchos caminos por recorrer.',
+    heroTitle:'Gracias por caminar con nosotros',
+    heroText:'Cerramos el año con el corazón lleno de gratitud. Gracias por dejarnos acompañarte a descubrir Ometepe, sus paisajes, sus caminos y la gente que hace especial a esta isla.',
     heroImage:'',
     heroButton:'',
     heroUrl:'',
-    sectionTitle:'Que el nuevo año nos encuentre cerca',
+    sectionTitle:'Que el nuevo año nos encuentre en el camino',
     cards:[
-      {title:'Más momentos tranquilos',text:'Esperamos que el nuevo año te regale tiempo para descansar, compartir y disfrutar de las cosas sencillas.',image:'',url:''},
-      {title:'Una puerta siempre abierta',text:'Cuando quieras volver a la isla, aquí estaremos para recibirte con la misma alegría.',image:'',url:''}
+      {title:'Más amaneceres y caminos',text:'Que vengan días para explorar sin prisa, descubrir un rincón nuevo y dejarse sorprender por la isla.',image:'',url:''},
+      {title:'Ometepe siempre te espera',text:'Aquí seguiremos, compartiendo rutas, historias y experiencias para cuando llegue el momento de volver.',image:'',url:''}
     ],
-    blogTitle:'De parte de todo el equipo',
-    blogText:'Te deseamos salud, calma y muchos motivos para sonreír. Gracias por ser parte de esta pequeña comunidad que quiere tanto a Ometepe.',
+    blogEyebrow:'UN MENSAJE DESDE LA ISLA',
+    blogTitle:'Nos vemos en Ometepe',
+    blogText:'Que el nuevo año llegue con salud, calma, muchos viajes y momentos que te hagan sonreír. Gracias por ser parte de esta comunidad que lleva a Ometepe en el corazón.',
+    blogButton:'',
     blogUrl:'',
     footerText:'Con cariño, el equipo de Ometepe Travel 💚',
   },
@@ -103,5 +107,5 @@ export function renderNewsletterEmail(form) {
   const heroImg=blockImage(form.heroImage,form.heroTitle);
   const cards=(form.cards||[]).slice(0,2).map(c=>`<td width="50%" valign="top" style="padding:8px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border:1px solid #DCE5D9;border-radius:14px;background:#FFFFFF"><tr><td style="padding:8px">${blockImage(c.image,c.title)||'<div style="height:18px;background:#EDF4E5;border-radius:8px"></div>'}</td></tr><tr><td style="padding:12px 14px 18px"><h3 style="color:#062C20;margin:0 0 9px;font-size:17px">${escapeHtml(c.title)}</h3><p style="color:#374A40;line-height:1.6;font-size:14px;margin:0 0 14px">${escapeHtml(c.text)}</p>${button('Descubrir →',c.url)}</td></tr></table></td>`).join('');
   const preheader=escapeHtml(form.preheader||'');
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0;background:#F8F7F2;color:#062C20;font-family:Arial,Helvetica,sans-serif"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${preheader}</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#F8F7F2" style="padding:24px 10px;background:#F8F7F2"><tr><td align="center"><table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#FFFFFF;border-radius:20px;overflow:hidden"><tr><td style="padding:22px 28px;background:#062C20;color:#FFFFFF"><p style="color:#D5E89B;letter-spacing:1px;font-size:11px;font-weight:bold;margin:0 0 8px">DISCOVER OMETEPE</p><strong style="font-size:23px;color:#FFFFFF">Ometepe Travel</strong></td></tr><tr><td style="padding:12px 14px 0">${heroImg}</td></tr><tr><td style="padding:28px 30px 32px"><h1 style="font-size:30px;line-height:1.15;color:#062C20;margin:0 0 16px">${escapeHtml(form.heroTitle)}</h1><p style="font-size:16px;line-height:1.7;color:#374A40;margin:0 0 22px">${escapeHtml(form.heroText)}</p>${button(form.heroButton,form.heroUrl)}</td></tr><tr><td style="padding:6px 22px 18px"><h2 style="font-size:23px;color:#062C20;margin:0 8px 12px">${escapeHtml(form.sectionTitle)}</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>${cards}</tr></table></td></tr><tr><td style="padding:24px 30px;background:#EDF4E5"><p style="margin:0 0 8px;font-size:12px;letter-spacing:1px;color:#0B480D;font-weight:bold">UNA GUÍA PARA TU VIAJE</p><h2 style="font-size:23px;line-height:1.25;color:#062C20;margin:0 0 12px">${escapeHtml(form.blogTitle)}</h2><p style="font-size:15px;line-height:1.7;color:#374A40;margin:0 0 18px">${escapeHtml(form.blogText)}</p>${button('Leer el blog',form.blogUrl)}</td></tr><tr><td style="background:#062C20;padding:28px 30px;text-align:center"><p style="color:#FFFFFF;margin:0;font-size:16px">${escapeHtml(form.footerText)}</p><p style="color:#D5E89B;margin:8px 0 0;font-size:12px">Ometepe Travel · Nicaragua</p></td></tr><tr><td style="padding:20px 30px;background:#F3F6F0;color:#374A40;font-size:12px;line-height:1.65">Recibes este correo porque te suscribiste a nuestras novedades.<br>Para dejar de recibir correos, usa el enlace de cancelación incluido al final del mensaje.</td></tr></table></td></tr></table></body></html>`;
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0;background:#F8F7F2;color:#062C20;font-family:Arial,Helvetica,sans-serif"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${preheader}</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#F8F7F2" style="padding:24px 10px;background:#F8F7F2"><tr><td align="center"><table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#FFFFFF;border-radius:20px;overflow:hidden"><tr><td style="padding:22px 28px;background:#062C20;color:#FFFFFF"><p style="color:#D5E89B;letter-spacing:1px;font-size:11px;font-weight:bold;margin:0 0 8px">${escapeHtml(form.brandKicker || 'DISCOVER OMETEPE')}</p><strong style="font-size:23px;color:#FFFFFF">Ometepe Travel</strong></td></tr><tr><td style="padding:12px 14px 0">${heroImg}</td></tr><tr><td style="padding:28px 30px 32px"><h1 style="font-size:30px;line-height:1.15;color:#062C20;margin:0 0 16px">${escapeHtml(form.heroTitle)}</h1><p style="font-size:16px;line-height:1.7;color:#374A40;margin:0 0 22px">${escapeHtml(form.heroText)}</p>${button(form.heroButton,form.heroUrl)}</td></tr><tr><td style="padding:6px 22px 18px"><h2 style="font-size:23px;color:#062C20;margin:0 8px 12px">${escapeHtml(form.sectionTitle)}</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr>${cards}</tr></table></td></tr><tr><td style="padding:24px 30px;background:#EDF4E5"><p style="margin:0 0 8px;font-size:12px;letter-spacing:1px;color:#0B480D;font-weight:bold">${escapeHtml(form.blogEyebrow || 'UNA GUÍA PARA TU VIAJE')}</p><h2 style="font-size:23px;line-height:1.25;color:#062C20;margin:0 0 12px">${escapeHtml(form.blogTitle)}</h2><p style="font-size:15px;line-height:1.7;color:#374A40;margin:0 0 18px">${escapeHtml(form.blogText)}</p>${form.blogButton === '' ? '' : button(form.blogButton || 'Leer el blog',form.blogUrl)}</td></tr><tr><td style="background:#062C20;padding:28px 30px;text-align:center"><p style="color:#FFFFFF;margin:0;font-size:16px">${escapeHtml(form.footerText)}</p><p style="color:#D5E89B;margin:8px 0 0;font-size:12px">Ometepe Travel · Nicaragua</p></td></tr><tr><td style="padding:20px 30px;background:#F3F6F0;color:#374A40;font-size:12px;line-height:1.65">Recibes este correo porque te suscribiste a nuestras novedades.<br>Para dejar de recibir correos, usa el enlace de cancelación incluido al final del mensaje.</td></tr></table></td></tr></table></body></html>`;
 }
